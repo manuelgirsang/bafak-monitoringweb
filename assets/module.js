@@ -127,6 +127,8 @@
       var pdf = document.getElementById('pdf');
       if (pdf) pdf.addEventListener('click', function () { window.BAFAK_REPORT.download(data, [id], period, 'platform'); });
       allTable(d, period);
+      var rs = document.getElementById('ret-video');
+      if (rs) rs.addEventListener('change', function () { var v = d.videos.filter(function (x) { return x.id === rs.value; })[0]; if (v) document.getElementById('ret-body').innerHTML = retBody(v); });
       B.fillAi(data, id, period);
       B.countUp(root);
     }
@@ -229,6 +231,13 @@
           B.columnChart({ yTitle: c.yTitle, color: P.color, items: top.map(function (v) { return { label: B.shortTitle(v.title), value: v[c.key], text: B.isNum(v[c.key]) ? c.fmt(v[c.key]) : '—' }; }) }) + '</div>';
       }).join('') + '</div>' : '<p class="empty">Belum ada video pada periode ini.</p>') + '</section>';
 
+    // Audience retention (YouTube only): curve per video, chosen from a list.
+    var retVids = id === 'youtube' ? d.videos.filter(function (v) { return v.retention && v.retention.length; }).sort(function (a, b) { return b.views - a.views; }) : [];
+    var retPick = (top.filter(function (v) { return v.retention && v.retention.length; })[0] || retVids[0]);
+    var retention = retVids.length ? '<section class="card" style="gap:16px"><div class="card-head"><div class="card-title"><h2>Audience Retention</h2>' + hint('ytRetention') + '</div>' +
+      '<label class="ret-pick"><select id="ret-video" aria-label="Pilih video">' + retVids.map(function (v) { return '<option value="' + esc(v.id) + '"' + (v === retPick ? ' selected' : '') + '>' + esc(B.shortTitle(v.title)) + ' (' + B.compact(v.views) + ' view)</option>'; }).join('') + '</select></label></div>' +
+      '<div id="ret-body">' + retBody(retPick) + '</div></section>' : '';
+
     // Growth
     var gcur = B.isDay(period) ? B.windowOf(d, B.chartPeriod(period)).cur : w.cur;
     var series = [{ name: fw, color: shade(P.color), values: gcur.map(function (x) { return x.followers; }) }];
@@ -243,7 +252,16 @@
       
       '<div class="head-row"><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div>' + B.socialLinks([id]) + '</div></div>';
 
-    return B.header(id, data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + '<div class="duo duo-top">' + summary + B.heroVideo(s.videos, period) + '</div>' + B.aiSection() + '<div class="duo duo-even">' + section + growth + '</div>' + perVideo + all + '</main>' + B.footer(data);
+    return B.header(id, data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + '<div class="duo duo-top">' + summary + B.heroVideo(s.videos, period) + '</div>' + B.aiSection() + '<div class="duo duo-even">' + section + growth + '</div>' + perVideo + retention + all + '</main>' + B.footer(data);
+  }
+
+  function retBody(v) {
+    return '<div class="ret-stats">' +
+      '<div><b>' + B.fmtDur(v.avgDur) + '</b><span>Durasi tonton rata-rata' + hint('avgDur') + '</span></div>' +
+      '<div><b>' + B.pct(v.avgPct, 1) + '</b><span>Rata-rata % ditonton' + hint('avgPct') + '</span></div>' +
+      '<div><b>' + B.fmtDur(v.duration) + '</b><span>Panjang video</span></div>' +
+      '<div class="ret-link">' + B.videoLink(v) + '</div></div>' +
+      B.retentionChart({ points: v.retention, duration: v.duration, color: P.color, label: 'Grafik audience retention untuk video ' + v.title });
   }
 
   function shade(hex) {

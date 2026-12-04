@@ -51,6 +51,8 @@ window.BAFAK_DEF = {
   ytSummary: ['Summary', 'Ringkasan kinerja channel YouTube BaFak.'],
   ytView: ['Total view', 'Total tayangan video, termasuk pemutaran ulang Shorts.'],
   subs: ['Subscriber', 'Jumlah akun yang berlangganan channel YouTube BaFak.'],
+  ytRetention: ['Audience Retention', 'Persentase penonton yang masih menonton di setiap detik video, sejak video diunggah (sama seperti grafik Audience retention di YouTube Studio). Garis yang turun tajam di awal berarti banyak penonton pergi di detik-detik pertama; bagian yang naik berarti ada yang ditonton ulang. Pilih video lain dari daftar di kanan atas. Tersedia untuk 30 video dengan View tertinggi. Angka "Stayed to watch" khusus Shorts tidak disediakan YouTube lewat API, jadi tidak ditampilkan.'],
+  avgDur: ['Durasi tonton rata-rata', 'Rata-rata lama penonton menonton video ini dalam satu kali tayang (menit:detik), sejak video diunggah.'],
   avgPct: ['Rata-rata % ditonton', 'Rata-rata persentase durasi video yang ditonton. Contoh: 80% berarti penonton rata-rata menyaksikan 80% durasi video.'],
   shortsSec: ['YouTube Shorts Performance', 'Indikator untuk mengukur kinerja dan daya tarik YouTube Shorts BaFak.'],
   swipe: ['Ditonton vs di-swipe', 'Perbandingan penonton yang memilih menonton Shorts dengan penonton yang langsung melewatinya.'],

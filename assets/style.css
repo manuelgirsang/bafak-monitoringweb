@@ -565,3 +565,15 @@ a.hero-media:hover .play { transform: scale(1.08); background: rgba(0,0,0,.7); }
 .banner-top .live-chip { margin-left: auto; }
 .banner-top { gap: 10px 14px; }
 @media (max-width: 640px) { .banner-top .live-chip { margin-left: 0; } }
+
+/* Audience retention (YouTube) */
+.ret-pick select { min-height: 44px; max-width: 100%; padding: 0 36px 0 12px; border-radius: 8px; border: 1px solid var(--axis); background: var(--card); color: var(--ink); font-size: 14px; color-scheme: light dark; }
+.ret-stats { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: flex-end; margin-bottom: 14px; }
+.ret-stats > div:not(.ret-link) { display: flex; flex-direction: column; gap: 2px; }
+.ret-stats b { font-size: 24px; font-variant-numeric: tabular-nums; }
+.ret-stats span { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.ret-stats .ret-link { margin-left: auto; max-width: 420px; }
+.plotwrap .ldot.ghost { opacity: 0; }
+.plotwrap .ldot.ghost.on, .plotwrap .ldot.ghost:focus { opacity: 1; }
+@media (max-width: 640px) { .ret-stats .ret-link { margin-left: 0; } .ret-pick, .ret-pick select { width: 100%; } }
+@media print { .ret-pick { display: none; } }

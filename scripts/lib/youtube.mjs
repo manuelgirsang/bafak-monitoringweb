@@ -60,17 +60,28 @@ export async function fetchYouTube(env, prev) {
   const end = todayJakarta();
   // Lifetime per-video analytics (watch time, retention, subscribers gained, shares)
   try {
-    const rows = await report(auth, { startDate: created, endDate: end, dimensions: 'video', metrics: 'views,estimatedMinutesWatched,averageViewPercentage,subscribersGained,shares', sort: '-views', maxResults: '200' });
+    const rows = await report(auth, { startDate: created, endDate: end, dimensions: 'video', metrics: 'views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained,shares', sort: '-views', maxResults: '200' });
     const byId = Object.fromEntries(rows.map((r) => [r.video, r]));
     videos.forEach((v) => {
       const a = byId[v.id];
       if (!a) return;
       v.watchHours = a.estimatedMinutesWatched / 60; // kept to the minute; the site shows minutes
       v.avgPct = r1(a.averageViewPercentage);
+      v.avgDur = a.averageViewDuration; // seconds
       v.subsGained = a.subscribersGained;
       v.shares = a.shares;
     });
   } catch (e) { console.warn('youtube per-video analytics:', e.message); }
+
+  // Audience retention curve (lifetime) for the 30 most viewed videos: share of viewers still watching at
+  // each 1% of the video. Values above 1 mean parts were rewatched. One request per video (API rule).
+  const ranked = videos.filter((v) => v.views > 0).sort((a, b) => b.views - a.views).slice(0, 30);
+  for (const v of ranked) {
+    try {
+      const rows = await report(auth, { startDate: v.published < created ? created : dateAdd(v.published, -1), endDate: end, dimensions: 'elapsedVideoTimeRatio', metrics: 'audienceWatchRatio', filters: 'video==' + v.id, sort: 'elapsedVideoTimeRatio' });
+      if (rows.length > 5) v.retention = rows.map((r) => [Math.round(r.elapsedVideoTimeRatio * 100) / 100, Math.round(r.audienceWatchRatio * 1000) / 1000]);
+    } catch (e) { console.warn('youtube retention ' + v.id + ':', e.message); break; }
+  }
 
   // Daily series for the last 365 days
   const start = dateAdd(end, -365);

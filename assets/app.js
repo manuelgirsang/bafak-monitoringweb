@@ -540,6 +540,28 @@
     return '<div class="chart-row"><div class="axis-y"><span>' + esc(o.yTitle) + '</span></div><div class="yticks" style="height:' + H + 'px"><span>' + esc(o.fmt(hi)) + '</span><span>' + esc(o.fmt(mid)) + '</span><span>' + esc(o.fmt(lo)) + '</span></div>' + svg + '</div>' +
       dateTicks(o.dates) + '<div class="axis-x-title indent">Tanggal</div>' + legend;
   }
+  function fmtDur(sec) { if (!isNum(sec)) return '—'; sec = Math.round(sec); var m = Math.floor(sec / 60), r = sec % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+  /* Audience retention: x = position in the video (0..duration), y = % of viewers still watching. */
+  function retentionChart(o) {
+    var pts = o.points, dur = o.duration || 0, H = o.height || 220, W = 600;
+    var top = Math.max(100, niceMax(Math.max.apply(null, pts.map(function (p) { return p[1] * 100; })) * 1.05));
+    function x(r) { return r * W; }
+    function y(v) { return (H - 1) - v / top * (H - 2); }
+    var line = pts.map(function (p) { return x(p[0]).toFixed(1) + ',' + y(p[1] * 100).toFixed(1); }).join(' ');
+    var area = x(pts[0][0]).toFixed(1) + ',' + (H - 1) + ' ' + line + ' ' + x(pts[pts.length - 1][0]).toFixed(1) + ',' + (H - 1);
+    var dots = pts.map(function (p, i) {
+      if (i % 2 && i !== pts.length - 1) return '';
+      return '<i class="ldot ghost" tabindex="0" data-tip="' + esc((dur ? fmtDur(p[0] * dur) + ' · ' : Math.round(p[0] * 100) + '% video · ') + Math.round(p[1] * 100) + '% penonton masih menonton') + '" style="left:' + (p[0] * 100).toFixed(2) + '%;top:' + y(p[1] * 100).toFixed(1) + 'px;background:' + o.color + '"></i>';
+    }).join('');
+    var g = [top, top / 2].map(function (v) { return '<line x1="0" y1="' + y(v).toFixed(1) + '" x2="600" y2="' + y(v).toFixed(1) + '" stroke="#EEF0F3" vector-effect="non-scaling-stroke"></line>'; }).join('');
+    var svg = '<div class="plotwrap" style="height:' + H + 'px"><svg class="plot" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + esc(o.label) + '" style="height:' + H + 'px">' + g +
+      '<line x1="0" y1="' + (H - 1) + '" x2="600" y2="' + (H - 1) + '" stroke="#CBD2DB" vector-effect="non-scaling-stroke"></line>' +
+      '<polygon points="' + area + '" fill="' + o.color + '" fill-opacity=".12"></polygon>' +
+      '<polyline points="' + line + '" fill="none" stroke="' + o.color + '" stroke-width="2.25" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline></svg>' + dots + '</div>';
+    var tk = dur ? [0, dur / 2, dur].map(fmtDur) : ['0%', '50%', '100%'];
+    return '<div class="chart-row"><div class="axis-y"><span>% penonton</span></div><div class="yticks" style="height:' + H + 'px"><span>' + Math.round(top) + '%</span><span>' + Math.round(top / 2) + '%</span><span>0%</span></div>' + svg + '</div>' +
+      '<div class="ticks indent"><span>' + tk[0] + '</span><span>' + tk[1] + '</span><span>' + tk[2] + '</span></div><div class="axis-x-title indent">Posisi dalam video</div>';
+  }
   function dateTicks(dates) {
     if (!dates.length) return '';
     var a = dates[0], m = dates[Math.floor((dates.length - 1) / 2)], b = dates[dates.length - 1];
@@ -808,7 +830,7 @@
     isAll: isAll, isDay: isDay, isToday: isToday, chartPeriod: chartPeriod, periodName: periodName, prevName: prevName, periodLabel: periodLabel, CAL: CAL, addDays: addDays,
     windowOf: windowOf, stats: stats, sum: sum, erOf: erOf, median: median, change: change, progress: progress,
     hint: hint, setupHints: setupHints, aiSection: aiSection, fillAi: fillAi, aiKind: aiKind, aiPart: aiPart, aiNote: aiNote, fmtAiTime: fmtAiTime, header: header, footer: footer, sampleBanner: sampleBanner, analysisBox: analysisBox,
-    hbarChart: hbarChart, lineChart: lineChart, dailyBars: dailyBars, columnChart: columnChart, niceMax: niceMax,
+    hbarChart: hbarChart, lineChart: lineChart, retentionChart: retentionChart, fmtDur: fmtDur, dailyBars: dailyBars, columnChart: columnChart, niceMax: niceMax,
     table: table, shortTitle: shortTitle, videoLink: videoLink, thumbBox: thumbBox, spark: spark, sparkDates: sparkDates, sparkLabel: sparkLabel, countUp: countUp, platIcon: platIcon, liveChip: liveChip, statChips: statChips, heroVideo: heroVideo
   };
 })();
