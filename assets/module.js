@@ -181,7 +181,7 @@
     var w = s.w;
     var fw = P.followerWord;
     var isAll = period === 'all';
-    var vsTxt = isAll ? '' : 'vs periode lalu';
+    var vsTxt = isAll ? '' : period === 'today' ? 'vs kemarin' : 'vs periode lalu';
     function chg(c, p) { return B.signed(B.change(c, p), function (x) { return B.dec(x, 1) + '%'; }); }
 
     var kx = ind(d, period, C.kpiExtra.key);
@@ -222,15 +222,16 @@
       }).join('') : '<p class="empty">Belum ada video pada periode ini.</p>') + '</section>';
 
     // Growth
-    var series = [{ name: fw, color: shade(P.color), values: w.cur.map(function (x) { return x.followers; }) }];
-    var growth = '<section class="card" style="gap:12px"><div class="card-title"><h2>Growth</h2>' + hint(C.growthHint || 'modGrowth') + '</div>' +
-      '<span class="lead">' + (B.isNum(s.newFollowers) ? B.signed(s.newFollowers, B.int) + ' ' + fw.toLowerCase() + ' baru, ' : '') + (B.isNum(s.lostFollowers) ? '−' + B.int(s.lostFollowers) + ' berhenti mengikuti, ' : '') + 'pertumbuhan bersih ' + B.signed(s.net, B.int) + ' pada periode ini.</span>' +
-      B.lineChart({ series: series, dates: w.cur.map(function (x) { return x.date; }), yTitle: 'Jumlah ' + fw.toLowerCase(), fmt: B.compact, label: 'Grafik garis jumlah ' + fw.toLowerCase() + ' ' + P.name + ' per hari', height: 180 }) + '</section>';
+    var gcur = period === 'today' ? B.windowOf(d, '7').cur : w.cur;
+    var series = [{ name: fw, color: shade(P.color), values: gcur.map(function (x) { return x.followers; }) }];
+    var growth = '<section class="card" style="gap:12px"><div class="card-title"><h2>Growth</h2>' + hint(C.growthHint || 'modGrowth') + (period === 'today' ? '<span class="note">grafik 7 hari terakhir, agar tren terlihat</span>' : '') + '</div>' +
+      '<span class="lead">' + (B.isNum(s.newFollowers) ? B.signed(s.newFollowers, B.int) + ' ' + fw.toLowerCase() + ' baru, ' : '') + (B.isNum(s.lostFollowers) ? '−' + B.int(s.lostFollowers) + ' berhenti mengikuti, ' : '') + 'pertumbuhan bersih ' + B.signed(s.net, B.int) + (period === 'today' ? ' hari ini.' : ' pada periode ini.') + '</span>' +
+      B.lineChart({ series: series, dates: gcur.map(function (x) { return x.date; }), yTitle: 'Jumlah ' + fw.toLowerCase(), fmt: B.compact, label: 'Grafik garis jumlah ' + fw.toLowerCase() + ' ' + P.name + ' per hari', height: 180 }) + '</section>';
 
     var all = '<section class="card"><div class="card-head"><div class="card-title"><h2>All Videos</h2>' + hint(C.allHint || 'allSec') + '</div><span class="note">Filter di bawah judul kolom, klik judul kolom untuk mengurutkan</span></div><div id="all"></div>' +
       '<p class="note">Angka per video adalah total sejak video diunggah.</p></section>';
 
-    var head = '<div class="page-head"><div class="titles"><span class="crumb"><a href="index.html">Dashboard</a> / ' + esc(P.name) + '</span><h1>' + esc(P.name) + ' · ' + esc(d.handle || P.handle) + '</h1><span class="meta-line">Periode ' + esc(B.fmtDate(w.start)) + ' – ' + esc(B.fmtDate(w.end)) +
+    var head = '<div class="page-head"><div class="titles"><span class="crumb"><a href="index.html">Dashboard</a> / ' + esc(P.name) + '</span><h1>' + esc(P.name) + ' · ' + esc(d.handle || P.handle) + '</h1><span class="meta-line">Periode ' + esc(B.rangeText(w.start, w.end)) + (period === 'today' && id === 'youtube' ? ' (data YouTube dari Google tertunda 1–2 hari)' : '') +
       (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + '</span></div>' + B.periodSelect(period) + '</div>';
 
     return B.header(id, data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + summary + section + perVideo + growth + all + '</main>' + B.footer(data);
@@ -246,7 +247,7 @@
     var out = [];
     var ch = B.change(s.views, s.viewsPrev);
     if (B.isNum(ch)) {
-      out.push('<strong>View ' + (ch >= 0 ? 'naik ' : 'turun ') + B.dec(Math.abs(ch), 1) + '% dibanding periode sebelumnya</strong>, menjadi ' + B.compact(s.views) + ' view' + (B.isNum(s.wh) ? ' dengan ' + B.int(s.wh) + ' watch hour.' : '.'));
+      out.push('<strong>View ' + (ch >= 0 ? 'naik ' : 'turun ') + B.dec(Math.abs(ch), 1) + '% dibanding ' + (period === 'today' ? 'kemarin' : 'periode sebelumnya') + '</strong>, menjadi ' + B.compact(s.views) + ' view' + (B.isNum(s.wh) ? ' dengan ' + B.int(s.wh) + ' watch hour.' : '.'));
     } else {
       out.push('<strong>Total ' + B.compact(s.views) + ' view</strong> pada periode ini' + (B.isNum(s.wh) ? ', dengan ' + B.int(s.wh) + ' watch hour.' : '.'));
     }
@@ -272,7 +273,7 @@
     var last = d.videos.map(function (v) { return v.published; }).sort().pop();
     if (last) {
       var gap = B.daysBetween(last, s.w.end);
-      out.push(gap >= 3 ? '<strong>Perlu perhatian:</strong> belum ada unggahan baru dalam ' + gap + ' hari terakhir. Rekomendasi: jaga ritme minimal satu unggahan setiap dua hari.' : '<strong>Ritme unggahan terjaga:</strong> ' + B.int(s.posts) + ' unggahan pada periode ini, terakhir ' + B.fmtDate(last) + '.');
+      out.push(gap >= 3 ? '<strong>Perlu perhatian:</strong> belum ada unggahan baru dalam ' + gap + ' hari terakhir. Rekomendasi: jaga ritme minimal satu unggahan setiap dua hari.' : (s.posts ? '<strong>Ritme unggahan terjaga:</strong> ' + B.int(s.posts) + ' unggahan pada periode ini, terakhir ' + B.fmtDate(last) + '.' : '<strong>Belum ada unggahan baru pada periode ini.</strong> Unggahan terakhir ' + B.fmtDate(last) + '.'));
     }
     return out;
   }

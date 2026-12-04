@@ -40,6 +40,7 @@
       return d.toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).replace(/\./g, '.') + ' WIB';
     } catch (e) { return d.toISOString(); }
   }
+  function rangeText(a, b) { return a === b ? fmtDay(a) : fmtDate(a) + ' – ' + fmtDate(b); }
   function deltaClass(n) { return !isNum(n) || Math.abs(n) < 0.05 ? 'flat' : n > 0 ? 'up' : 'down'; }
 
   // ---------- data ----------
@@ -76,7 +77,7 @@
   }
 
   // ---------- period ----------
-  var PERIODS = [['7', '7 hari terakhir'], ['30', '30 hari terakhir'], ['90', '90 hari terakhir'], ['all', 'Semua waktu']];
+  var PERIODS = [['today', 'Hari ini'], ['7', '7 hari terakhir'], ['30', '30 hari terakhir'], ['90', '90 hari terakhir'], ['all', 'Semua waktu']];
   function getPeriod() {
     var q = new URLSearchParams(location.search).get('periode');
     if (!q) { try { q = localStorage.getItem('bafak-periode'); } catch (e) { q = null; } }
@@ -96,7 +97,7 @@
   /* Split a platform's daily series into the current window and the window before it. */
   function windowOf(d, period) {
     var days = d.daily;
-    var n = period === 'all' ? days.length : Math.min(Number(period), days.length);
+    var n = period === 'all' ? days.length : Math.min(period === 'today' ? 1 : Number(period), days.length);
     var cur = days.slice(days.length - n);
     var prev = period === 'all' ? [] : days.slice(Math.max(0, days.length - 2 * n), days.length - n);
     return { cur: cur, prev: prev, start: cur[0] && cur[0].date, end: cur[cur.length - 1] && cur[cur.length - 1].date };
@@ -349,7 +350,7 @@
       var focus = document.activeElement && document.activeElement.getAttribute('data-f');
       var caret = focus && document.activeElement.selectionStart;
       el.innerHTML = '<div class="table-scroll"><table class="data" style="min-width:' + (o.minWidth || 760) + 'px"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
-        (rows.length ? '' : '<p class="empty">Tidak ada data yang cocok dengan filter.</p>');
+        (rows.length ? '' : '<p class="empty">Tidak ada video pada periode atau filter ini.</p>');
       if (focus) {
         var f = el.querySelector('[data-f="' + focus + '"]');
         if (f) { f.focus(); if (f.setSelectionRange && caret != null) f.setSelectionRange(caret, caret); }
@@ -374,7 +375,7 @@
   window.BAFAK = {
     DEF: DEF, PLAT: PLAT, ORDER: ORDER,
     esc: esc, isNum: isNum, int: int, dec: dec, compact: compact, pct: pct, signed: signed,
-    fmtDate: fmtDate, fmtDay: fmtDay, fmtUpdated: fmtUpdated, daysBetween: daysBetween, deltaClass: deltaClass,
+    fmtDate: fmtDate, fmtDay: fmtDay, rangeText: rangeText, fmtUpdated: fmtUpdated, daysBetween: daysBetween, deltaClass: deltaClass,
     load: load, getPeriod: getPeriod, periodSelect: periodSelect, bindPeriod: bindPeriod, PERIODS: PERIODS,
     windowOf: windowOf, stats: stats, sum: sum, erOf: erOf, median: median, change: change, progress: progress,
     hint: hint, setupHints: setupHints, header: header, footer: footer, sampleBanner: sampleBanner, analysisBox: analysisBox,

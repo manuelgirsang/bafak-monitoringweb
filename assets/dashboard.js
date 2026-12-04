@@ -73,19 +73,20 @@
 
     // ---- Growth
     var dates = [];
-    rows.forEach(function (r) { r.s.w.cur.forEach(function (x) { if (dates.indexOf(x.date) < 0) dates.push(x.date); }); });
+    var gw = function (r) { return period === 'today' ? B.windowOf(r.d, '7').cur : r.s.w.cur; };
+    rows.forEach(function (r) { gw(r).forEach(function (x) { if (dates.indexOf(x.date) < 0) dates.push(x.date); }); });
     dates.sort();
     var series = rows.map(function (r) {
       var map = {}, acc = 0;
-      r.s.w.cur.forEach(function (x) { acc += (x.newFollowers || 0) - (x.lostFollowers || 0); map[x.date] = acc; });
+      gw(r).forEach(function (x) { acc += (x.newFollowers || 0) - (x.lostFollowers || 0); map[x.date] = acc; });
       return { name: r.name, color: r.color, values: dates.map(function (dt) { return B.isNum(map[dt]) ? map[dt] : null; }) };
     });
     var dailyTotals = dates.map(function (dt) {
       var t = 0;
-      rows.forEach(function (r) { r.s.w.cur.forEach(function (x) { if (x.date === dt && B.isNum(x.views)) t += x.views; }); });
+      rows.forEach(function (r) { gw(r).forEach(function (x) { if (x.date === dt && B.isNum(x.views)) t += x.views; }); });
       return t;
     });
-    var growth = '<section class="card"><div class="card-title"><h2>Growth</h2>' + hint('growthSec') + '</div><div class="grid-2">' +
+    var growth = '<section class="card"><div class="card-title"><h2>Growth</h2>' + hint('growthSec') + (period === 'today' ? '<span class="note">grafik 7 hari terakhir, agar tren terlihat</span>' : '') + '</div><div class="grid-2">' +
       '<div class="stack"><div class="card-title"><h3>Pertumbuhan follower per platform</h3>' + hint('followerGrowth') + '</div>' +
       B.lineChart({ series: series, dates: dates, yTitle: 'Follower baru (kumulatif)', fmt: function (n) { return B.signed(n, B.compact); }, label: 'Grafik garis pertumbuhan follower per platform', legend: true, zeroBase: true }) + '</div>' +
       '<div class="stack"><div class="card-title"><h3>View harian, semua platform</h3>' + hint('dailyViews') + '</div>' +
@@ -94,7 +95,7 @@
     var top = '<section class="card"><div class="card-head"><div class="card-title"><h2>Top 10 Video</h2>' + hint('top10') + '</div><span class="note">Filter di bawah judul kolom, klik judul kolom untuk mengurutkan</span></div><div id="top"></div>' +
       '<p class="note">View, watch hour, dan engagement rate per video adalah total sejak video diunggah.</p></section>';
 
-    var head = '<div class="page-head"><div class="titles"><h1>BaFak Monitoring Page</h1><span class="meta-line">Periode ' + esc(B.fmtDate(pt.start)) + ' – ' + esc(B.fmtDate(pt.end)) +
+    var head = '<div class="page-head"><div class="titles"><h1>BaFak Monitoring Page</h1><span class="meta-line">Periode ' + esc(B.rangeText(pt.start, pt.end)) +
       (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + ' · tekan tombol <span class="hint static" aria-hidden="true">i</span> untuk melihat penjelasan</span></div>' + B.periodSelect(period) + '</div>';
 
     return B.header('dashboard', data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + summary + comparison + charts + growth + top + '</main>' + B.footer(data);
