@@ -760,6 +760,25 @@
   }
   setupTips();
 
+  /* Auto-update: GitHub Pages lets browsers keep a page for up to 10 minutes. Open pages check version.txt
+     (never cached) and reload once when a newer version of the site has been published. */
+  (function autoUpdate() {
+    var m = document.querySelector('meta[name="bafak-build"]'), mine = m && m.content;
+    if (!mine || mine === 'build-dev' || !window.fetch) return;
+    function check() {
+      fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
+        v = v.trim();
+        if (!/^build-[0-9a-f]{7}$/.test(v) || v === mine) return;
+        var key = 'bafak-reloaded-' + v;
+        try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) { /* ignore */ }
+        location.reload();
+      }).catch(function () { /* offline: try again later */ });
+    }
+    check();
+    setInterval(check, 5 * 60 * 1000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+  })();
+
   window.BAFAK = {
     DEF: DEF, PLAT: PLAT, ORDER: ORDER,
     esc: esc, isNum: isNum, int: int, dec: dec, compact: compact, pct: pct, signed: signed,

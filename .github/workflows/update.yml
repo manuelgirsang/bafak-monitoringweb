@@ -85,6 +85,9 @@ jobs:
           fi
           # Cache-busting: give scripts and styles a new URL on every deploy so browsers load the latest version.
           sed -i "s/?v=dev/?v=${GITHUB_SHA::7}-${GITHUB_RUN_NUMBER}/g" _site/*.html
+          # Code version: open pages compare it with version.txt and reload themselves after a new code deploy.
+          sed -i "s/build-dev/build-${GITHUB_SHA::7}/g" _site/*.html
+          echo "build-${GITHUB_SHA::7}" > _site/version.txt
           rm -rf store/.git
 
       - uses: actions/configure-pages@v5
