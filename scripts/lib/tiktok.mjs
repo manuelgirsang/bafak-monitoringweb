@@ -46,7 +46,7 @@ export async function fetchTikTok(env, prev, outDir = 'data') {
   if (t.refresh_token) saveToken(file, env.TIKTOK_CLIENT_SECRET, t.refresh_token);
   const auth = { Authorization: 'Bearer ' + t.access_token };
 
-  const user = (await http('https://open.tiktokapis.com/v2/user/info/?fields=display_name,username,follower_count,likes_count,video_count', { headers: auth })).data.user;
+  const user = (await http('https://open.tiktokapis.com/v2/user/info/?fields=display_name,follower_count,likes_count,video_count', { headers: auth })).data.user;
 
   const videos = [];
   let cursor = null, more = true;
@@ -67,5 +67,5 @@ export async function fetchTikTok(env, prev, outDir = 'data') {
   const daily = upsertSnapshotDay(prev?.daily || [], todayJakarta(), {
     followers: num(user.follower_count), views: total('views'), likes: total('likes'), comments: total('comments'), shares: total('shares'), saves: null, watchHours: null
   });
-  return { platform: 'tiktok', handle: '@' + (user.username || 'bafakbapakfakta'), daily, videos };
+  return { platform: 'tiktok', handle: '@' + 'bafakbapakfakta', daily, videos };
 }
