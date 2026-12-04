@@ -62,10 +62,12 @@ export async function fetchFacebook(env, prev) {
     });
   }
   const seen = new Set(videos.map((v) => v.id));
-  const vids = await pages(`${pid}/videos?fields=id,title,description,created_time,permalink_url,length,likes.summary(true).limit(0),comments.summary(true).limit(0)&limit=50`, tk).catch((e) => { warnOnce('facebook videos', e.message); return []; });
-  if (vids[0]) console.log('facebook first video likes/comments:', JSON.stringify({ likes: vids[0].likes, comments: vids[0].comments }));
+  const vids = await pages(`${pid}/videos?fields=id,title,description,created_time,permalink_url,length,published,status,likes.summary(true).limit(0),comments.summary(true).limit(0)&limit=50`, tk).catch((e) => { warnOnce('facebook videos', e.message); return []; });
+  console.log('facebook /videos status:', JSON.stringify(vids.map((v) => [v.published, v.status?.video_status, v.status?.publishing_phase?.status])));
   for (const v of vids) {
     if (seen.has(v.id)) continue;
+    // Like YouTube, only published videos count; scheduled or draft uploads are left out.
+    if (v.published === false) continue;
     const i = await insights(v.id, ['total_video_views', 'total_video_avg_time_watched', 'total_video_view_total_time'], tk);
     videos.push({
       id: v.id, kind: 'Video', title: (v.title || v.description || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
