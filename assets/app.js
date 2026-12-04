@@ -417,17 +417,21 @@
   }
   /* AI Insight exists for one day or one calendar month (also the running month up to today), not for free ranges.
      Day: the newest run for today, otherwise the last run of that day. Month: the last run of that month. */
+  /* A full calendar week: Monday to Sunday. */
+  function isWeek(r) { return new Date(r.start + 'T00:00:00Z').getUTCDay() === 1 && r.end === addDays(r.start, 6); }
   function aiKind(period) {
     if (!periodChosen && period === defaultPeriod()) return 'latest';
     var r = periodRange(period);
     if (r.start === r.end) return 'day';
     if (r.start.slice(8) === '01' && r.start.slice(0, 7) === r.end.slice(0, 7) && (r.end === monthEnd(r.start.slice(0, 7)) || r.end === CAL.today)) return 'month';
+    if (isWeek(r)) return 'week';
     return null;
   }
   function aiFor(period) {
     var r = periodRange(period), kind = aiKind(period);
     if (kind === 'latest') return aiGet('latest.json');
     if (kind === 'month') return aiGet('months/' + r.start.slice(0, 7) + '.json');
+    if (kind === 'week') return aiGet('weeks/' + r.start + '.json');
     if (kind !== 'day') return Promise.resolve(null);
     if (r.end === CAL.today) return aiGet('latest.json').then(function (ai) { return ai && aiDate(ai) === r.end ? ai : aiGet('days/' + r.end + '.json'); });
     return aiGet('days/' + r.end + '.json');
@@ -438,6 +442,7 @@
     var when = '<strong>' + esc(fmtAiTime(ai.generatedAt)) + '</strong>';
     if (kind === 'latest') return 'Analisa AI harian terbaru: ' + when + '.';
     var what = kind === 'month' ? 'Analisa AI bulan ' + MONTHS_FULL[+r.start.slice(5, 7) - 1] + ' ' + r.start.slice(0, 4) + ', terakhir diperbarui ' :
+      kind === 'week' ? 'Analisa AI minggu ' + rangeText(r.start, r.end) + ', dibuat ' :
       r.end === CAL.today ? 'Analisa AI terakhir: ' : 'Analisa AI terakhir pada tanggal ini: ';
     return what + when + '.';
   }
@@ -448,7 +453,8 @@
   function aiCard(ai, scope, period) {
     var a = aiPart(ai, scope), kind = aiKind(period), body;
     if (a) body = '<p class="ai-note">' + aiNote(ai, period) + '</p><div class="ai-grid">' + aiList('Analisa', a.analisa) + aiList('Saran', a.saran) + aiList('Rekomendasi Konten', a.ide) + '</div>';
-    else if (!kind) body = '<p class="ai-note">Analisa AI tersedia per hari dan per bulan. Pilih satu tanggal (tanggal awal dan akhir sama) atau satu bulan penuh (tanggal 1 sampai akhir bulan) untuk melihatnya.</p>';
+    else if (!kind) body = '<p class="ai-note">Analisa AI tersedia per hari, per minggu, dan per bulan. Pilih satu tanggal (tanggal awal dan akhir sama), satu minggu (Senin sampai Minggu), atau satu bulan penuh (tanggal 1 sampai akhir bulan) untuk melihatnya.</p>';
+    else if (kind === 'week') body = '<p class="ai-note">Belum ada analisa AI untuk minggu ini. Analisa mingguan dibuat setiap Senin pagi (sekitar 09.00 WIB) untuk minggu Senin–Minggu sebelumnya.</p>';
     else body = '<p class="ai-note">Belum ada analisa AI untuk ' + (kind === 'month' ? 'bulan' : 'tanggal') + ' ini. Analisa AI tersimpan sejak 4 Desember 2026 dan dibuat 4 kali sehari (' + AI_TIMES + ').</p>';
     return '<div class="card-title"><h2>AI Insight</h2>' + hint('aiSec') + '</div>' + body;
   }
