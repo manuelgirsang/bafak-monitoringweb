@@ -92,7 +92,7 @@
   // Older saved values ('today', '7', '30', '90', 'all', 'm:YYYY-MM', 'y:YYYY') are still understood.
   var MONTHS_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
   var CAL = { today: null, first: null };
-  var DEFAULT_DAYS = 30;
+  var DEFAULT_DAYS = 1; // default period: today (Jakarta)
   function jakartaToday() { return new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); }
   function addDays(s, n) { var d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   function monthEnd(ym) { var p = ym.split('-'); return new Date(Date.UTC(+p[0], +p[1], 0)).toISOString().slice(0, 10); }
@@ -119,10 +119,13 @@
   }
   function normPeriod(q) { var r = bounds(q); return r ? rangeValue(r[0], r[1]) : null; }
   function defaultPeriod() { return rangeValue(addDays(CAL.today, -(DEFAULT_DAYS - 1)), CAL.today); }
+  // True once the visitor has picked a period (or opened a link with one); until then AI Insight shows the newest daily run.
+  var periodChosen = false;
   function getPeriod() {
     var q = new URLSearchParams(location.search).get('periode');
     if (q && q.indexOf(':') < 0 && q.indexOf('_') > 0) q = 'r:' + q;
     if (!normPeriod(q)) { try { q = sessionStorage.getItem('bafak-periode'); } catch (e) { q = null; } }
+    periodChosen = !!normPeriod(q);
     return normPeriod(q) || defaultPeriod();
   }
   function isFullMonth(a, b) { return a.slice(8) === '01' && b === monthEnd(a.slice(0, 7)); }
@@ -169,7 +172,7 @@
     return 'periode lalu';
   }
   function periodLabel(period) { var r = periodRange(period); return r.start === r.end ? fmtDay(r.start) : rangeText(r.start, r.end); }
-  function setPeriod(v) { try { sessionStorage.setItem('bafak-periode', v); } catch (e) { /* ignore */ } }
+  function setPeriod(v) { periodChosen = true; try { sessionStorage.setItem('bafak-periode', v); } catch (e) { /* ignore */ } }
   function periodSelect(cur) {
     var r = periodRange(cur);
     function field(id, val, label) {
@@ -281,7 +284,7 @@
   function change(cur, prev) { return isNum(cur) && isNum(prev) && prev !== 0 ? (cur - prev) / prev * 100 : null; }
 
   /* Progress score for the selected period vs the period just before it (today vs yesterday, 7 days vs the
-     7 days before, a month vs the previous month...). Weights agreed with Ephine: views 40%, net new followers 40%,
+     7 days before, a month vs the previous month...). Agreed weights: views 40%, net new followers 40%,
      engagement rate 20%. 100 = same as the previous period. Returns {reason} when it cannot be computed. */
   function progress(d, period) {
     if (isAll(period)) return { reason: 'Skor kemajuan butuh periode pembanding. Rentang ini sudah mencakup semua data sejak unggahan pertama.' };
@@ -375,6 +378,7 @@
   /* AI Insight exists for one day or one calendar month (also the running month up to today), not for free ranges.
      Day: the newest run for today, otherwise the last run of that day. Month: the last run of that month. */
   function aiKind(period) {
+    if (!periodChosen && period === defaultPeriod()) return 'latest';
     var r = periodRange(period);
     if (r.start === r.end) return 'day';
     if (r.start.slice(8) === '01' && r.start.slice(0, 7) === r.end.slice(0, 7) && (r.end === monthEnd(r.start.slice(0, 7)) || r.end === CAL.today)) return 'month';
@@ -382,6 +386,7 @@
   }
   function aiFor(period) {
     var r = periodRange(period), kind = aiKind(period);
+    if (kind === 'latest') return aiGet('latest.json');
     if (kind === 'month') return aiGet('months/' + r.start.slice(0, 7) + '.json');
     if (kind !== 'day') return Promise.resolve(null);
     if (r.end === CAL.today) return aiGet('latest.json').then(function (ai) { return ai && aiDate(ai) === r.end ? ai : aiGet('days/' + r.end + '.json'); });
@@ -391,6 +396,7 @@
   function aiNote(ai, period) {
     var r = periodRange(period), kind = aiKind(period);
     var when = '<strong>' + esc(fmtAiTime(ai.generatedAt)) + '</strong>';
+    if (kind === 'latest') return 'Analisa AI harian terbaru: ' + when + '. Analisa AI dibuat 4 kali sehari (' + AI_TIMES + '), sedangkan angka dan grafik diperbarui otomatis setiap 30 menit. Pilih satu tanggal atau satu bulan di Periode untuk melihat analisa AI lainnya.';
     var what = kind === 'month' ? 'Analisa AI bulan ' + MONTHS_FULL[+r.start.slice(5, 7) - 1] + ' ' + r.start.slice(0, 4) + ', terakhir diperbarui ' :
       r.end === CAL.today ? 'Analisa AI terakhir: ' : 'Analisa AI terakhir pada tanggal ini: ';
     return what + when + '. Analisa AI dibuat 4 kali sehari (' + AI_TIMES + '), sedangkan angka dan grafik diperbarui otomatis setiap 30 menit.';
@@ -585,7 +591,8 @@
   }
 
   function shortTitle(t, n) { t = String(t || '').replace(/\s+/g, ' ').trim(); n = n || 28; return t.length > n ? t.slice(0, n - 1) + '…' : t; }
-  function videoLink(v) { return v.url ? '<a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + '</a>' : esc(v.title); }
+  // Only real web links become clickable (guards against odd values such as javascript: URLs in API data).
+  function videoLink(v) { return /^https:\/\//i.test(v.url || '') ? '<a href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' + esc(v.title) + '</a>' : esc(v.title); }
 
   window.BAFAK = {
     DEF: DEF, PLAT: PLAT, ORDER: ORDER,

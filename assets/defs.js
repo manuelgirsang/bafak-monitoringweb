@@ -1,8 +1,8 @@
 /* Label definitions for the "i" hint popups.
-   Texts marked [Ephine] come from Ephine's revised hint list (source of truth).
+   Texts come from the owner's revised hint list (source of truth).
    Texts for TikTok, Facebook and Instagram modules are new drafts in the same style. */
 window.BAFAK_DEF = {
-  // ---- Shared [Ephine]
+  // ---- Shared
   period: ['Periode', 'Rentang waktu data yang ditampilkan.'],
   analysis: ['Short Analysis', 'Ringkasan analisis kinerja berdasarkan data.'],
   wh: ['Watch hour', 'Total waktu yang digunakan penonton untuk menonton konten, dalam jam.'],
@@ -11,7 +11,7 @@ window.BAFAK_DEF = {
   upload: ['Upload date', 'Tanggal pertama video diunggah.'],
   view: ['View', 'Jumlah tayangan konten. Setiap platform memiliki metode penghitungan tersendiri.'],
 
-  // ---- Dashboard [Ephine]
+  // ---- Dashboard
   summary: ['Summary', 'Ringkasan kinerja BaFak di seluruh platform media sosial.'],
   progress: ['Skor kemajuan', 'Skor perubahan kinerja dibandingkan periode sebelumnya. Di atas 100 berarti meningkat, di bawah 100 berarti menurun, dan 100 berarti tetap.'],
   comparison: ['Platform Comparison', 'Perbandingan kinerja seluruh platform dalam satu tabel.'],
@@ -47,7 +47,7 @@ window.BAFAK_DEF = {
   avgTime: ['Rata-rata waktu tonton', 'Rata-rata durasi penonton menyaksikan video, dalam detik.'],
   notAvail: ['Tidak tersedia via API', 'Data tidak dapat diambil secara otomatis karena tidak disediakan oleh platform.'],
 
-  // ---- YouTube [Ephine]
+  // ---- YouTube
   ytSummary: ['Summary', 'Ringkasan kinerja channel YouTube BaFak.'],
   ytView: ['Total view', 'Total tayangan video, termasuk pemutaran ulang Shorts.'],
   subs: ['Subscriber', 'Jumlah akun yang berlangganan channel YouTube BaFak.'],

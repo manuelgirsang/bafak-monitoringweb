@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <title>TikTok Callback</title>
 <style>
   body { font-family: system-ui, sans-serif; background: #f6f5f1; color: #222; margin: 0; padding: 32px 16px; }
@@ -25,28 +27,6 @@
   </form>
   <p id="note" hidden>Kode ini hanya berlaku beberapa menit dan hanya bisa dipakai sekali.</p>
 </main>
-<script>
-  const q = new URLSearchParams(location.search);
-  const code = q.get('code'), err = q.get('error');
-  const msg = document.getElementById('msg'), box = document.getElementById('code'), btn = document.getElementById('copy');
-  if (code) {
-    msg.textContent = 'Berhasil. Salin kode di bawah lalu tempel di langkah berikutnya.';
-    box.textContent = code; box.hidden = false; btn.hidden = false; document.getElementById('note').hidden = false;
-    btn.onclick = () => navigator.clipboard.writeText(code).then(() => { btn.textContent = 'Tersalin'; });
-  } else {
-    msg.textContent = (err ? 'TikTok menolak: ' + err + ' ' + (q.get('error_description') || '') + '. ' : '') +
-      'Tempel Client key aplikasi TikTok (versi Sandbox), lalu login dengan akun TikTok yang ingin dipantau.';
-    const form = document.getElementById('start'); form.hidden = false;
-    form.onsubmit = (e) => {
-      e.preventDefault();
-      const p = new URLSearchParams({
-        client_key: document.getElementById('ck').value.trim(), response_type: 'code',
-        scope: 'user.info.basic,user.info.stats,video.list',
-        redirect_uri: location.origin + location.pathname, state: Math.random().toString(36).slice(2)
-      });
-      location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + p;
-    };
-  }
-</script>
+<script src="assets/tiktok-callback.js?v=dev"></script>
 </body>
 </html>
