@@ -135,8 +135,10 @@
     var top = '<section class="card"><div class="card-head"><div class="card-title"><h2>Top 10 Video</h2>' + hint('top10') + '</div></div><div id="top"></div>' +
       '</section>';
 
-    var head = '<div class="page-head"><div class="titles"><span class="kicker">Laporan Monitoring Media Sosial</span><h1>BaFak Monitoring Page</h1><span class="meta-line">Periode ' + esc(B.rangeText(pt.start, pt.end)) +
-      (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + ' · Tombol <span class="hint static" aria-hidden="true">i</span> untuk melihat penjelasan</span></div><div class="head-row"><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div>' + B.socialLinks(data.shown) + '</div></div>';
+    var head = '<div class="page-head banner"><div class="banner-top"><img class="banner-logo" src="assets/logo.jpg" alt="Logo BaFak"><div class="titles"><span class="kicker">Laporan Monitoring Media Sosial</span><h1>BaFak Monitoring Page</h1><span class="meta-line">Periode ' + esc(B.rangeText(pt.start, pt.end)) +
+      ' · Tombol <span class="hint static" aria-hidden="true">i</span> untuk melihat penjelasan</span></div>' + B.liveChip(data.updated) + '</div>' +
+      B.statChips([['total view', B.isNum(vT) ? B.compact(vT) : '—'], ['total follower', B.isNum(fT) ? B.compact(fT) : '—'], ['video diunggah', B.isNum(pT) ? B.int(pT) : '—'], ['platform terhubung', String(data.shown.length)]]) +
+      '<div class="head-row"><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div>' + B.socialLinks(data.shown) + '</div></div>';
 
     var heroList = [];
     data.shown.forEach(function (id) { B.stats(data.platforms[id], period).videos.forEach(function (v) { heroList.push(v); }); });
