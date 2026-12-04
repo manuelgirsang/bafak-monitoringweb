@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-04T16:50:00+07:00",
+  "window": {
+    "label": "26 November 2026",
+    "start": "2026-11-26",
+    "end": "2026-11-26"
+  },
+  "home": {
+    "analisa": [
+      "Analisa susulan dibuat 4 Desember 2026. Angka per video adalah total sampai 4 Desember, karena TikTok dan Facebook baru dicatat harian mulai 4 Desember.",
+      "Satu video diunggah: \"Scroll HP Sebelum Tidur Bikin Susah Tidur?\". Di YouTube kini 356 views, di TikTok 124 views.",
+      "Views YouTube harian turun dari 946 menjadi 703, sedangkan subscriber bertambah 3 dan berkurang 1."
+    ],
+    "saran": [
+      "Topik kebiasaan sehari-hari kurang kuat dibanding fakta tentang Indonesia; uji judul yang lebih mengejutkan untuk topik kesehatan.",
+      "Pertahankan ritme minimal satu video per hari."
+    ],
+    "ide": [
+      "\"Tidur Siang 20 Menit Bikin Lebih Pintar?\" dengan judul berupa pertanyaan yang dijawab di akhir video."
+    ]
+  },
+  "youtube": {
+    "analisa": [
+      "YouTube 26 November: 703 views (turun dari 946), 3 subscriber baru dan 1 berhenti, rata-rata ditonton 43,1%.",
+      "\"Scroll HP Sebelum Tidur Bikin Susah Tidur?\" hanya 356 views, terendah di antara video November yang sudah berjalan beberapa hari."
+    ],
+    "saran": [
+      "Buka video dengan klaim yang lebih tegas di 2 detik pertama, karena retensi di bawah 45% membuat feed Shorts jarang menyebarkannya."
+    ],
+    "ide": [
+      "\"HP di Kamar Bikin Kamu Lebih Cepat Tua?\" dengan pembuka yang lebih dramatis."
+    ]
+  },
+  "tiktok": {
+    "analisa": [
+      "TikTok tidak memberikan angka harian ke belakang; pencatatan harian baru dimulai 4 Desember, jadi yang bisa dinilai adalah video yang diunggah hari itu.",
+      "\"Scroll HP Sebelum Tidur Bikin Susah Tidur?\" meraih 124 views dan 3 like sampai 4 Desember."
+    ],
+    "saran": [
+      "Gunakan teks besar di layar sejak detik pertama, karena penonton TikTok cepat menggeser video yang tidak langsung jelas topiknya."
+    ],
+    "ide": [
+      "\"Mode Gelap HP Benar-Benar Lebih Sehat?\""
+    ]
+  },
+  "facebook": {
+    "analisa": [
+      "Halaman Facebook belum mengunggah Reels pada tanggal ini (Reels pertama tayang 29 November)."
+    ],
+    "saran": [
+      "Siapkan Halaman Facebook (foto profil, deskripsi) sebelum mulai mengunggah Reels."
+    ],
+    "ide": [
+      "Reels perkenalan singkat \"Apa itu Bapak Fakta?\"."
+    ]
+  }
+}

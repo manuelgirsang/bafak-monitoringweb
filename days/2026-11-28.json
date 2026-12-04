@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-04T16:50:00+07:00",
+  "window": {
+    "label": "28 November 2026",
+    "start": "2026-11-28",
+    "end": "2026-11-28"
+  },
+  "home": {
+    "analisa": [
+      "Analisa susulan dibuat 4 Desember 2026. Angka per video adalah total sampai 4 Desember, karena TikTok dan Facebook baru dicatat harian mulai 4 Desember.",
+      "Satu video diunggah: \"Kok Menguap Menular?!\" (YouTube 570 views, TikTok 129 views dengan 3 share).",
+      "Views YouTube harian melonjak dua kali lipat menjadi 2.019, terutama dari video-video sebelumnya yang mulai didorong feed Shorts (1.948 views dari feed)."
+    ],
+    "saran": [
+      "Lonjakan ini menunjukkan algoritma mulai mengenali channel; jaga konsistensi unggahan.",
+      "Video menguap paling banyak di-share di TikTok; topik yang bisa dicoba langsung oleh penonton cocok untuk dibagikan."
+    ],
+    "ide": [
+      "\"Coba Tahan Kedip 30 Detik, Ini yang Terjadi\" dengan ajakan mencoba."
+    ]
+  },
+  "youtube": {
+    "analisa": [
+      "YouTube 28 November: 2.019 views (naik dari 993), 2 subscriber baru, 2 share, rata-rata ditonton 53,1%.",
+      "Hampir semua views (1.948) datang dari feed Shorts, artinya distribusi YouTube sudah berjalan."
+    ],
+    "saran": [
+      "Unggah di jam yang sama setiap hari agar penonton yang sudah datang bisa kembali."
+    ],
+    "ide": [
+      "\"Kenapa Kita Merinding Saat Dengar Lagu?\""
+    ]
+  },
+  "tiktok": {
+    "analisa": [
+      "TikTok tidak memberikan angka harian ke belakang; pencatatan harian baru dimulai 4 Desember, jadi yang bisa dinilai adalah video yang diunggah hari itu.",
+      "\"Kok Menguap Menular?!\" meraih 129 views dan 3 share, share terbanyak kedua di antara video TikTok BaFak."
+    ],
+    "saran": [
+      "Ajak penonton menandai teman di komentar untuk video yang bisa langsung dicoba."
+    ],
+    "ide": [
+      "\"Tes: Kamu Bisa Jilat Siku Sendiri?\""
+    ]
+  },
+  "facebook": {
+    "analisa": [
+      "Halaman Facebook belum mengunggah Reels pada tanggal ini (Reels pertama tayang 29 November)."
+    ],
+    "saran": [
+      "Unggah Reels yang sama di Facebook mulai besok."
+    ],
+    "ide": [
+      "\"Kok Menguap Menular?!\" sebagai Reels."
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-04T16:50:00+07:00",
+  "window": {
+    "label": "3 Desember 2026",
+    "start": "2026-12-03",
+    "end": "2026-12-03"
+  },
+  "home": {
+    "analisa": [
+      "Analisa susulan dibuat 4 Desember 2026. Angka per video adalah total sampai 4 Desember, karena TikTok dan Facebook baru dicatat harian mulai 4 Desember.",
+      "Dua video diunggah: \"Danau Bisa Berubah Warna di Indonesia?!\" (YouTube 1.409 views, TikTok 171 views, Facebook 166 views) dan \"Hewan Ini Punya 3 Jantung dan Darah Biru?!\" (YouTube 1.235 views).",
+      "Video danau menjadi video pertama yang menembus 100 views di Facebook."
+    ],
+    "saran": [
+      "Tema keajaiban alam Indonesia berhasil di tiga platform sekaligus; prioritaskan seri alam."
+    ],
+    "ide": [
+      "\"Gunung Berapi Biru Ada di Indonesia?!\" (Kawah Ijen)"
+    ]
+  },
+  "youtube": {
+    "analisa": [
+      "Data harian YouTube 3 Desember belum tersedia (laporan Google tertunda).",
+      "\"Danau Bisa Berubah Warna\" kini 1.409 views dan \"Hewan Ini Punya 3 Jantung\" 1.235 views, keduanya di atas median channel."
+    ],
+    "saran": [
+      "Lanjutkan seri alam dan hewan unik karena keduanya konsisten di atas 1.200 views."
+    ],
+    "ide": [
+      "\"Gurita Punya 9 Otak?!\" sebagai lanjutan video hewan."
+    ]
+  },
+  "tiktok": {
+    "analisa": [
+      "TikTok tidak memberikan angka harian ke belakang; pencatatan harian baru dimulai 4 Desember, jadi yang bisa dinilai adalah video yang diunggah hari itu.",
+      "\"Danau Bisa Ganti Warna\" meraih 171 views dan 9 like, \"Hewan 3 Jantung\" 153 views."
+    ],
+    "saran": [
+      "Gunakan emoji dan pertanyaan di awal deskripsi seperti video danau, karena engagement-nya baik."
+    ],
+    "ide": [
+      "\"Pantai Pink Ada di Indonesia?!\""
+    ]
+  },
+  "facebook": {
+    "analisa": [
+      "\"Danau Bisa Ganti Warna\" meraih 166 views dengan rata-rata ditonton 6,1 detik, terbaik di Facebook sejauh ini.",
+      "Penonton Facebook lebih tertarik pada visual alam yang memukau."
+    ],
+    "saran": [
+      "Utamakan video alam dengan visual kuat di Facebook."
+    ],
+    "ide": [
+      "Reels \"Danau Tiga Warna Kelimutu dari Dekat\"."
+    ]
+  }
+}

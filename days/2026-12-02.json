@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-12-04T16:50:00+07:00",
+  "window": {
+    "label": "2 Desember 2026",
+    "start": "2026-12-02",
+    "end": "2026-12-02"
+  },
+  "home": {
+    "analisa": [
+      "Analisa susulan dibuat 4 Desember 2026. Angka per video adalah total sampai 4 Desember, karena TikTok dan Facebook baru dicatat harian mulai 4 Desember.",
+      "Dua video diunggah: \"Hanya di Indonesia Nanti = Tidak\" (YouTube 1.268 views) dan \"Mudik Terbesar Ada di Indonesia\" (YouTube 1.443 views).",
+      "Data harian YouTube untuk 2 Desember belum dirilis Google, jadi penilaian memakai total per video."
+    ],
+    "saran": [
+      "Tema budaya sehari-hari Indonesia terus kuat di semua platform; jadikan seri \"Hanya di Indonesia\"."
+    ],
+    "ide": [
+      "\"Hanya di Indonesia: Jam Karet\""
+    ]
+  },
+  "youtube": {
+    "analisa": [
+      "Data harian YouTube 2 Desember belum tersedia (laporan Google tertunda).",
+      "\"Mudik Terbesar Ada di Indonesia\" kini 1.443 views dan 2 subscriber, rata-rata ditonton 47%; \"Nanti = Tidak\" 1.268 views."
+    ],
+    "saran": [
+      "Gunakan label seri \"Hanya di Indonesia\" di judul agar penonton mengenali format."
+    ],
+    "ide": [
+      "\"Hanya di Indonesia: Basa-basi Sebelum Pulang\""
+    ]
+  },
+  "tiktok": {
+    "analisa": [
+      "TikTok tidak memberikan angka harian ke belakang; pencatatan harian baru dimulai 4 Desember, jadi yang bisa dinilai adalah video yang diunggah hari itu.",
+      "\"Di Indonesia Nanti = Tidak\" meraih 180 views, tertinggi di TikTok BaFak; \"Mudik Terbesar\" 153 views."
+    ],
+    "saran": [
+      "Topik kebiasaan bahasa sehari-hari paling kuat di TikTok; buat lanjutannya."
+    ],
+    "ide": [
+      "\"Di Indonesia 'Bentar' = 1 Jam\""
+    ]
+  },
+  "facebook": {
+    "analisa": [
+      "\"Nanti = Tidak\" meraih 28 views, terbanyak di Facebook sampai saat itu; \"Mudik\" 0 views."
+    ],
+    "saran": [
+      "Topik humor budaya mulai menarik penonton Facebook; utamakan topik serupa."
+    ],
+    "ide": [
+      "Reels \"Kebiasaan Orang Indonesia yang Bikin Bule Bingung\"."
+    ]
+  }
+}

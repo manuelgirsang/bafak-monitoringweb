@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-04T16:50:00+07:00",
+  "window": {
+    "label": "30 November 2026",
+    "start": "2026-11-30",
+    "end": "2026-11-30"
+  },
+  "home": {
+    "analisa": [
+      "Analisa susulan dibuat 4 Desember 2026. Angka per video adalah total sampai 4 Desember, karena TikTok dan Facebook baru dicatat harian mulai 4 Desember.",
+      "Dua video diunggah: \"Indonesia Punya 700 Bahasa?!\" (YouTube 1.560 views, 6 subscriber) dan \"Indonesia Paling Dermawan di Dunia\" (YouTube 1.206 views).",
+      "Views YouTube harian 1.910 (sedikit turun dari 2.027), subscriber naik 6 dan berkurang 3."
+    ],
+    "saran": [
+      "Tema kebanggaan Indonesia menghasilkan subscriber paling banyak; jadikan pilar utama.",
+      "Perhatikan 3 subscriber yang berhenti: jaga kualitas dan konsistensi tema."
+    ],
+    "ide": [
+      "\"Indonesia Juara Dunia di Bidang Apa Saja?\""
+    ]
+  },
+  "youtube": {
+    "analisa": [
+      "YouTube 30 November: 1.910 views, 6 subscriber baru dan 3 berhenti, rata-rata ditonton 43,5%.",
+      "\"Indonesia Punya 700 Bahasa?!\" kini 1.560 views dengan 6 subscriber, sama dengan video pertama sebagai penarik subscriber terbaik."
+    ],
+    "saran": [
+      "Buat lanjutan dari video bahasa, karena topik ini menarik subscriber."
+    ],
+    "ide": [
+      "\"Bahasa Daerah yang Hampir Punah di Indonesia\""
+    ]
+  },
+  "tiktok": {
+    "analisa": [
+      "TikTok tidak memberikan angka harian ke belakang; pencatatan harian baru dimulai 4 Desember, jadi yang bisa dinilai adalah video yang diunggah hari itu.",
+      "\"Negara Paling Dermawan\" meraih 142 views dan 9 like; \"700 Bahasa\" 114 views."
+    ],
+    "saran": [
+      "Gunakan kalimat pembuka yang langsung menyebut klaimnya, karena teks deskripsi panjang tidak terbaca di For You."
+    ],
+    "ide": [
+      "\"Kata Bahasa Indonesia yang Ternyata dari Bahasa Asing\""
+    ]
+  },
+  "facebook": {
+    "analisa": [
+      "\"700 Bahasa\" meraih 7 views (rata-rata ditonton 2,7 detik); \"Negara Paling Dermawan\" 0 views.",
+      "Penonton Facebook cepat menggeser video; 3 detik pertama perlu lebih kuat."
+    ],
+    "saran": [
+      "Tambahkan teks judul besar di frame pertama khusus untuk Facebook."
+    ],
+    "ide": [
+      "\"Indonesia Negara Paling Dermawan 7 Tahun Berturut-turut\" dengan teks besar di awal."
+    ]
+  }
+}
