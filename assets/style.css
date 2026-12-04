@@ -483,3 +483,24 @@ a.hero-media:hover .play { transform: scale(1.08); background: rgba(0,0,0,.7); }
   [style*="background:#111111"]:not(.social-btn):not(.vthumb), [style*="background: #111111"]:not(.social-btn) { background: #D4D4D8 !important; }
   polyline[stroke="#111111"] { stroke: #D4D4D8; }
 }
+
+/* ---------- Wide screens: use the full width, put related sections side by side ---------- */
+.duo { display: flex; flex-direction: column; gap: 24px; }
+.pv-grid { display: flex; flex-direction: column; gap: 28px; }
+@media (min-width: 1280px) {
+  .wrap { max-width: 1560px; padding: 0 32px; }
+  .duo { display: grid; gap: 24px; align-items: start; }
+  .duo-top { grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr); }
+  .duo-top:has(> :only-child) { grid-template-columns: 1fr; }
+  .duo-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .duo > .card { height: 100%; }
+  /* Best video as a tall card next to Summary */
+  .duo-top .hero { grid-template-columns: 1fr; border-left: 0; border-top: 4px solid var(--accent); gap: 16px; }
+  .duo-top .hero-title { font-size: 22px; }
+  .pv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .duo-even .table-scroll table.data { min-width: 0 !important; }
+}
+@media (min-width: 1280px) and (max-width: 1500px) { .duo-top .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .duo-top .kpi:nth-child(4) { padding-left: 0; border-left: 0; } }
+@media print { .duo, .pv-grid { display: flex !important; flex-direction: column; } .duo-top .hero { border-top: 0; } }
+@media (min-width: 1280px) { .duo-top > .hero { height: auto; align-self: start; } }

@@ -140,7 +140,7 @@
 
     var heroList = [];
     data.shown.forEach(function (id) { B.stats(data.platforms[id], period).videos.forEach(function (v) { heroList.push(v); }); });
-    return B.header('dashboard', data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + B.heroVideo(heroList, period) + summary + B.aiSection() + comparison + charts + growth + top + '</main>' + B.footer(data);
+    return B.header('dashboard', data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + '<div class="duo duo-top">' + summary + B.heroVideo(heroList, period) + '</div>' + B.aiSection() + comparison + charts + growth + top + '</main>' + B.footer(data);
   }
 
   /* Short Analysis follows the selected period: each figure is compared with the period just before it

@@ -224,10 +224,10 @@
     var pool = s.videos;
     var top = pool.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, 10);
     var perVideo = '<section class="card" style="gap:28px"><div class="card-title"><h2>Per Video <span style="font-weight:400;color:var(--muted);font-size:15px">(10 teratas)</span></h2>' + hint(C.perVideoHint || 'perVideoSec') + '</div>' +
-      (top.length ? C.perVideo.map(function (c) {
+      (top.length ? '<div class="pv-grid">' + C.perVideo.map(function (c) {
         return '<div class="stack"><div class="card-title"><h3>' + esc(c.title) + '</h3>' + hint(c.hint, c.title) + '</div>' +
           B.columnChart({ yTitle: c.yTitle, color: P.color, items: top.map(function (v) { return { label: B.shortTitle(v.title), value: v[c.key], text: B.isNum(v[c.key]) ? c.fmt(v[c.key]) : '—' }; }) }) + '</div>';
-      }).join('') : '<p class="empty">Belum ada video pada periode ini.</p>') + '</section>';
+      }).join('') + '</div>' : '<p class="empty">Belum ada video pada periode ini.</p>') + '</section>';
 
     // Growth
     var gcur = B.isDay(period) ? B.windowOf(d, B.chartPeriod(period)).cur : w.cur;
@@ -242,7 +242,7 @@
     var head = '<div class="page-head"><div class="titles"><span class="crumb"><a href="index.html">Homepage</a> / ' + esc(P.name) + '</span><span class="kicker">Laporan Platform ' + esc(P.name) + '</span><h1>' + esc(P.name) + ' · ' + esc(d.handle || P.handle) + '</h1><span class="meta-line">Periode ' + esc(B.rangeText(w.start, w.end)) + (B.isToday(period) && id === 'youtube' ? ' (data YouTube dari Google tertunda 1–2 hari)' : '') +
       (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + '</span></div><div class="head-row"><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div>' + B.socialLinks([id]) + '</div></div>';
 
-    return B.header(id, data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + B.heroVideo(s.videos, period) + summary + B.aiSection() + section + perVideo + growth + all + '</main>' + B.footer(data);
+    return B.header(id, data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + '<div class="duo duo-top">' + summary + B.heroVideo(s.videos, period) + '</div>' + B.aiSection() + '<div class="duo duo-even">' + section + growth + '</div>' + perVideo + all + '</main>' + B.footer(data);
   }
 
   function shade(hex) {
