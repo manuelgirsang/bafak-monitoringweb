@@ -238,6 +238,100 @@ footer.site-foot { max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; font
   .kpi .val { font-size: 22px; }
 }
 
+
+/* ================= Report theme (UI/UX Pro Max: Minimalism & Swiss, editorial report) ================= */
+:root {
+  --bg: #F6F6F4;
+  --card: #FFFFFF;
+  --line: #E4E4E7;
+  --line-soft: #EDEDEF;
+  --ink: #18181B;
+  --ink-2: #27272A;
+  --ink-3: #3F3F46;
+  --muted: #52525B;
+  --soft: #F7F7F5;
+  --track: #EFEFED;
+  --accent: #2F4F7F;
+  --accent-dark: #1E3557;
+  --accent-soft: #E9EEF5;
+  --good: #1F7A4D;
+  --good-soft: #E6F4EC;
+  --bad: #B42318;
+  --bad-soft: #FDECEA;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+}
+body { letter-spacing: 0.005em; }
+
+/* Header: report tabs */
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, .94); backdrop-filter: saturate(1.2) blur(6px); }
+.nav a { border-radius: 0; border-bottom: 2px solid transparent; padding: 0 12px; }
+.nav a:hover { background: transparent; border-bottom-color: var(--line); }
+.nav a[aria-current="page"] { background: transparent; color: var(--ink); border-bottom-color: var(--ink); }
+
+/* Masthead */
+.page-head { padding: 8px 0 20px; border-bottom: 1px solid var(--ink); align-items: flex-end; }
+.kicker { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.page-head h1 { font-family: var(--serif); font-size: 40px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+.meta-line { font-size: 14px; }
+.head-actions { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.btn-pdf { background: var(--ink); border-color: var(--ink); }
+.btn-pdf:hover { filter: none; background: var(--ink-3); }
+
+/* Sections read like report chapters */
+.card { border-radius: 10px; box-shadow: none; padding: 28px; }
+.card-title h2 { font-family: var(--serif); font-size: 26px; font-weight: 600; letter-spacing: -0.005em; }
+.card-title .small-h2, .card-title h2.small-h2 { font-family: var(--serif); font-size: 19px !important; }
+.card-title h3 { font-size: 15px; }
+.grid-3 > .card { padding: 22px; }
+
+/* KPI tiles */
+.kpis { gap: 0; background: transparent; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; }
+.kpi { padding: 18px 20px 18px 0; gap: 6px; }
+.kpi + .kpi { padding-left: 20px; border-left: 1px solid var(--line); }
+.kpi .lbl { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.kpi .val { font-size: 34px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+.kpi .delta { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--soft); }
+.kpi .delta.up { background: var(--good-soft); }
+.kpi .delta.down { background: var(--bad-soft); }
+
+/* Callouts: Short Analysis and AI Insight */
+.analysis { background: var(--soft); border-left: 3px solid var(--ink); border-radius: 0 8px 8px 0; padding: 18px 22px; }
+.analysis .head { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.analysis ul { line-height: 1.6; }
+.ai-note { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.ai-col { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 0 0 8px 8px; padding: 18px 20px; }
+.ai-col:nth-child(2) { border-top-color: var(--good); }
+.ai-col:nth-child(3) { border-top-color: var(--accent); }
+.ai-col h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.ai-col ul { line-height: 1.6; gap: 10px; }
+
+/* Tables */
+table.data thead tr { background: transparent; border-bottom: 1px solid var(--ink); }
+table.data th .sort, table.data th .plain { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+table.data tbody tr:hover td { background: var(--soft); }
+
+/* Charts */
+.hbar .track, .hbar .track.tall { background: var(--track); }
+.axis-x-title, .axis-y span { color: var(--muted); }
+
+footer.site-foot { border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 640px) {
+  .page-head h1 { font-size: 30px; }
+  .head-actions { padding: 8px; }
+  .card { padding: 20px 16px; }
+  .card-title h2 { font-size: 22px; }
+  .kpi { padding: 14px 12px; }
+  .kpi + .kpi { padding-left: 12px; }
+  .kpi:nth-child(3) { border-left: 0; padding-left: 0; }
+  .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .kpi:nth-child(odd) { padding-left: 0; }
+  .kpi .val { font-size: 28px; }
+}
+@media print {
+  .site-header { position: static; }
+}
+
 /* ---------- PDF button and print report ---------- */
 .head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .btn-pdf { min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -265,3 +359,6 @@ footer.site-foot { max-width: 1120px; margin: 0 auto; padding: 0 24px 40px; font
   .colchart .inner { min-width: 0 !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* All Videos: keep the title column readable */
+#all table.data th:first-child, #all table.data td:first-child { min-width: 260px; }

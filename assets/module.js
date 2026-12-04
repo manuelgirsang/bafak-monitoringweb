@@ -234,7 +234,7 @@
     var all = '<section class="card"><div class="card-head"><div class="card-title"><h2>All Videos</h2>' + hint(C.allHint || 'allSec') + '</div><span class="note">Filter di bawah judul kolom, klik judul kolom untuk mengurutkan</span></div><div id="all"></div>' +
       '<p class="note">Angka per video adalah total sejak video diunggah.</p></section>';
 
-    var head = '<div class="page-head"><div class="titles"><span class="crumb"><a href="index.html">Homepage</a> / ' + esc(P.name) + '</span><h1>' + esc(P.name) + ' · ' + esc(d.handle || P.handle) + '</h1><span class="meta-line">Periode ' + esc(B.rangeText(w.start, w.end)) + (B.isToday(period) && id === 'youtube' ? ' (data YouTube dari Google tertunda 1–2 hari)' : '') +
+    var head = '<div class="page-head"><div class="titles"><span class="crumb"><a href="index.html">Homepage</a> / ' + esc(P.name) + '</span><span class="kicker">Laporan Platform ' + esc(P.name) + '</span><h1>' + esc(P.name) + ' · ' + esc(d.handle || P.handle) + '</h1><span class="meta-line">Periode ' + esc(B.rangeText(w.start, w.end)) + (B.isToday(period) && id === 'youtube' ? ' (data YouTube dari Google tertunda 1–2 hari)' : '') +
       (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + '</span></div><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div></div>';
 
     return B.header(id, data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + summary + B.aiSection() + section + perVideo + growth + all + '</main>' + B.footer(data);

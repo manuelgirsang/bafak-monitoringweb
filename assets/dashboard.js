@@ -60,7 +60,7 @@
     function tot(key) { var v = rows.map(function (r) { return r.s[key]; }).filter(B.isNum); return v.length ? v.reduce(function (a, b) { return a + b; }, 0) : null; }
     function delta(cur, prev, suffixFmt) {
       var c = B.change(cur, prev);
-      if (!B.isNum(c)) return '<span class="delta flat">belum ada pembanding</span>';
+      if (!B.isNum(c)) return '<span class="delta flat">tanpa pembanding</span>';
       return '<span class="delta ' + B.deltaClass(c) + '">' + B.signed(c, function (n) { return B.dec(n, 1) + '%'; }) + ' vs ' + esc(B.prevWord(period)) + '</span>';
     }
     var allCur = [], allPrev = [];
@@ -72,7 +72,7 @@
     var kpiTiles = [
       { label: 'Total view', hint: 'view', value: B.isNum(vT) ? B.compact(vT) : '—', delta: delta(vT, vP) },
       { label: 'Total follower', hint: 'follower', value: B.isNum(fT) ? B.compact(fT) : '—', delta: '<span class="delta ' + B.deltaClass(nT) + '">' + (B.isNum(nT) ? B.signed(nT, B.int) + ' bersih ' + esc(periodName(period)) : 'belum ada data') + '</span>' },
-      { label: 'Engagement rate', hint: 'er', value: B.isNum(erT) ? B.pct(erT) : '—', delta: B.isNum(erT) && B.isNum(erP) ? '<span class="delta ' + B.deltaClass(erT - erP) + '">' + B.signed(erT - erP, function (n) { return B.dec(n, 1) + ' poin'; }) + ' vs ' + esc(B.prevWord(period)) + '</span>' : '<span class="delta flat">belum ada pembanding</span>' },
+      { label: 'Engagement rate', hint: 'er', value: B.isNum(erT) ? B.pct(erT) : '—', delta: B.isNum(erT) && B.isNum(erP) ? '<span class="delta ' + B.deltaClass(erT - erP) + '">' + B.signed(erT - erP, function (n) { return B.dec(n, 1) + ' poin'; }) + ' vs ' + esc(B.prevWord(period)) + '</span>' : '<span class="delta flat">tanpa pembanding</span>' },
       { label: 'Video diunggah', hint: 'posts', value: B.isNum(pT) ? B.int(pT) : '—', delta: delta(pT, ppT) }
     ];
     var kpiStrip = '<div class="kpis kpis-home">' + kpiTiles.map(function (k) {
@@ -125,7 +125,7 @@
     var top = '<section class="card"><div class="card-head"><div class="card-title"><h2>Top 10 Video</h2>' + hint('top10') + '</div><span class="note">Filter di bawah judul kolom, klik judul kolom untuk mengurutkan</span></div><div id="top"></div>' +
       '<p class="note">View, watch hour, dan engagement rate per video adalah total sejak video diunggah.</p></section>';
 
-    var head = '<div class="page-head"><div class="titles"><h1>BaFak Monitoring Page</h1><span class="meta-line">Periode ' + esc(B.rangeText(pt.start, pt.end)) +
+    var head = '<div class="page-head"><div class="titles"><span class="kicker">Laporan Monitoring Media Sosial</span><h1>BaFak Monitoring Page</h1><span class="meta-line">Periode ' + esc(B.rangeText(pt.start, pt.end)) +
       (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + ' · Tombol <span class="hint static" aria-hidden="true">i</span> untuk melihat penjelasan</span></div><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div></div>';
 
     return B.header('dashboard', data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + summary + B.aiSection() + comparison + charts + growth + top + '</main>' + B.footer(data);
