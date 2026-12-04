@@ -184,6 +184,7 @@
   }
 
   function page(data, d, period) {
+    curD = d;
     var s = B.stats(d, period);
     var w = s.w;
     var fw = P.followerWord;
@@ -223,21 +224,13 @@
     }).join('');
     var section = '<section class="card"><div class="card-title"><h2>' + esc(C.section.title) + '</h2>' + hint(C.section.hint) + '</div><div class="table-scroll"><table class="data" style="min-width:760px"><thead><tr>' + heads + '</tr></thead><tbody>' + indRows + '</tbody></table></div></section>';
 
-    // Per video: top 10 by views among videos uploaded in the selected period
-    var pool = s.videos;
-    var top = pool.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, 10);
-    var perVideo = '<section class="card" style="gap:28px"><div class="card-title"><h2>Per Video' + B.topNote(pool.length) + '</h2>' + hint(C.perVideoHint || 'perVideoSec') + '</div>' +
-      (top.length ? '<div class="pv-grid">' + C.perVideo.map(function (c) {
-        return '<div class="stack"><div class="card-title"><h3>' + esc(c.title) + '</h3>' + hint(c.hint, c.title) + '</div>' +
-          B.columnChart({ yTitle: c.yTitle, color: P.color, items: top.map(function (v) { return { label: B.shortTitle(v.title), value: v[c.key], text: B.isNum(v[c.key]) ? c.fmt(v[c.key]) : '—' }; }) }) + '</div>';
-      }).join('') + '</div>' : '<p class="empty">Belum ada video pada periode ini.</p>') + '</section>';
-
-    // Audience retention (YouTube, Facebook): curve per video, chosen from a list.
-    var retVids = d.videos.filter(function (v) { return v.retention && v.retention.length; }).sort(function (a, b) { return b.views - a.views; });
-    var retPick = (top.filter(function (v) { return v.retention && v.retention.length; })[0] || retVids[0]);
-    var retention = retVids.length ? '<section class="card" style="gap:16px"><div class="card-head"><div class="card-title"><h2>Audience Retention</h2>' + hint(id === 'youtube' ? 'ytRetention' : 'fbRetention') + '</div>' +
-      '<label class="ret-pick"><select id="ret-video" aria-label="Pilih video">' + retVids.map(function (v) { return '<option value="' + esc(v.id) + '"' + (v === retPick ? ' selected' : '') + '>' + esc(B.shortTitle(v.title)) + ' (' + B.compact(v.views) + ' view)</option>'; }).join('') + '</select></label></div>' +
-      '<div id="ret-body">' + retBody(retPick) + '</div></section>' : '';
+    // Per Video + Audience Retention: one card, one video picker (all videos, newest first; default = newest upload).
+    var vids = d.videos.slice().sort(function (a, b) { return a.published < b.published ? 1 : a.published > b.published ? -1 : b.views - a.views; });
+    var pick = vids[0];
+    var perVideo = '<section class="card" style="gap:16px"><div class="card-head"><div class="card-title"><h2>Per Video</h2>' + hint(C.perVideoHint || 'perVideoSec') + '</div>' +
+      (vids.length ? '<label class="ret-pick"><select id="ret-video" aria-label="Pilih video">' + vids.map(function (v) { return '<option value="' + esc(v.id) + '"' + (v === pick ? ' selected' : '') + '>' + esc(B.fmtDate(v.published)) + ' · ' + esc(B.shortTitle(v.title)) + ' (' + B.compact(v.views) + ' view)</option>'; }).join('') + '</select></label>' : '') + '</div>' +
+      (vids.length ? '<div id="ret-body">' + retBody(pick) + '</div>' : '<p class="empty">Belum ada video.</p>') + '</section>';
+    var retention = '';
 
     // Growth
     var gcur = B.isDay(period) ? B.windowOf(d, B.chartPeriod(period)).cur : w.cur;
@@ -256,13 +249,26 @@
     return B.header(id, data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + '<div class="duo duo-top">' + summary + B.heroVideo(s.videos, period) + '</div>' + B.aiSection() + '<div class="duo duo-even">' + section + growth + '</div>' + perVideo + retention + all + '</main>' + B.footer(data);
   }
 
+  var curD = null;
+  function rankOf(v, key) {
+    var arr = curD.videos.filter(function (x) { return B.isNum(x[key]); }).sort(function (a, b) { return b[key] - a[key]; });
+    var i = arr.indexOf(v);
+    return i < 0 ? '' : 'Peringkat ' + (i + 1) + ' dari ' + arr.length + ' video';
+  }
   function retBody(v) {
-    return '<div class="ret-stats">' +
-      '<div><b>' + B.fmtDur(B.isNum(v.avgDur) ? v.avgDur : v.avgWatchTime) + '</b><span>Durasi tonton rata-rata' + hint(id === 'facebook' ? 'fbAvgDur' : 'avgDur') + '</span></div>' +
-      (B.isNum(v.avgPct) ? '<div><b>' + B.pct(v.avgPct, 1) + '</b><span>Rata-rata % ditonton' + hint('avgPct') + '</span></div>' : '') +
-      '<div><b>' + B.fmtDur(v.duration) + '</b><span>Panjang video</span></div>' +
-      '<div class="ret-link">' + B.videoLink(v) + '</div></div>' +
-      B.retentionChart({ points: v.retention, duration: v.duration, color: P.color, label: 'Grafik audience retention untuk video ' + v.title }) +
+    var tiles = C.perVideo.map(function (c) {
+      return '<div class="pv-tile"><span class="lbl">' + esc(c.title.replace(/ per video/i, '')) + hint(c.hint, c.title) + '</span><b>' + (B.isNum(v[c.key]) ? c.fmt(v[c.key]) : '—') + '</b><span class="sub">' + esc(B.isNum(v[c.key]) ? rankOf(v, c.key) : '') + '</span></div>';
+    });
+    var dur = B.isNum(v.avgDur) ? v.avgDur : v.avgWatchTime;
+    if (B.isNum(dur)) tiles.push('<div class="pv-tile"><span class="lbl">Durasi tonton rata-rata' + hint(id === 'facebook' ? 'fbAvgDur' : 'avgDur') + '</span><b>' + B.fmtDur(dur) + '</b><span class="sub">' + (B.isNum(v.duration) ? 'dari ' + B.fmtDur(v.duration) + ' panjang video' : '') + '</span></div>');
+    if (B.isNum(v.avgPct)) tiles.push('<div class="pv-tile"><span class="lbl">Rata-rata % ditonton' + hint('avgPct') + '</span><b>' + B.pct(v.avgPct, 1) + '</b><span class="sub">' + esc(rankOf(v, 'avgPct')) + '</span></div>');
+    var has = v.retention && v.retention.length;
+    var none = id === 'tiktok' || id === 'instagram' ? 'Grafik retensi tidak disediakan oleh akses ' + P.name + ' yang kita pakai sekarang.' :
+      'Data retensi untuk video ini belum tersedia. Video yang baru diunggah atau masih sedikit view-nya biasanya baru punya data retensi setelah 1–3 hari.';
+    return '<div class="pv-head">' + B.videoLink(v) + '<span class="sub">Diunggah ' + esc(B.fmtDay(v.published)) + '</span></div>' +
+      '<div class="pv-tiles">' + tiles.join('') + '</div>' +
+      '<div class="card-title" style="margin-top:8px"><h3>Audience Retention</h3>' + hint(id === 'youtube' ? 'ytRetention' : id === 'facebook' ? 'fbRetention' : 'retNone') + '</div>' +
+      (has ? B.retentionChart({ points: v.retention, duration: v.duration, color: P.color, label: 'Grafik audience retention untuk video ' + v.title }) : '<p class="empty">' + esc(none) + '</p>') +
       '<div class="ret-ai" id="ret-ai" data-key="' + esc(id + ':' + v.id) + '"></div>';
   }
   /* AI Insight per video for retention: data/ai/retention.json = { videos: { "<platform>:<id>": { generatedAt, analisa, saran, ide } } } */
@@ -273,9 +279,9 @@
     B.aiGet('retention.json').then(function (all) {
       if (!box.isConnected || box.getAttribute('data-key') !== key) return;
       var a = all && all.videos && all.videos[key];
-      box.innerHTML = '<div class="card-title"><h3>AI Insight Retensi</h3>' + hint('retAi') + '</div>' + (a && (a.analisa || a.saran || a.ide) ?
-        '<p class="ai-note">Analisa AI untuk video ini, terakhir diperbarui <strong>' + esc(B.fmtAiTime(a.generatedAt)) + '</strong>.</p><div class="ai-grid">' + B.aiList('Analisa', a.analisa) + B.aiList('Saran', a.saran) + B.aiList('Rekomendasi Konten', a.ide) + '</div>' :
-        '<p class="ai-note">Belum ada analisa AI untuk video ini. Analisa retensi diperbarui sekali sehari untuk setiap video yang punya data retensi.</p>');
+      box.innerHTML = '<div class="card-title"><h3>AI Insight</h3>' + hint('retAi') + '</div>' + (a && (a.analisa || a.saran || a.ide) ?
+        '<div class="ai-grid">' + B.aiList('Analisa', a.analisa) + B.aiList('Saran', a.saran) + B.aiList('Rekomendasi Konten', a.ide) + '</div>' :
+        '<p class="ai-note">Belum ada analisa AI untuk video ini. Video baru dianalisa pada jadwal AI Insight berikutnya (08.45, 13.45, 18.45, dan 23.45 WIB).</p>');
     });
   }
 

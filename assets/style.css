@@ -581,3 +581,11 @@ a.hero-media:hover .play { transform: scale(1.08); background: rgba(0,0,0,.7); }
 .ret-ai:empty { display: none; }
 .ret-ai h3 { margin: 0; font-size: 16px; }
 .top-note { font-family: inherit; font-weight: 400; color: var(--muted); font-size: 15px; }
+/* Per Video detail */
+.pv-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.pv-head .sub, .pv-tile .sub { color: var(--muted); font-size: 13px; }
+.pv-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.pv-tile { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.pv-tile .lbl { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.pv-tile b { font-size: 24px; font-variant-numeric: tabular-nums; }
+#ret-body { display: flex; flex-direction: column; gap: 14px; } #ret-body .ret-ai { margin-top: 6px; }
