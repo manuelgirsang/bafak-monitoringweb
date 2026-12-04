@@ -52,7 +52,7 @@ window.BAFAK_DEF = {
   ytView: ['Total view', 'Total tayangan video, termasuk pemutaran ulang Shorts.'],
   subs: ['Subscriber', 'Jumlah akun yang berlangganan channel YouTube BaFak.'],
   avgPct: ['Rata-rata % ditonton', 'Rata-rata persentase durasi video yang ditonton. Contoh: 80% berarti penonton rata-rata menyaksikan 80% durasi video.'],
-  shortsSec: ['YouTube Shorts', 'Indikator untuk mengukur kinerja dan daya tarik YouTube Shorts BaFak.'],
+  shortsSec: ['YouTube Shorts Performance', 'Indikator untuk mengukur kinerja dan daya tarik YouTube Shorts BaFak.'],
   swipe: ['Ditonton vs di-swipe', 'Perbandingan penonton yang memilih menonton Shorts dengan penonton yang langsung melewatinya.'],
   feed: ['Traffic dari Shorts feed', 'Persentase View yang berasal dari rekomendasi feed Shorts.'],
   spk: ['Subscriber per 1.000 view', 'Jumlah Subscriber baru yang diperoleh dari setiap 1.000 tayangan.'],
