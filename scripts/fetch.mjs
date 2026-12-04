@@ -23,7 +23,8 @@ for (const [id, secrets, fn] of PLATFORMS) {
   const path = `${OUT}/${id}.json`;
   const prev = readJSON(path, null);
   try {
-    const data = await fn(env, prev);
+    const data = await fn(env, prev, OUT);
+    if (!data) { console.log(`${id}: connected but not authorized yet, hidden`); continue; }
     data.updated = new Date().toISOString();
     writeJSON(path, data);
     live.push(id);

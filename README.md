@@ -21,7 +21,7 @@ Isi di *Settings → Secrets and variables → Actions → New repository secret
 | Platform | Secrets |
 |---|---|
 | YouTube | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` |
-| TikTok | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` |
+| TikTok | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` (token diambil sekali lewat input `tiktok_code` saat menjalankan workflow secara manual) |
 | Facebook | `META_PAGE_TOKEN`, `META_PAGE_ID` |
 | Instagram | `META_PAGE_TOKEN`, `IG_USER_ID` |
 
