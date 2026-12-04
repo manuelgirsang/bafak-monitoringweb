@@ -8,14 +8,26 @@ export const facebookSecrets = ['META_PAGE_TOKEN', 'META_PAGE_ID'];
 export const instagramSecrets = ['META_PAGE_TOKEN', 'IG_USER_ID'];
 
 const get = (path, token) => http(G + path + (path.includes('?') ? '&' : '?') + 'access_token=' + encodeURIComponent(token));
-async function insights(id, metrics, token) {
+// Logs each distinct insight error once per run so a renamed metric or missing permission shows in the Actions log.
+const warned = new Set();
+function warnOnce(key, msg) { if (!warned.has(key)) { warned.add(key); console.warn(key + ': ' + msg); } }
+function readValue(d) {
+  if (!d) return undefined;
+  if (d.values && d.values.length) return d.values[d.values.length - 1].value;
+  return d.total_value?.value;
+}
+// Videos and Reels use the video_insights edge; plain insights is the fallback.
+async function insights(id, metrics, token, edges = ['video_insights', 'insights']) {
   const out = {};
   for (const m of metrics) {
-    try {
-      const r = await get(`${id}/${id.includes('/') ? '' : ''}insights?metric=${m}`, token);
-      const d = r.data && r.data[0];
-      if (d) out[m] = d.values ? d.values[d.values.length - 1].value : d.total_value?.value;
-    } catch { /* metric not available for this item */ }
+    for (const edge of edges) {
+      try {
+        const r = await get(`${id}/${edge}?metric=${m}&period=lifetime`, token);
+        const v = readValue(r.data && r.data[0]);
+        if (v !== undefined) { out[m] = v; break; }
+        warnOnce(`facebook ${edge}/${m}`, 'empty response ' + JSON.stringify(r).slice(0, 200));
+      } catch (e) { warnOnce(`facebook ${edge}/${m}`, e.message); }
+    }
   }
   return out;
 }
@@ -32,9 +44,10 @@ async function pages(path, token, limit = 500) {
 export async function fetchFacebook(env, prev) {
   const tk = env.META_PAGE_TOKEN, pid = env.META_PAGE_ID;
   const page = await get(`${pid}?fields=name,followers_count,fan_count`, tk);
+  console.log('facebook page fields:', JSON.stringify({ followers_count: page.followers_count, fan_count: page.fan_count }));
   const videos = [];
 
-  const reels = await pages(`${pid}/video_reels?fields=id,description,created_time,permalink_url,length&limit=50`, tk).catch(() => []);
+  const reels = await pages(`${pid}/video_reels?fields=id,description,created_time,permalink_url,length&limit=50`, tk).catch((e) => { warnOnce('facebook video_reels', e.message); return []; });
   for (const v of reels) {
     const i = await insights(v.id, ['blue_reels_play_count', 'post_video_avg_time_watched', 'post_video_view_time', 'post_video_followers', 'post_video_likes_by_reaction_type', 'post_video_social_actions'], tk);
     const likes = i.post_video_likes_by_reaction_type ? Object.values(i.post_video_likes_by_reaction_type).reduce((a, b) => a + b, 0) : null;
@@ -49,7 +62,8 @@ export async function fetchFacebook(env, prev) {
     });
   }
   const seen = new Set(videos.map((v) => v.id));
-  const vids = await pages(`${pid}/videos?fields=id,title,description,created_time,permalink_url,length,likes.summary(true).limit(0),comments.summary(true).limit(0)&limit=50`, tk).catch(() => []);
+  const vids = await pages(`${pid}/videos?fields=id,title,description,created_time,permalink_url,length,likes.summary(true).limit(0),comments.summary(true).limit(0)&limit=50`, tk).catch((e) => { warnOnce('facebook videos', e.message); return []; });
+  if (vids[0]) console.log('facebook first video likes/comments:', JSON.stringify({ likes: vids[0].likes, comments: vids[0].comments }));
   for (const v of vids) {
     if (seen.has(v.id)) continue;
     const i = await insights(v.id, ['total_video_views', 'total_video_avg_time_watched', 'total_video_view_total_time'], tk);
