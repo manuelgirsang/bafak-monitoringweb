@@ -132,7 +132,8 @@
       '<div class="stack"><div class="card-title"><h3>View harian, semua platform</h3>' + hint('dailyViews') + '</div>' +
       B.dailyBars({ values: dailyTotals, dates: dates, color: '#8FA7C7', yTitle: 'View per hari', fmt: B.compact }) + '</div></div></section>';
 
-    var top = '<section class="card"><div class="card-head"><div class="card-title"><h2>Top 10 Video</h2>' + hint('top10') + '</div></div><div id="top"></div>' +
+    var nVid = data.shown.reduce(function (a, id) { return a + B.stats(data.platforms[id], period).videos.length; }, 0);
+    var top = '<section class="card"><div class="card-head"><div class="card-title"><h2>' + (nVid >= 10 ? 'Top 10 Video' : 'Top Video') + B.topNote(nVid) + '</h2>' + hint('top10') + '</div></div><div id="top"></div>' +
       '</section>';
 
     var head = '<div class="page-head banner"><div class="banner-top"><img class="banner-logo" src="assets/logo.jpg" alt="Logo BaFak"><div class="titles"><span class="kicker">Laporan Monitoring Media Sosial</span><h1>BaFak Monitoring Page</h1></div>' + B.liveChip(data.updated) + '</div>' +

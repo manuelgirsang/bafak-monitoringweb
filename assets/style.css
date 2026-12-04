@@ -580,3 +580,4 @@ a.hero-media:hover .play { transform: scale(1.08); background: rgba(0,0,0,.7); }
 .ret-ai { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
 .ret-ai:empty { display: none; }
 .ret-ai h3 { margin: 0; font-size: 16px; }
+.top-note { font-family: inherit; font-weight: 400; color: var(--muted); font-size: 15px; }

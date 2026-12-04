@@ -226,7 +226,7 @@
     // Per video: top 10 by views among videos uploaded in the selected period
     var pool = s.videos;
     var top = pool.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, 10);
-    var perVideo = '<section class="card" style="gap:28px"><div class="card-title"><h2>Per Video <span style="font-weight:400;color:var(--muted);font-size:15px">(10 teratas)</span></h2>' + hint(C.perVideoHint || 'perVideoSec') + '</div>' +
+    var perVideo = '<section class="card" style="gap:28px"><div class="card-title"><h2>Per Video' + B.topNote(pool.length) + '</h2>' + hint(C.perVideoHint || 'perVideoSec') + '</div>' +
       (top.length ? '<div class="pv-grid">' + C.perVideo.map(function (c) {
         return '<div class="stack"><div class="card-title"><h3>' + esc(c.title) + '</h3>' + hint(c.hint, c.title) + '</div>' +
           B.columnChart({ yTitle: c.yTitle, color: P.color, items: top.map(function (v) { return { label: B.shortTitle(v.title), value: v[c.key], text: B.isNum(v[c.key]) ? c.fmt(v[c.key]) : '—' }; }) }) + '</div>';

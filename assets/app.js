@@ -540,6 +540,11 @@
     return '<div class="chart-row"><div class="axis-y"><span>' + esc(o.yTitle) + '</span></div><div class="yticks" style="height:' + H + 'px"><span>' + esc(o.fmt(hi)) + '</span><span>' + esc(o.fmt(mid)) + '</span><span>' + esc(o.fmt(lo)) + '</span></div>' + svg + '</div>' +
       dateTicks(o.dates) + '<div class="axis-x-title indent">Tanggal</div>' + legend;
   }
+  /* Label next to 'Per Video' / 'Top Video': says how many videos the period really holds. */
+  function topNote(n) {
+    var t = !n ? 'belum ada video yang diunggah pada periode ini' : n > 10 ? '10 teratas dari ' + n + ' video yang diunggah pada periode ini' : n + ' video diunggah pada periode ini';
+    return ' <span class="top-note">(' + t + ')</span>';
+  }
   function fmtDur(sec) { if (!isNum(sec)) return '—'; sec = Math.round(sec); var m = Math.floor(sec / 60), r = sec % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
   /* Audience retention: x = position in the video (0..duration), y = % of viewers still watching. */
   function retentionChart(o) {
@@ -830,7 +835,7 @@
     isAll: isAll, isDay: isDay, isToday: isToday, chartPeriod: chartPeriod, periodName: periodName, prevName: prevName, periodLabel: periodLabel, CAL: CAL, addDays: addDays,
     windowOf: windowOf, stats: stats, sum: sum, erOf: erOf, median: median, change: change, progress: progress,
     hint: hint, setupHints: setupHints, aiSection: aiSection, aiGet: aiGet, aiList: aiList, fillAi: fillAi, aiKind: aiKind, aiPart: aiPart, aiNote: aiNote, fmtAiTime: fmtAiTime, header: header, footer: footer, sampleBanner: sampleBanner, analysisBox: analysisBox,
-    hbarChart: hbarChart, lineChart: lineChart, retentionChart: retentionChart, fmtDur: fmtDur, dailyBars: dailyBars, columnChart: columnChart, niceMax: niceMax,
+    hbarChart: hbarChart, lineChart: lineChart, retentionChart: retentionChart, topNote: topNote, fmtDur: fmtDur, dailyBars: dailyBars, columnChart: columnChart, niceMax: niceMax,
     table: table, shortTitle: shortTitle, videoLink: videoLink, thumbBox: thumbBox, spark: spark, sparkDates: sparkDates, sparkLabel: sparkLabel, countUp: countUp, platIcon: platIcon, liveChip: liveChip, statChips: statChips, heroVideo: heroVideo
   };
 })();
