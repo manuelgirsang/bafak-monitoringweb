@@ -76,10 +76,12 @@ jobs:
           mkdir -p _site/data
           cp -r data/sample _site/data/
           cp store/*.json _site/data/
-          # AI Insight: written three times a day by a scheduled Claude run to the "ai-report" branch.
+          # AI Insight: written 4 times a day by a scheduled Claude run to the "ai-report" branch
+          # (latest.json, days/YYYY-MM-DD.json, months/YYYY-MM.json, index.json), published under data/ai/.
           if git ls-remote --exit-code --heads origin ai-report >/dev/null; then
             git fetch --depth 1 origin ai-report
-            git show origin/ai-report:ai-report.json > _site/data/ai-report.json || rm -f _site/data/ai-report.json
+            mkdir -p _site/data/ai
+            git archive origin/ai-report | tar -x -C _site/data/ai
           fi
           # Cache-busting: give scripts and styles a new URL on every deploy so browsers load the latest version.
           sed -i "s/?v=dev/?v=${GITHUB_SHA::7}-${GITHUB_RUN_NUMBER}/g" _site/*.html
