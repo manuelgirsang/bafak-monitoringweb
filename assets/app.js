@@ -736,11 +736,27 @@
       tip.style.left = (x + window.scrollX) + 'px'; tip.style.top = (y + window.scrollY) + 'px';
     }
     function hide() { cur = null; tip.hidden = true; }
-    document.addEventListener('mouseover', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t) show(t); else if (cur) hide(); });
+    document.addEventListener('mouseover', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t) show(t); else if (cur && !(e.target.closest && e.target.closest('.plotwrap'))) hide(); });
     document.addEventListener('focusin', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t) show(t); });
     document.addEventListener('focusout', hide);
-    document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t) show(t); else hide(); });
+    document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t) show(t); else if (!(e.target.closest && e.target.closest('.plotwrap'))) hide(); });
     window.addEventListener('scroll', function () { if (cur) hide(); }, { passive: true });
+    /* Line charts: anywhere over the plot shows the nearest point, so users don't have to hit the small dot. */
+    var lit = null;
+    function nearest(e) {
+      var w = e.target.closest && e.target.closest('.plotwrap');
+      if (!w) return null;
+      var best = null, bd = Infinity;
+      Array.prototype.forEach.call(w.querySelectorAll('.ldot'), function (d) {
+        var r = d.getBoundingClientRect(), dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY;
+        var dist = dx * dx * 4 + dy * dy;
+        if (dist < bd) { bd = dist; best = d; }
+      });
+      return best;
+    }
+    function light(d) { if (lit && lit !== d) lit.classList.remove('on'); lit = d; if (d) { d.classList.add('on'); show(d); } }
+    document.addEventListener('mousemove', function (e) { var d = nearest(e); if (d) light(d); else if (lit) { lit.classList.remove('on'); lit = null; } });
+    document.addEventListener('click', function (e) { var d = nearest(e); if (d) light(d); }, true);
   }
   setupTips();
 
