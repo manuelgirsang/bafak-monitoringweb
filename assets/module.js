@@ -243,7 +243,7 @@
     var all = '<section class="card"><div class="card-head"><div class="card-title"><h2>All Videos</h2>' + hint(C.allHint || 'allSec') + '</div></div><div id="all"></div>' +
       '</section>';
 
-    var head = '<div class="page-head banner" style="--pc:' + esc(P.color) + '"><div class="banner-top"><span class="banner-logo plat" style="background:' + esc(P.linkBg || P.color) + '">' + B.platIcon(id) + '</span><div class="titles"><span class="crumb"><a href="index.html">Homepage</a> / ' + esc(P.name) + '</span><span class="kicker">Laporan Platform ' + esc(P.name) + '</span><h1>' + esc(P.name) + ' · ' + esc(d.handle || P.handle) + '</h1></div>' + B.liveChip(data.updated) + (id === 'youtube' ? '<span class="live-chip warn">Data YouTube tertunda 1–2 hari</span>' : '') + '</div>' + B.healthChips(data, [id]) +
+    var head = '<div class="page-head banner" style="--pc:' + esc(P.color) + '"><div class="banner-top"><span class="banner-logo plat" style="background:' + esc(P.linkBg || P.color) + '">' + B.platIcon(id) + '</span><div class="titles"><span class="crumb"><a href="index.html">Homepage</a> / ' + esc(P.name) + '</span><span class="kicker">Laporan Platform ' + esc(P.name) + '</span><h1>' + esc(P.name) + ' · ' + esc(d.handle || P.handle) + '</h1></div>' + B.liveChip(data.updated) + (id === 'youtube' ? '<span class="live-chip warn">Data YouTube tertunda 1–2 hari' + B.hint('ytDelay') + '</span>' : '') + '</div>' + B.healthChips(data, [id]) +
       
       '<div class="head-row"><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div>' + B.socialLinks([id]) + '</div></div>';
 
