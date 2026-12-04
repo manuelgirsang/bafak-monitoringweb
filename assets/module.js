@@ -117,14 +117,17 @@
   B.load().then(function (data) {
     var d = data.platforms[id];
     if (!d) {
-      root.innerHTML = B.header(id, data.shown) + '<main class="wrap"><p class="center-msg">Akun ' + esc(P.name) + ' belum terhubung, jadi modul ini disembunyikan. <a href="index.html">Kembali ke Dashboard</a></p></main>';
+      root.innerHTML = B.header(id, data.shown) + '<main class="wrap"><p class="center-msg">Akun ' + esc(P.name) + ' belum terhubung, jadi modul ini disembunyikan. <a href="index.html">Kembali ke Homepage</a></p></main>';
       return;
     }
     (d.videos || []).forEach(function (v) { if (C.extra) C.extra(v); });
     function render(period) {
       root.innerHTML = page(data, d, period);
       B.bindPeriod(render);
+      var pdf = document.getElementById('pdf');
+      if (pdf) pdf.addEventListener('click', function () { window.BAFAK_REPORT.download(data, [id], period, 'platform'); });
       allTable(d, period);
+      B.fillAi(data, id, period);
     }
     render(B.getPeriod());
   }).catch(function (e) {
@@ -180,8 +183,8 @@
     var s = B.stats(d, period);
     var w = s.w;
     var fw = P.followerWord;
-    var isAll = period === 'all';
-    var vsTxt = isAll ? '' : period === 'today' ? 'vs kemarin' : 'vs periode lalu';
+    var isAll = B.isAll(period);
+    var vsTxt = isAll ? '' : 'vs ' + B.prevWord(period);
     function chg(c, p) { return B.signed(B.change(c, p), function (x) { return B.dec(x, 1) + '%'; }); }
 
     var kx = ind(d, period, C.kpiExtra.key);
@@ -207,13 +210,13 @@
       var dl = r.na ? '—' : deltaSpan(x.value, x.prev, FMT[r.fmt].d, r.lowerBetter);
       return '<tr><td class="strong"><div class="th" style="display:flex;align-items:center;gap:6px"><span>' + esc(r.label) + '</span>' + hint(r.hint, r.label) + '</div></td><td class="big">' + val + '</td><td class="num">' + dl + '</td><td class="small">' + esc(r.note) + '</td></tr>';
     }).join('');
-    var heads = [['Indikator', 'indikator', false], ['Nilai', 'nilai', true], ['vs periode lalu', 'vs', true], ['Catatan', 'catatan', false]].map(function (h) {
+    var heads = [['Indikator', 'indikator', false], ['Nilai', 'nilai', true], ['vs ' + B.prevWord(period), 'vs', true], ['Catatan', 'catatan', false]].map(function (h) {
       return '<th class="' + (h[2] ? 'num' : '') + '"><div class="th"><span class="plain">' + h[0] + '</span>' + hint(h[1], h[0]) + '</div></th>';
     }).join('');
     var section = '<section class="card"><div class="card-title"><h2>' + esc(C.section.title) + '</h2>' + hint(C.section.hint) + '</div><div class="table-scroll"><table class="data" style="min-width:760px"><thead><tr>' + heads + '</tr></thead><tbody>' + indRows + '</tbody></table></div></section>';
 
-    // Per video (top 10 by views uploaded in the period; falls back to all-time when the period has none)
-    var pool = s.videos.length ? s.videos : d.videos;
+    // Per video: top 10 by views among videos uploaded in the selected period
+    var pool = s.videos;
     var top = pool.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, 10);
     var perVideo = '<section class="card" style="gap:28px"><div class="card-title"><h2>Per Video <span style="font-weight:400;color:var(--muted);font-size:15px">(10 teratas)</span></h2>' + hint(C.perVideoHint || 'perVideoSec') + '</div>' +
       (top.length ? C.perVideo.map(function (c) {
@@ -222,19 +225,19 @@
       }).join('') : '<p class="empty">Belum ada video pada periode ini.</p>') + '</section>';
 
     // Growth
-    var gcur = period === 'today' ? B.windowOf(d, '7').cur : w.cur;
+    var gcur = B.isDay(period) ? B.windowOf(d, B.chartPeriod(period)).cur : w.cur;
     var series = [{ name: fw, color: shade(P.color), values: gcur.map(function (x) { return x.followers; }) }];
-    var growth = '<section class="card" style="gap:12px"><div class="card-title"><h2>Growth</h2>' + hint(C.growthHint || 'modGrowth') + (period === 'today' ? '<span class="note">grafik 7 hari terakhir, agar tren terlihat</span>' : '') + '</div>' +
-      '<span class="lead">' + (B.isNum(s.newFollowers) ? B.signed(s.newFollowers, B.int) + ' ' + fw.toLowerCase() + ' baru, ' : '') + (B.isNum(s.lostFollowers) ? '−' + B.int(s.lostFollowers) + ' berhenti mengikuti, ' : '') + 'pertumbuhan bersih ' + B.signed(s.net, B.int) + (period === 'today' ? ' hari ini.' : ' pada periode ini.') + '</span>' +
+    var growth = '<section class="card" style="gap:12px"><div class="card-title"><h2>Growth</h2>' + hint(C.growthHint || 'modGrowth') + (B.isDay(period) ? '<span class="note">grafik 7 hari sampai tanggal ini, agar tren terlihat</span>' : '') + '</div>' +
+      '<span class="lead">' + (B.isNum(s.newFollowers) ? B.signed(s.newFollowers, B.int) + ' ' + fw.toLowerCase() + ' baru, ' : '') + (B.isNum(s.lostFollowers) ? '−' + B.int(s.lostFollowers) + ' berhenti mengikuti, ' : '') + 'pertumbuhan bersih ' + B.signed(s.net, B.int) + (B.isToday(period) ? ' hari ini.' : B.isDay(period) ? ' pada tanggal ini.' : ' pada periode ini.') + '</span>' +
       B.lineChart({ series: series, dates: gcur.map(function (x) { return x.date; }), yTitle: 'Jumlah ' + fw.toLowerCase(), fmt: B.compact, label: 'Grafik garis jumlah ' + fw.toLowerCase() + ' ' + P.name + ' per hari', height: 180 }) + '</section>';
 
     var all = '<section class="card"><div class="card-head"><div class="card-title"><h2>All Videos</h2>' + hint(C.allHint || 'allSec') + '</div><span class="note">Filter di bawah judul kolom, klik judul kolom untuk mengurutkan</span></div><div id="all"></div>' +
       '<p class="note">Angka per video adalah total sejak video diunggah.</p></section>';
 
-    var head = '<div class="page-head"><div class="titles"><span class="crumb"><a href="index.html">Dashboard</a> / ' + esc(P.name) + '</span><h1>' + esc(P.name) + ' · ' + esc(d.handle || P.handle) + '</h1><span class="meta-line">Periode ' + esc(B.rangeText(w.start, w.end)) + (period === 'today' && id === 'youtube' ? ' (data YouTube dari Google tertunda 1–2 hari)' : '') +
-      (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + '</span></div>' + B.periodSelect(period) + '</div>';
+    var head = '<div class="page-head"><div class="titles"><span class="crumb"><a href="index.html">Homepage</a> / ' + esc(P.name) + '</span><h1>' + esc(P.name) + ' · ' + esc(d.handle || P.handle) + '</h1><span class="meta-line">Periode ' + esc(B.rangeText(w.start, w.end)) + (B.isToday(period) && id === 'youtube' ? ' (data YouTube dari Google tertunda 1–2 hari)' : '') +
+      (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + '</span></div><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div></div>';
 
-    return B.header(id, data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + summary + section + perVideo + growth + all + '</main>' + B.footer(data);
+    return B.header(id, data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + summary + B.aiSection() + section + perVideo + growth + all + '</main>' + B.footer(data);
   }
 
   function shade(hex) {
@@ -247,7 +250,7 @@
     var out = [];
     var ch = B.change(s.views, s.viewsPrev);
     if (B.isNum(ch)) {
-      out.push('<strong>View ' + (ch >= 0 ? 'naik ' : 'turun ') + B.dec(Math.abs(ch), 1) + '% dibanding ' + (period === 'today' ? 'kemarin' : 'periode sebelumnya') + '</strong>, menjadi ' + B.compact(s.views) + ' view' + (B.isNum(s.wh) ? ' dengan ' + B.int(s.wh) + ' watch hour.' : '.'));
+      out.push('<strong>View ' + (ch >= 0 ? 'naik ' : 'turun ') + B.dec(Math.abs(ch), 1) + '% dibanding ' + B.prevWord(period) + '</strong>, menjadi ' + B.compact(s.views) + ' view' + (B.isNum(s.wh) ? ' dengan ' + B.int(s.wh) + ' watch hour.' : '.'));
     } else {
       out.push('<strong>Total ' + B.compact(s.views) + ' view</strong> pada periode ini' + (B.isNum(s.wh) ? ', dengan ' + B.int(s.wh) + ' watch hour.' : '.'));
     }
