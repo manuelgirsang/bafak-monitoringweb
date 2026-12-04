@@ -231,10 +231,10 @@
           B.columnChart({ yTitle: c.yTitle, color: P.color, items: top.map(function (v) { return { label: B.shortTitle(v.title), value: v[c.key], text: B.isNum(v[c.key]) ? c.fmt(v[c.key]) : '—' }; }) }) + '</div>';
       }).join('') + '</div>' : '<p class="empty">Belum ada video pada periode ini.</p>') + '</section>';
 
-    // Audience retention (YouTube only): curve per video, chosen from a list.
-    var retVids = id === 'youtube' ? d.videos.filter(function (v) { return v.retention && v.retention.length; }).sort(function (a, b) { return b.views - a.views; }) : [];
+    // Audience retention (YouTube, Facebook): curve per video, chosen from a list.
+    var retVids = d.videos.filter(function (v) { return v.retention && v.retention.length; }).sort(function (a, b) { return b.views - a.views; });
     var retPick = (top.filter(function (v) { return v.retention && v.retention.length; })[0] || retVids[0]);
-    var retention = retVids.length ? '<section class="card" style="gap:16px"><div class="card-head"><div class="card-title"><h2>Audience Retention</h2>' + hint('ytRetention') + '</div>' +
+    var retention = retVids.length ? '<section class="card" style="gap:16px"><div class="card-head"><div class="card-title"><h2>Audience Retention</h2>' + hint(id === 'youtube' ? 'ytRetention' : 'fbRetention') + '</div>' +
       '<label class="ret-pick"><select id="ret-video" aria-label="Pilih video">' + retVids.map(function (v) { return '<option value="' + esc(v.id) + '"' + (v === retPick ? ' selected' : '') + '>' + esc(B.shortTitle(v.title)) + ' (' + B.compact(v.views) + ' view)</option>'; }).join('') + '</select></label></div>' +
       '<div id="ret-body">' + retBody(retPick) + '</div></section>' : '';
 
@@ -257,8 +257,8 @@
 
   function retBody(v) {
     return '<div class="ret-stats">' +
-      '<div><b>' + B.fmtDur(v.avgDur) + '</b><span>Durasi tonton rata-rata' + hint('avgDur') + '</span></div>' +
-      '<div><b>' + B.pct(v.avgPct, 1) + '</b><span>Rata-rata % ditonton' + hint('avgPct') + '</span></div>' +
+      '<div><b>' + B.fmtDur(B.isNum(v.avgDur) ? v.avgDur : v.avgWatchTime) + '</b><span>Durasi tonton rata-rata' + hint(id === 'facebook' ? 'fbAvgDur' : 'avgDur') + '</span></div>' +
+      (B.isNum(v.avgPct) ? '<div><b>' + B.pct(v.avgPct, 1) + '</b><span>Rata-rata % ditonton' + hint('avgPct') + '</span></div>' : '') +
       '<div><b>' + B.fmtDur(v.duration) + '</b><span>Panjang video</span></div>' +
       '<div class="ret-link">' + B.videoLink(v) + '</div></div>' +
       B.retentionChart({ points: v.retention, duration: v.duration, color: P.color, label: 'Grafik audience retention untuk video ' + v.title });

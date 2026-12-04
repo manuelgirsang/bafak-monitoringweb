@@ -31,6 +31,15 @@ async function insights(id, metrics, token, edges = ['video_insights', 'insights
   }
   return out;
 }
+// Retention graph: an object of interval index -> share of viewers still watching (lifetime).
+function retentionOf(g) {
+  if (!g || typeof g !== 'object') return undefined;
+  const keys = Object.keys(g).map(Number).filter((k) => isFinite(k)).sort((a, b) => a - b);
+  if (keys.length < 5) return undefined;
+  const last = keys[keys.length - 1] || 1, vals = keys.map((k) => +g[k]);
+  const scale = Math.max(...vals) > 3 ? 100 : 1; // some responses give percentages
+  return keys.map((k, i) => [Math.round(k / last * 100) / 100, Math.round(vals[i] / scale * 1000) / 1000]);
+}
 async function pages(path, token, limit = 500) {
   const items = [];
   let r = await get(path, token);
@@ -48,13 +57,14 @@ export async function fetchFacebook(env, prev) {
 
   const reels = await pages(`${pid}/video_reels?fields=id,description,created_time,permalink_url,length,picture&limit=50`, tk).catch((e) => { warnOnce('facebook video_reels', e.message); return []; });
   for (const v of reels) {
-    const i = await insights(v.id, ['blue_reels_play_count', 'post_video_avg_time_watched', 'post_video_view_time', 'post_video_followers', 'post_video_likes_by_reaction_type', 'post_video_social_actions'], tk);
+    const i = await insights(v.id, ['blue_reels_play_count', 'post_video_avg_time_watched', 'post_video_view_time', 'post_video_followers', 'post_video_likes_by_reaction_type', 'post_video_social_actions', 'post_video_retention_graph'], tk);
     const likes = i.post_video_likes_by_reaction_type ? Object.values(i.post_video_likes_by_reaction_type).reduce((a, b) => a + b, 0) : null;
     videos.push({
       id: v.id, kind: 'Reels', title: (v.description || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
       published: toJakartaDate(v.created_time), thumb: /^https:\/\//.test(v.picture || '') ? v.picture : null, views: num(i.blue_reels_play_count),
       watchHours: i.post_video_view_time != null ? Math.round(i.post_video_view_time / 60000) / 60 : null,
       avgWatchTime: i.post_video_avg_time_watched != null ? r1(i.post_video_avg_time_watched / 1000) : null,
+      duration: num(v.length), retention: retentionOf(i.post_video_retention_graph),
       follows: num(i.post_video_followers), likes, comments: null,
       // Meta reports Reels shares and comments as one "social actions" number.
       shares: num(i.post_video_social_actions?.SHARE ?? i.post_video_social_actions), saves: null
@@ -66,12 +76,13 @@ export async function fetchFacebook(env, prev) {
     if (seen.has(v.id)) continue;
     // Like YouTube, only published videos count; scheduled or draft uploads are left out.
     if (v.published === false) continue;
-    const i = await insights(v.id, ['total_video_views', 'total_video_avg_time_watched', 'total_video_view_total_time'], tk);
+    const i = await insights(v.id, ['total_video_views', 'total_video_avg_time_watched', 'total_video_view_total_time', 'total_video_retention_graph'], tk);
     videos.push({
       id: v.id, kind: 'Video', title: (v.title || v.description || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
       published: toJakartaDate(v.created_time), thumb: /^https:\/\//.test(v.picture || '') ? v.picture : null, views: num(i.total_video_views),
       watchHours: i.total_video_view_total_time != null ? Math.round(i.total_video_view_total_time / 60000) / 60 : null,
       avgWatchTime: i.total_video_avg_time_watched != null ? r1(i.total_video_avg_time_watched / 1000) : null,
+      duration: num(v.length), retention: retentionOf(i.total_video_retention_graph),
       follows: null, likes: num(v.likes?.summary?.total_count), comments: num(v.comments?.summary?.total_count), shares: null, saves: null
     });
   }

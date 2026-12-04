@@ -544,7 +544,7 @@
   /* Audience retention: x = position in the video (0..duration), y = % of viewers still watching. */
   function retentionChart(o) {
     var pts = o.points, dur = o.duration || 0, H = o.height || 220, W = 600;
-    var top = Math.max(100, niceMax(Math.max.apply(null, pts.map(function (p) { return p[1] * 100; })) * 1.05));
+    var mx = Math.max.apply(null, pts.map(function (p) { return p[1] * 100; })), top = mx <= 100 ? 100 : niceMax(mx * 1.05);
     function x(r) { return r * W; }
     function y(v) { return (H - 1) - v / top * (H - 2); }
     var line = pts.map(function (p) { return x(p[0]).toFixed(1) + ',' + y(p[1] * 100).toFixed(1); }).join(' ');
