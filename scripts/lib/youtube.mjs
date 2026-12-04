@@ -81,8 +81,9 @@ export async function fetchYouTube(env, prev) {
   }
   let feed = {};
   try {
-    const rows = await report(auth, { startDate: start, endDate: end, dimensions: 'day,insightTrafficSourceType', metrics: 'views', filters: 'insightTrafficSourceType==SHORTS' });
-    feed = Object.fromEntries(rows.map((r) => [r.day, r.views]));
+    const rows = await report(auth, { startDate: start, endDate: end, dimensions: 'day,insightTrafficSourceType', metrics: 'views' });
+    rows.filter((r) => r.insightTrafficSourceType === 'SHORTS').forEach((r) => { feed[r.day] = r.views; });
+    rows.forEach((r) => { if (r.views && feed[r.day] == null) feed[r.day] = 0; });
   } catch (e) { console.warn('youtube shorts feed:', e.message); }
 
   // Rebuild follower count per day backwards from today's subscriber count.
@@ -98,6 +99,8 @@ export async function fetchYouTube(env, prev) {
   for (let i = daily.length - 1; i >= 0; i--) { daily[i].followers = f; f -= (daily[i].newFollowers || 0) - (daily[i].lostFollowers || 0); }
   // Analytics data lags 1-3 days; drop trailing days that have no data yet.
   while (daily.length && !daily[daily.length - 1].views) daily.pop();
+  // Skip the empty days before the channel's first view so 'Semua waktu' starts at the real beginning.
+  while (daily.length > 1 && !daily[0].views && !daily[0].newFollowers) daily.shift();
 
   return { platform: 'youtube', handle: ch.snippet.customUrl || ch.snippet.title, daily, videos };
 }
