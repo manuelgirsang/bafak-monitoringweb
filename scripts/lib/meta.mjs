@@ -39,7 +39,7 @@ export async function fetchFacebook(env, prev) {
     const i = await insights(v.id, ['blue_reels_play_count', 'post_video_avg_time_watched', 'post_video_view_time', 'post_video_followers', 'post_video_likes_by_reaction_type', 'post_video_social_actions'], tk);
     const likes = i.post_video_likes_by_reaction_type ? Object.values(i.post_video_likes_by_reaction_type).reduce((a, b) => a + b, 0) : null;
     videos.push({
-      id: v.id, kind: 'Reels', title: (v.description || '(tanpa judul)').split('\n')[0].slice(0, 120), url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
+      id: v.id, kind: 'Reels', title: (v.description || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
       published: toJakartaDate(v.created_time), views: num(i.blue_reels_play_count),
       watchHours: i.post_video_view_time != null ? Math.round(i.post_video_view_time / 3600000) : null,
       avgWatchTime: i.post_video_avg_time_watched != null ? r1(i.post_video_avg_time_watched / 1000) : null,
@@ -54,7 +54,7 @@ export async function fetchFacebook(env, prev) {
     if (seen.has(v.id)) continue;
     const i = await insights(v.id, ['total_video_views', 'total_video_avg_time_watched', 'total_video_view_total_time'], tk);
     videos.push({
-      id: v.id, kind: 'Video', title: (v.title || v.description || '(tanpa judul)').split('\n')[0].slice(0, 120), url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
+      id: v.id, kind: 'Video', title: (v.title || v.description || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
       published: toJakartaDate(v.created_time), views: num(i.total_video_views),
       watchHours: i.total_video_view_total_time != null ? Math.round(i.total_video_view_total_time / 3600000) : null,
       avgWatchTime: i.total_video_avg_time_watched != null ? r1(i.total_video_avg_time_watched / 1000) : null,
@@ -84,7 +84,7 @@ export async function fetchInstagram(env, prev) {
     if (m.media_type !== 'VIDEO' && m.media_product_type !== 'REELS') continue;
     const i = await insights(m.id, ['views', 'reach', 'saved', 'shares', 'ig_reels_avg_watch_time', 'ig_reels_video_view_total_time', 'reels_skip_rate'], tk);
     videos.push({
-      id: m.id, title: (m.caption || '(tanpa judul)').split('\n')[0].slice(0, 120), url: m.permalink, published: toJakartaDate(m.timestamp),
+      id: m.id, title: (m.caption || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: m.permalink, published: toJakartaDate(m.timestamp),
       views: num(i.views), likes: num(m.like_count), comments: num(m.comments_count), shares: num(i.shares), saves: num(i.saved),
       watchHours: i.ig_reels_video_view_total_time != null ? Math.round(i.ig_reels_video_view_total_time / 3600000) : null,
       avgWatchTime: i.ig_reels_avg_watch_time != null ? r1(i.ig_reels_avg_watch_time / 1000) : null,

@@ -41,11 +41,13 @@ export async function fetchYouTube(env, prev) {
   } while (page && ids.length < 2000);
   const videos = [];
   for (let i = 0; i < ids.length; i += 50) {
-    const r = await api('videos?part=snippet,statistics,contentDetails&id=' + ids.slice(i, i + 50).join(','));
+    const r = await api('videos?part=snippet,statistics,contentDetails,status&id=' + ids.slice(i, i + 50).join(','));
     r.items.forEach((v) => {
+      // Only public videos count; private, unlisted and scheduled uploads are left out.
+      if (v.status && v.status.privacyStatus !== 'public') return;
       const secs = iso8601secs(v.contentDetails.duration);
       videos.push({
-        id: v.id, title: v.snippet.title, url: 'https://www.youtube.com/watch?v=' + v.id,
+        id: v.id, title: v.snippet.title.replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim() || v.snippet.title, url: 'https://www.youtube.com/watch?v=' + v.id,
         published: new Date(new Date(v.snippet.publishedAt).getTime() + 7 * 3600e3).toISOString().slice(0, 10),
         // Shorts are vertical videos up to 3 minutes; the API has no Shorts flag, so duration is used as the signal.
         kind: secs != null && secs <= 180 ? 'Shorts' : 'Video', duration: secs,

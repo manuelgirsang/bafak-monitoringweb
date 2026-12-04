@@ -24,7 +24,7 @@ export async function fetchTikTok(env, prev) {
       method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' }, body: JSON.stringify(cursor ? { max_count: 20, cursor } : { max_count: 20 })
     });
     (r.data.videos || []).forEach((v) => videos.push({
-      id: v.id, title: (v.title || v.video_description || '(tanpa judul)').split('\n')[0].slice(0, 120), url: v.share_url,
+      id: v.id, title: (v.title || v.video_description || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: v.share_url,
       published: toJakartaDate(v.create_time * 1000), duration: v.duration,
       views: num(v.view_count), likes: num(v.like_count), comments: num(v.comment_count), shares: num(v.share_count), saves: null,
       watchHours: null, fullWatch: null, avgWatchTime: null
