@@ -597,3 +597,4 @@ a.hero-media:hover .play { transform: scale(1.08); background: rgba(0,0,0,.7); }
 .health.warn { background: #FEF3C7; border-color: #FCD34D; color: #78350F; } .health.warn b { background: #D97706; color: #fff; }
 @media print { .health-row { display: none !important; } }
 .banner-top .live-chip ~ .live-chip { margin-left: 0; }
+@media print { .ret-chart, .pv-tiles, .ret-ai .ai-col { break-inside: avoid; } .ret-ai .card-title { break-after: avoid; } }

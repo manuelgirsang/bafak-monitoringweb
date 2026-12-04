@@ -267,8 +267,8 @@
       'Data retensi untuk video ini belum tersedia. Video yang baru diunggah atau masih sedikit view-nya biasanya baru punya data retensi setelah 1–3 hari.';
     return '<div class="pv-head">' + B.videoLink(v) + '<span class="sub">Diunggah ' + esc(B.fmtDay(v.published)) + '</span></div>' +
       '<div class="pv-tiles">' + tiles.join('') + '</div>' +
-      '<div class="card-title" style="margin-top:8px"><h3>Audience Retention</h3>' + hint(id === 'youtube' ? 'ytRetention' : id === 'facebook' ? 'fbRetention' : 'retNone') + '</div>' +
-      (has ? B.retentionChart({ points: v.retention, duration: v.duration, color: P.color, label: 'Grafik audience retention untuk video ' + v.title }) : '<p class="empty">' + esc(none) + '</p>') +
+      '<div class="ret-chart"><div class="card-title" style="margin-top:8px"><h3>Audience Retention</h3>' + hint(id === 'youtube' ? 'ytRetention' : id === 'facebook' ? 'fbRetention' : 'retNone') + '</div>' +
+      (has ? B.retentionChart({ points: v.retention, duration: v.duration, color: P.color, label: 'Grafik audience retention untuk video ' + v.title }) : '<p class="empty">' + esc(none) + '</p>') + '</div>' +
       '<div class="ret-ai" id="ret-ai" data-key="' + esc(id + ':' + v.id) + '"></div>';
   }
   /* AI Insight per video for retention: data/ai/retention.json = { videos: { "<platform>:<id>": { generatedAt, analisa, saran, ide } } } */
