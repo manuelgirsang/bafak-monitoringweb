@@ -65,7 +65,7 @@ export async function fetchYouTube(env, prev) {
     videos.forEach((v) => {
       const a = byId[v.id];
       if (!a) return;
-      v.watchHours = Math.round(a.estimatedMinutesWatched / 60);
+      v.watchHours = a.estimatedMinutesWatched / 60; // kept to the minute; the site shows minutes
       v.avgPct = r1(a.averageViewPercentage);
       v.subsGained = a.subscribersGained;
       v.shares = a.shares;
@@ -90,7 +90,7 @@ export async function fetchYouTube(env, prev) {
 
   // Rebuild follower count per day backwards from today's subscriber count.
   const daily = days.map((d) => ({
-    date: d.day, views: d.views, watchHours: r1(d.estimatedMinutesWatched / 60),
+    date: d.day, views: d.views, watchHours: d.estimatedMinutesWatched / 60,
     newFollowers: d.subscribersGained, lostFollowers: d.subscribersLost,
     likes: d.likes, comments: d.comments, shares: d.shares, saves: null,
     avgPct: r1(d.averageViewPercentage),

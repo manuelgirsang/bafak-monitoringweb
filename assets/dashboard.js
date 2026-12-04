@@ -97,7 +97,7 @@
     }
     var charts = '<section class="grid-3">' +
       bars('Total view per platform', 'views', B.compact, 'Total View', 'chartView') +
-      bars('Total watch hour per platform', 'wh', B.int, 'Total Watch Hour', 'chartWh') +
+      bars('Total watch time per platform (menit)', 'wh', B.int, 'Total menit ditonton', 'chartWh') +
       bars('Follower per platform', 'followers', B.compact, 'Total Follower', 'chartFollower') + '</section>';
 
     // ---- Growth
@@ -210,7 +210,7 @@
       cols: [
         { key: 'name', label: 'Platform', hint: 'platform', cls: 'strong', render: function (r) { return '<span class="cell-name"><span class="dot lg" style="background:' + r.color + '"></span>' + esc(r.name) + '</span>'; }, filter: { type: 'select', options: rows.map(function (r) { return [r.name, r.name]; }) } },
         { key: 'views', label: 'View', hint: 'view', num: true, render: function (r) { return B.compact(r.views); } },
-        { key: 'wh', label: 'Watch hour', hint: 'wh', num: true, render: function (r) { return B.int(r.wh); } },
+        { key: 'wh', label: 'Watch time (menit)', hint: 'wh', num: true, render: function (r) { return B.int(r.wh); } },
         { key: 'followers', label: 'Follower', hint: 'follower', num: true, render: function (r) { return B.compact(r.followers); } },
         { key: 'growth', label: 'Pertumbuhan', hint: 'growth', num: true, render: function (r) { return '<span class="' + B.deltaClass(r.growth) + '">' + B.signed(r.growth, function (n) { return B.dec(n, 1) + '%'; }) + '</span>'; } },
         { key: 'er', label: 'Engagement rate', hint: 'er', num: true, render: function (r) { return B.pct(r.er); } },
@@ -224,7 +224,7 @@
       var d = data.platforms[id], s = B.stats(d, period);
       if (s.w.end > today) today = s.w.end;
       s.videos.forEach(function (v) {
-        vids.push({ title: v.title, url: v.url, platform: P[id].name, color: P[id].color, published: v.published, views: v.views, wh: v.watchHours, er: v.er });
+        vids.push({ title: v.title, url: v.url, platform: P[id].name, color: P[id].color, published: v.published, views: v.views, wh: v.watchMin, er: v.er });
       });
     });
     B.table(document.getElementById('top'), {
@@ -235,7 +235,7 @@
         { key: 'platform', label: 'Platform', hint: 'platform', render: function (r) { return '<span class="cell-name"><span class="dot" style="background:' + r.color + '"></span>' + esc(r.platform) + '</span>'; }, filter: { type: 'select', options: data.shown.map(function (id) { return [P[id].name, P[id].name]; }) } },
         { key: 'published', label: 'Upload date', hint: 'upload', render: function (r) { return B.fmtDate(r.published); }, filter: { type: 'date' } },
         { key: 'views', label: 'View', hint: 'view', num: true, render: function (r) { return B.compact(r.views); } },
-        { key: 'wh', label: 'Watch hour', hint: 'wh', num: true, render: function (r) { return B.int(r.wh); } },
+        { key: 'wh', label: 'Watch time (menit)', hint: 'wh', num: true, render: function (r) { return B.int(r.wh); } },
         { key: 'er', label: 'Engagement rate', hint: 'er', num: true, render: function (r) { return B.pct(r.er); } }
       ]
     });

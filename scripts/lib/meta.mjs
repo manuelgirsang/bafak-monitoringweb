@@ -53,7 +53,7 @@ export async function fetchFacebook(env, prev) {
     videos.push({
       id: v.id, kind: 'Reels', title: (v.description || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
       published: toJakartaDate(v.created_time), views: num(i.blue_reels_play_count),
-      watchHours: i.post_video_view_time != null ? Math.round(i.post_video_view_time / 3600000) : null,
+      watchHours: i.post_video_view_time != null ? Math.round(i.post_video_view_time / 60000) / 60 : null,
       avgWatchTime: i.post_video_avg_time_watched != null ? r1(i.post_video_avg_time_watched / 1000) : null,
       follows: num(i.post_video_followers), likes, comments: null,
       // Meta reports Reels shares and comments as one "social actions" number.
@@ -70,7 +70,7 @@ export async function fetchFacebook(env, prev) {
     videos.push({
       id: v.id, kind: 'Video', title: (v.title || v.description || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
       published: toJakartaDate(v.created_time), views: num(i.total_video_views),
-      watchHours: i.total_video_view_total_time != null ? Math.round(i.total_video_view_total_time / 3600000) : null,
+      watchHours: i.total_video_view_total_time != null ? Math.round(i.total_video_view_total_time / 60000) / 60 : null,
       avgWatchTime: i.total_video_avg_time_watched != null ? r1(i.total_video_avg_time_watched / 1000) : null,
       follows: null, likes: num(v.likes?.summary?.total_count), comments: num(v.comments?.summary?.total_count), shares: null, saves: null
     });
@@ -100,7 +100,7 @@ export async function fetchInstagram(env, prev) {
     videos.push({
       id: m.id, title: (m.caption || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: m.permalink, published: toJakartaDate(m.timestamp),
       views: num(i.views), likes: num(m.like_count), comments: num(m.comments_count), shares: num(i.shares), saves: num(i.saved),
-      watchHours: i.ig_reels_video_view_total_time != null ? Math.round(i.ig_reels_video_view_total_time / 3600000) : null,
+      watchHours: i.ig_reels_video_view_total_time != null ? Math.round(i.ig_reels_video_view_total_time / 60000) / 60 : null,
       avgWatchTime: i.ig_reels_avg_watch_time != null ? r1(i.ig_reels_avg_watch_time / 1000) : null,
       skipRate: num(i.reels_skip_rate)
     });

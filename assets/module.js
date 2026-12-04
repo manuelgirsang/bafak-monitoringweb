@@ -31,37 +31,37 @@
       ] },
       perVideo: [
         { key: 'views', title: 'View per video', hint: 'viewPer', yTitle: 'View', fmt: B.compact },
-        { key: 'watchHours', title: 'Watch hour per video', hint: 'whPer', yTitle: 'Jam ditonton', fmt: B.int },
+        { key: 'watchMin', title: 'Watch time per video (menit)', hint: 'whPer', yTitle: 'Menit ditonton', fmt: B.int },
         { key: 'subsGained', title: 'Subscriber didapat per video', hint: 'subPer', yTitle: 'Subscriber baru', fmt: function (n) { return B.signed(n, B.int); } }
       ],
       kinds: [['Shorts', 'Shorts'], ['Video', 'Video']], kindHint: 'jenis',
       cols: [
         { key: 'avgPct', label: 'Avg % ditonton', hint: 'avgPct', render: function (v) { return B.pct(v.avgPct, 0); } },
-        { key: 'watchHours', label: 'Watch hour', hint: 'wh', render: function (v) { return B.int(v.watchHours); } },
+        { key: 'watchMin', label: 'Watch time (menit)', hint: 'wh', render: function (v) { return B.int(v.watchMin); } },
         { key: 'spk', label: 'Subs / 1.000 view', hint: 'spk', render: function (v) { return B.dec(v.spk, 1); } }
       ],
       extra: function (v) { v.spk = v.views && B.isNum(v.subsGained) ? v.subsGained / v.views * 1000 : null; }
     },
     tiktok: {
-      kpiExtra: { key: 'fullWatch', label: '% ditonton sampai habis', hint: 'fullWatch', fmt: 'pct' },
+      kpiExtra: { key: 'fullWatch', label: '% ditonton sampai habis', hint: 'tt_fullWatch', fmt: 'pct' },
       section: { title: 'TikTok Performance', hint: 'ttSec', rows: [
-        { key: 'fullWatch', label: '% ditonton sampai habis', hint: 'fullWatch', fmt: 'pct', note: 'Rata-rata dari seluruh video pada periode ini.' },
-        { key: 'avgWatchTime', label: 'Rata-rata waktu tonton', hint: 'avgTime', fmt: 'sec', note: 'Dibandingkan dengan durasi video.' },
-        { key: 'fyp', label: 'Traffic dari For You', hint: 'fyp', fmt: 'pct', note: 'Porsi view dari halaman For You.' },
-        { key: 'shareSavePerK', label: 'Share + Save per 1.000 view', hint: 'shareSaveK', fmt: 'num1', note: '(Share + Save) ÷ view × 1.000.' },
-        { key: 'profileViews', label: 'Kunjungan profil', hint: 'profileViews', fmt: 'int', note: 'Jumlah dalam periode ini.' },
-        { key: 'newViewers', label: 'Penonton baru', hint: 'newViewers', fmt: 'pct', note: 'Sisanya adalah penonton yang kembali.' }
+        { key: 'fullWatch', label: '% ditonton sampai habis', hint: 'tt_fullWatch', fmt: 'pct', note: 'Rata-rata dari seluruh video pada periode ini.' },
+        { key: 'avgWatchTime', label: 'Rata-rata waktu tonton', hint: 'tt_avgTime', fmt: 'sec', note: 'Dibandingkan dengan durasi video.' },
+        { key: 'fyp', label: 'Traffic dari For You', hint: 'tt_fyp', fmt: 'pct', note: 'Porsi view dari halaman For You.' },
+        { key: 'shareSavePerK', label: 'Share + Save per 1.000 view', hint: 'tt_shareSaveK', fmt: 'num1', note: '(Share + Save) ÷ view × 1.000.' },
+        { key: 'profileViews', label: 'Kunjungan profil', hint: 'tt_profileViews', fmt: 'int', note: 'Jumlah dalam periode ini.' },
+        { key: 'newViewers', label: 'Penonton baru', hint: 'tt_newViewers', fmt: 'pct', note: 'Sisanya adalah penonton yang kembali.' }
       ] },
       perVideo: [
         { key: 'views', title: 'View per video', hint: 'viewPer', yTitle: 'View', fmt: B.compact },
-        { key: 'watchHours', title: 'Watch hour per video', hint: 'whPer', yTitle: 'Jam ditonton', fmt: B.int },
-        { key: 'shareSave', title: 'Share + Save per video', hint: 'shareSavePer', yTitle: 'Share + Save', fmt: B.compact }
+        { key: 'watchMin', title: 'Watch time per video (menit)', hint: 'tt_whPer', yTitle: 'Menit ditonton', fmt: B.int },
+        { key: 'shareSave', title: 'Share + Save per video', hint: 'tt_shareSavePer', yTitle: 'Share + Save', fmt: B.compact }
       ],
       cols: [
-        { key: 'fullWatch', label: '% ditonton habis', hint: 'fullWatch', render: function (v) { return B.pct(v.fullWatch, 0); } },
-        { key: 'avgWatchTime', label: 'Avg waktu tonton', hint: 'avgTime', render: function (v) { return secs(v.avgWatchTime); } },
+        { key: 'fullWatch', label: '% ditonton habis', hint: 'tt_fullWatch', render: function (v) { return B.pct(v.fullWatch, 0); } },
+        { key: 'avgWatchTime', label: 'Avg waktu tonton', hint: 'tt_avgTime', render: function (v) { return secs(v.avgWatchTime); } },
         { key: 'shares', label: 'Share', hint: 'share', render: function (v) { return B.compact(v.shares); } },
-        { key: 'saves', label: 'Save', hint: 'save', render: function (v) { return B.compact(v.saves); } }
+        { key: 'saves', label: 'Save', hint: 'tt_save', render: function (v) { return B.compact(v.saves); } }
       ],
       extra: function (v) { v.shareSave = (v.shares || 0) + (v.saves || 0); }
     },
@@ -77,13 +77,13 @@
       ] },
       perVideo: [
         { key: 'views', title: 'View per video', hint: 'viewPer', yTitle: 'View', fmt: B.compact },
-        { key: 'watchHours', title: 'Watch hour per video', hint: 'whPer', yTitle: 'Jam ditonton', fmt: B.int },
+        { key: 'watchMin', title: 'Watch time per video (menit)', hint: 'whPer', yTitle: 'Menit ditonton', fmt: B.int },
         { key: 'follows', title: 'Follow per video', hint: 'followsPer', yTitle: 'Follow baru', fmt: function (n) { return B.signed(n, B.int); } }
       ],
       kinds: [['Reels', 'Reels'], ['Video', 'Video']], kindHint: 'fbJenis',
       cols: [
         { key: 'avgWatchTime', label: 'Avg waktu tonton', hint: 'avgTime', render: function (v) { return secs(v.avgWatchTime); } },
-        { key: 'watchHours', label: 'Watch hour', hint: 'wh', render: function (v) { return B.int(v.watchHours); } },
+        { key: 'watchMin', label: 'Watch time (menit)', hint: 'wh', render: function (v) { return B.int(v.watchMin); } },
         { key: 'shares', label: 'Share', hint: 'share', render: function (v) { return B.compact(v.shares); } }
       ]
     },
@@ -99,7 +99,7 @@
       ] },
       perVideo: [
         { key: 'views', title: 'View per video', hint: 'viewPer', yTitle: 'View', fmt: B.compact },
-        { key: 'watchHours', title: 'Watch hour per video', hint: 'whPer', yTitle: 'Jam ditonton', fmt: B.int },
+        { key: 'watchMin', title: 'Watch time per video (menit)', hint: 'whPer', yTitle: 'Menit ditonton', fmt: B.int },
         { key: 'shareSave', title: 'Share + Save per video', hint: 'shareSavePer', yTitle: 'Share + Save', fmt: B.compact }
       ],
       cols: [
@@ -190,7 +190,7 @@
     var kx = ind(d, period, C.kpiExtra.key);
     var kpis = [
       { label: 'Total view', hint: C.viewHint || 'ytView', value: B.compact(s.views), delta: deltaSpan(s.views, s.viewsPrev, chg, false, vsTxt) },
-      { label: 'Watch hour', hint: 'wh', value: B.int(s.wh), delta: deltaSpan(s.wh, s.whPrev, chg) },
+      { label: 'Watch time (menit)', hint: id === 'tiktok' ? 'tt_wh' : 'wh', value: B.int(s.wh), delta: deltaSpan(s.wh, s.whPrev, chg) },
       { label: fw, hint: C.followerHint || 'follower', value: B.compact(s.followers), delta: '<span class="delta ' + B.deltaClass(s.net) + '">' + B.signed(s.net, B.int) + ' bersih</span>' },
       { label: C.kpiExtra.label, hint: C.kpiExtra.hint, value: FMT[C.kpiExtra.fmt].v(kx.value), delta: deltaSpan(kx.value, kx.prev, FMT[C.kpiExtra.fmt].d, C.kpiExtra.lowerBetter) },
       { label: 'Engagement rate', hint: 'er', value: B.pct(s.er), delta: deltaSpan(s.er, s.erPrev, FMT.pct.d) },
@@ -250,9 +250,9 @@
     var out = [];
     var ch = B.change(s.views, s.viewsPrev);
     if (B.isNum(ch)) {
-      out.push('<strong>View ' + (ch >= 0 ? 'naik ' : 'turun ') + B.dec(Math.abs(ch), 1) + '% dibanding ' + B.prevWord(period) + '</strong>, menjadi ' + B.compact(s.views) + ' view' + (B.isNum(s.wh) ? ' dengan ' + B.int(s.wh) + ' watch hour.' : '.'));
+      out.push('<strong>View ' + (ch >= 0 ? 'naik ' : 'turun ') + B.dec(Math.abs(ch), 1) + '% dibanding ' + B.prevWord(period) + '</strong>, menjadi ' + B.compact(s.views) + ' view' + (B.isNum(s.wh) ? ' dengan ' + B.int(s.wh) + ' menit tontonr.' : '.'));
     } else {
-      out.push('<strong>Total ' + B.compact(s.views) + ' view</strong> pada periode ini' + (B.isNum(s.wh) ? ', dengan ' + B.int(s.wh) + ' watch hour.' : '.'));
+      out.push('<strong>Total ' + B.compact(s.views) + ' view</strong> pada periode ini' + (B.isNum(s.wh) ? ', dengan ' + B.int(s.wh) + ' menit tontonr.' : '.'));
     }
     var best = s.videos.slice().sort(function (a, b) { return b.views - a.views; })[0];
     if (best) {

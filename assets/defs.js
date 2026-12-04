@@ -5,7 +5,7 @@ window.BAFAK_DEF = {
   // ---- Shared
   period: ['Periode', 'Rentang waktu data yang ditampilkan.'],
   analysis: ['Short Analysis', 'Ringkasan analisis kinerja berdasarkan data.'],
-  wh: ['Watch hour', 'Total waktu yang digunakan penonton untuk menonton konten, dalam jam.'],
+  wh: ['Watch time (menit)', 'Total waktu yang digunakan penonton untuk menonton konten, dalam menit.'],
   er: ['Engagement rate', 'Persentase interaksi terhadap jumlah View, meliputi Like, Komentar, Share, dan Save.'],
   median: ['Median view/video', 'Nilai tengah jumlah View seluruh video untuk menggambarkan kinerja video secara umum.'],
   upload: ['Upload date', 'Tanggal pertama video diunggah.'],
@@ -20,12 +20,12 @@ window.BAFAK_DEF = {
   growth: ['Pertumbuhan', 'Persentase kenaikan jumlah Follower selama periode yang dipilih.'],
   posts: ['Posting', 'Jumlah konten yang diunggah selama periode yang dipilih.'],
   chartView: ['Total view per platform', 'Total tayangan seluruh konten pada masing-masing platform.'],
-  chartWh: ['Total watch hour per platform', 'Total waktu menonton konten pada masing-masing platform, dalam jam.'],
+  chartWh: ['Total watch time per platform', 'Total waktu menonton konten pada masing-masing platform, dalam menit.'],
   chartFollower: ['Follower per platform', 'Jumlah Follower atau Subscriber pada masing-masing platform.'],
   growthSec: ['Growth', 'Perubahan jumlah Follower dan View setiap hari. Jika memilih satu tanggal, grafik menampilkan 7 hari sampai tanggal itu agar tren terlihat.'],
   followerGrowth: ['Pertumbuhan follower per platform', 'Pertambahan Follower bersih sejak awal periode, setelah dikurangi jumlah akun yang berhenti mengikuti.'],
   dailyViews: ['View harian', 'Total tayangan dari seluruh platform setiap hari.'],
-  top10: ['Top 10 Video', 'Sepuluh video dengan jumlah View tertinggi dari seluruh platform. Klik judul kolom untuk mengurutkan dan gunakan filter di bawah judul kolom untuk mencari. View, watch hour, dan engagement rate per video adalah total sejak video diunggah.'],
+  top10: ['Top 10 Video', 'Sepuluh video dengan jumlah View tertinggi dari seluruh platform. Klik judul kolom untuk mengurutkan dan gunakan filter di atas tabel untuk mencari. View, watch time, dan engagement rate per video adalah total sejak video diunggah.'],
   no: ['No', 'Nomor urut data.'],
   video: ['Video', 'Judul konten sesuai yang tercantum di platform.'],
 
@@ -38,9 +38,9 @@ window.BAFAK_DEF = {
   catatan: ['Catatan', 'Informasi mengenai cara penghitungan dan batasan data.'],
   perVideoSec: ['Per Video', 'Perbandingan sepuluh video dengan jumlah View tertinggi.'],
   viewPer: ['View per video', 'Jumlah tayangan yang diperoleh setiap video.'],
-  whPer: ['Watch hour per video', 'Total waktu penonton menyaksikan setiap video, dalam jam.'],
+  whPer: ['Watch time per video', 'Total waktu penonton menyaksikan setiap video, dalam menit.'],
   modGrowth: ['Growth', 'Perubahan jumlah Follower harian setelah dikurangi akun yang berhenti mengikuti. Jika memilih satu tanggal, grafik menampilkan 7 hari sampai tanggal itu agar tren terlihat.'],
-  allSec: ['All Videos', 'Daftar seluruh video pada periode yang dipilih. Klik judul kolom untuk mengurutkan dan gunakan filter di bawah judul kolom untuk mencari. Angka per video adalah total sejak video diunggah.'],
+  allSec: ['All Videos', 'Daftar seluruh video pada periode yang dipilih. Klik judul kolom untuk mengurutkan dan gunakan filter di atas tabel untuk mencari. Angka per video adalah total sejak video diunggah.'],
   judul: ['Judul', 'Judul video sesuai yang tercantum di platform.'],
   share: ['Share', 'Jumlah video yang dibagikan oleh penonton.'],
   save: ['Save', 'Jumlah video yang disimpan oleh penonton.'],
@@ -57,10 +57,10 @@ window.BAFAK_DEF = {
   feed: ['Traffic dari Shorts feed', 'Persentase View yang berasal dari rekomendasi feed Shorts.'],
   spk: ['Subscriber per 1.000 view', 'Jumlah Subscriber baru yang diperoleh dari setiap 1.000 tayangan.'],
   shareK: ['Share per 1.000 view', 'Jumlah video yang dibagikan untuk setiap 1.000 tayangan.'],
-  ytPerVideo: ['Per Video', 'Perbandingan sepuluh video dengan View tertinggi berdasarkan View, Watch Hour, dan Subscriber.'],
+  ytPerVideo: ['Per Video', 'Perbandingan sepuluh video dengan View tertinggi berdasarkan View, Watch time, dan Subscriber.'],
   subPer: ['Subscriber didapat per video', 'Jumlah Subscriber baru yang diperoleh dari setiap video.'],
   ytGrowth: ['Growth', 'Perubahan jumlah Subscriber harian setelah dikurangi jumlah Subscriber yang berhenti berlangganan. Jika memilih satu tanggal, grafik menampilkan 7 hari sampai tanggal itu agar tren terlihat.'],
-  ytAll: ['All Videos', 'Daftar seluruh video pada channel selama periode yang dipilih. Klik judul kolom untuk mengurutkan dan gunakan filter di bawah judul kolom untuk mencari. Angka per video adalah total sejak video diunggah.'],
+  ytAll: ['All Videos', 'Daftar seluruh video pada channel selama periode yang dipilih. Klik judul kolom untuk mengurutkan dan gunakan filter di atas tabel untuk mencari. Angka per video adalah total sejak video diunggah.'],
   ytJudul: ['Judul', 'Judul video sesuai yang tercantum di YouTube.'],
   jenis: ['Jenis', 'Jenis konten yang diunggah: Shorts (video vertikal hingga 3 menit) atau Video (video reguler).'],
 
@@ -98,3 +98,13 @@ window.BAFAK_PLATFORMS = {
   instagram: { id: 'instagram', name: 'Instagram', color: '#B5739D', page: 'instagram.html', handle: '@bafakbapakfakta', followerWord: 'Follower' }
 };
 window.BAFAK_ORDER = ['tiktok', 'facebook', 'youtube', 'instagram'];
+
+/* TikTok: some numbers are not given by the TikTok access in use (Sandbox); their hints say so. */
+(function (D) {
+  var NA = ' Untuk TikTok, angka ini belum tersedia di akses TikTok yang dipakai sekarang (mode Sandbox) dan hanya bisa dilihat di TikTok Studio, jadi tampil "—".';
+  ['fullWatch', 'avgTime', 'fyp', 'profileViews', 'newViewers', 'whPer', 'save', 'wh'].forEach(function (k) {
+    if (D[k]) D['tt_' + k] = [D[k][0], D[k][1] + NA];
+  });
+  var SAVE = ' Untuk TikTok, jumlah save belum tersedia di akses TikTok yang dipakai sekarang (mode Sandbox), jadi angka ini baru menghitung share.';
+  ['shareSaveK', 'shareSavePer'].forEach(function (k) { if (D[k]) D['tt_' + k] = [D[k][0], D[k][1] + SAVE]; });
+})(window.BAFAK_DEF);

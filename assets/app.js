@@ -15,6 +15,7 @@
     });
   }
   function isNum(n) { return typeof n === 'number' && isFinite(n); }
+  function mins(n) { return isNum(n) ? Math.round(n).toLocaleString('id-ID') : '—'; }
   function int(n) { return isNum(n) ? Math.round(n).toLocaleString('id-ID') : '—'; }
   function dec(n, d) { return isNum(n) ? n.toFixed(d == null ? 1 : d).replace('.', ',') : '—'; }
   function compact(n) {
@@ -77,8 +78,12 @@
       });
     });
   }
+  /* Watch time is fetched in hours and shown in minutes, so short videos don't round down to 0. */
+  function toMin(o) { if (!o) return; o.watchMin = isNum(o.watchHours) ? o.watchHours * 60 : null; }
   function prepare(d) {
     d.daily.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    d.daily.forEach(function (x) { toMin(x); toMin(x.cum); });
+    (d.videos || []).forEach(toMin);
     (d.videos || []).forEach(function (v) {
       var inter = (v.likes || 0) + (v.comments || 0) + (v.shares || 0) + (v.saves || 0);
       v.er = v.views ? inter / v.views * 100 : null;
@@ -217,6 +222,20 @@
     }
     a.addEventListener('change', check);
     b.addEventListener('change', check);
+    [a, b].forEach(function (el) {
+      function open(e) {
+        if (!el.showPicker) return;
+        e.preventDefault();
+        try { el.showPicker(); } catch (err) { /* not allowed here: the browser's own picker still works */ }
+      }
+      el.addEventListener('click', open);
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab' || e.key === 'Escape') return;
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') return open(e);
+        e.preventDefault();
+      });
+      el.addEventListener('paste', function (e) { e.preventDefault(); });
+    });
   }
 
   /* Split a platform's daily series into the current window and the window before it. */
@@ -251,7 +270,7 @@
     // the first tracked day carries those totals so the period really runs from the first upload to today.
     if (isAll(period) && w.cur.length && w.cur[0].cum) {
       var base = Object.assign({}, w.cur[0]);
-      ['views', 'watchHours', 'likes', 'comments', 'shares', 'saves'].forEach(function (k) {
+      ['views', 'watchMin', 'likes', 'comments', 'shares', 'saves'].forEach(function (k) {
         if (isNum(base.cum[k])) base[k] = base.cum[k];
       });
       w = { cur: [base].concat(w.cur.slice(1)), prev: w.prev, start: w.start, end: w.end };
@@ -264,7 +283,7 @@
     var s = {
       w: w,
       views: sum(w.cur, 'views'), viewsPrev: w.prev.length ? sum(w.prev, 'views') : null,
-      wh: sum(w.cur, 'watchHours'), whPrev: w.prev.length ? sum(w.prev, 'watchHours') : null,
+      wh: sum(w.cur, 'watchMin'), whPrev: w.prev.length ? sum(w.prev, 'watchMin') : null,
       followers: last ? last.followers : null,
       net: last && isNum(startFollowers) ? last.followers - startFollowers : null,
       growth: last && startFollowers ? (last.followers - startFollowers) / startFollowers * 100 : null,
@@ -561,14 +580,17 @@
         return '<th class="' + (c.num ? 'num' : '') + '" aria-sort="' + (on ? (st.dir < 0 ? 'descending' : 'ascending') : 'none') + '"><div class="th">' + label + hint(c.hint, c.label) + '</div></th>';
       }).join('') + '</tr>';
       var hasFilters = o.cols.some(function (c) { return c.filter; });
+      var bar = '';
       if (hasFilters) {
-        head += '<tr class="filters">' + o.cols.map(function (c) {
-          if (!c.filter) return '<th></th>';
-          var v = st.f[c.key] || '';
-          if (c.filter.type === 'search') return '<th><input type="search" class="filter" data-f="' + c.key + '" aria-label="Filter ' + esc(c.label) + '" placeholder="Cari…" value="' + esc(v) + '"></th>';
-          var opts = c.filter.type === 'date' ? [['all', 'Semua'], ['7', '7 hari terakhir'], ['14', '14 hari terakhir'], ['30', '30 hari terakhir']] : [['all', 'Semua']].concat(c.filter.options);
-          return '<th><select class="filter" data-f="' + c.key + '" aria-label="Filter ' + esc(c.label) + '">' + opts.map(function (p) { return '<option value="' + esc(p[0]) + '"' + (p[0] === (v || 'all') ? ' selected' : '') + '>' + esc(p[1]) + '</option>'; }).join('') + '</select></th>';
-        }).join('') + '</tr>';
+        bar = '<div class="filter-bar">' + o.cols.filter(function (c) { return c.filter; }).map(function (c) {
+          var v = st.f[c.key] || '', fid = 'f-' + (el.id || 't') + '-' + c.key, ctl;
+          if (c.filter.type === 'search') ctl = '<input type="search" id="' + fid + '" class="filter" data-f="' + c.key + '" placeholder="Cari judul…" value="' + esc(v) + '">';
+          else {
+            var opts = c.filter.type === 'date' ? [['all', 'Semua'], ['7', '7 hari terakhir'], ['14', '14 hari terakhir'], ['30', '30 hari terakhir']] : [['all', 'Semua']].concat(c.filter.options);
+            ctl = '<select id="' + fid + '" class="filter" data-f="' + c.key + '">' + opts.map(function (p) { return '<option value="' + esc(p[0]) + '"' + (p[0] === (v || 'all') ? ' selected' : '') + '>' + esc(p[1]) + '</option>'; }).join('') + '</select>';
+          }
+          return '<div class="fld' + (c.filter.type === 'search' ? ' grow' : '') + '"><label for="' + fid + '">' + esc(c.label) + '</label>' + ctl + '</div>';
+        }).join('') + '</div>';
       }
       var body = rows.map(function (r, i) {
         return '<tr>' + o.cols.map(function (c) {
@@ -579,7 +601,7 @@
       }).join('');
       var focus = document.activeElement && document.activeElement.getAttribute('data-f');
       var caret = focus && document.activeElement.selectionStart;
-      el.innerHTML = '<div class="table-scroll"><table class="data" style="min-width:' + (o.minWidth || 760) + 'px"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+      el.innerHTML = bar + '<div class="table-scroll"><table class="data" style="min-width:' + (o.minWidth || 760) + 'px"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
         (rows.length ? '' : '<p class="empty">Tidak ada video pada periode atau filter ini.</p>');
       if (focus) {
         var f = el.querySelector('[data-f="' + focus + '"]');
@@ -607,7 +629,7 @@
     DEF: DEF, PLAT: PLAT, ORDER: ORDER,
     esc: esc, isNum: isNum, int: int, dec: dec, compact: compact, pct: pct, signed: signed,
     fmtDate: fmtDate, fmtDay: fmtDay, rangeText: rangeText, fmtUpdated: fmtUpdated, daysBetween: daysBetween, deltaClass: deltaClass,
-    load: load, getPeriod: getPeriod, periodRange: periodRange, prevWord: prevWord, datesBetween: datesBetween, periodSelect: periodSelect, bindPeriod: bindPeriod,
+    load: load, getPeriod: getPeriod, periodRange: periodRange, prevWord: prevWord, datesBetween: datesBetween, periodSelect: periodSelect, mins: mins, bindPeriod: bindPeriod,
     isAll: isAll, isDay: isDay, isToday: isToday, chartPeriod: chartPeriod, periodName: periodName, prevName: prevName, periodLabel: periodLabel, CAL: CAL, addDays: addDays,
     windowOf: windowOf, stats: stats, sum: sum, erOf: erOf, median: median, change: change, progress: progress,
     hint: hint, setupHints: setupHints, aiSection: aiSection, fillAi: fillAi, aiKind: aiKind, aiPart: aiPart, aiNote: aiNote, fmtAiTime: fmtAiTime, header: header, footer: footer, sampleBanner: sampleBanner, analysisBox: analysisBox,
