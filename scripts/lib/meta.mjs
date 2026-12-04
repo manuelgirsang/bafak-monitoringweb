@@ -44,7 +44,6 @@ async function pages(path, token, limit = 500) {
 export async function fetchFacebook(env, prev) {
   const tk = env.META_PAGE_TOKEN, pid = env.META_PAGE_ID;
   const page = await get(`${pid}?fields=name,followers_count,fan_count`, tk);
-  console.log('facebook page fields:', JSON.stringify({ followers_count: page.followers_count, fan_count: page.fan_count }));
   const videos = [];
 
   const reels = await pages(`${pid}/video_reels?fields=id,description,created_time,permalink_url,length&limit=50`, tk).catch((e) => { warnOnce('facebook video_reels', e.message); return []; });
@@ -63,7 +62,6 @@ export async function fetchFacebook(env, prev) {
   }
   const seen = new Set(videos.map((v) => v.id));
   const vids = await pages(`${pid}/videos?fields=id,title,description,created_time,permalink_url,length,published,status,likes.summary(true).limit(0),comments.summary(true).limit(0)&limit=50`, tk).catch((e) => { warnOnce('facebook videos', e.message); return []; });
-  console.log('facebook /videos status:', JSON.stringify(vids.map((v) => [v.published, v.status?.video_status, v.status?.publishing_phase?.status])));
   for (const v of vids) {
     if (seen.has(v.id)) continue;
     // Like YouTube, only published videos count; scheduled or draft uploads are left out.
