@@ -56,7 +56,30 @@
     var ticks = '';
     for (var t = 0; t <= scoreMax; t += 50) ticks += '<span>' + t + '</span>';
 
-    var summary = '<section class="card gap-lg"><div class="card-title"><h2>Summary</h2>' + hint('summary') + '</div>' +
+    // ---- KPI strip: the period at a glance, all connected platforms together
+    function tot(key) { var v = rows.map(function (r) { return r.s[key]; }).filter(B.isNum); return v.length ? v.reduce(function (a, b) { return a + b; }, 0) : null; }
+    function delta(cur, prev, suffixFmt) {
+      var c = B.change(cur, prev);
+      if (!B.isNum(c)) return '<span class="delta flat">belum ada pembanding</span>';
+      return '<span class="delta ' + B.deltaClass(c) + '">' + B.signed(c, function (n) { return B.dec(n, 1) + '%'; }) + ' vs ' + esc(B.prevWord(period)) + '</span>';
+    }
+    var allCur = [], allPrev = [];
+    rows.forEach(function (r) { allCur = allCur.concat(r.s.w.cur); allPrev = allPrev.concat(r.s.w.prev); });
+    // Followers: newest known count per platform (YouTube data lags 1-2 days, so the period may not contain it yet).
+    var fT = rows.map(function (r) { var d = r.d.daily.filter(function (x) { return x.date <= pt.end && B.isNum(x.followers); }); return d.length ? d[d.length - 1].followers : null; }).filter(B.isNum).reduce(function (a, b) { return a + b; }, null);
+    var vT = tot('views'), vP = tot('viewsPrev'), nT = tot('net'), pT = tot('posts'), ppT = tot('postsPrev');
+    var erT = B.erOf(allCur), erP = allPrev.length ? B.erOf(allPrev) : null;
+    var kpiTiles = [
+      { label: 'Total view', hint: 'view', value: B.isNum(vT) ? B.compact(vT) : '—', delta: delta(vT, vP) },
+      { label: 'Total follower', hint: 'follower', value: B.isNum(fT) ? B.compact(fT) : '—', delta: '<span class="delta ' + B.deltaClass(nT) + '">' + (B.isNum(nT) ? B.signed(nT, B.int) + ' bersih ' + esc(periodName(period)) : 'belum ada data') + '</span>' },
+      { label: 'Engagement rate', hint: 'er', value: B.isNum(erT) ? B.pct(erT) : '—', delta: B.isNum(erT) && B.isNum(erP) ? '<span class="delta ' + B.deltaClass(erT - erP) + '">' + B.signed(erT - erP, function (n) { return B.dec(n, 1) + ' poin'; }) + ' vs ' + esc(B.prevWord(period)) + '</span>' : '<span class="delta flat">belum ada pembanding</span>' },
+      { label: 'Video diunggah', hint: 'posts', value: B.isNum(pT) ? B.int(pT) : '—', delta: delta(pT, ppT) }
+    ];
+    var kpiStrip = '<div class="kpis kpis-home">' + kpiTiles.map(function (k) {
+      return '<div class="kpi"><div class="lbl">' + esc(k.label) + hint(k.hint, k.label) + '</div><span class="val">' + k.value + '</span>' + k.delta + '</div>';
+    }).join('') + '</div>';
+
+    var summary = '<section class="card gap-lg"><div class="card-title"><h2>Summary</h2>' + hint('summary') + '</div>' + kpiStrip +
       '<div class="stack" style="gap:4px"><div class="card-title"><h3>Peringkat kemajuan platform · ' + esc(B.rangeText(pt.start, pt.end)) + '</h3>' + hint('progress') + '</div><span class="lead">' + (B.isAll(period) ? 'Rentang ini mencakup semua data sejak unggahan pertama, jadi tidak ada periode pembanding. Pilih rentang yang lebih pendek untuk melihat skor kemajuan.' : 'Performa ' + periodName(period) + ' dibandingkan ' + prevName(period) + '.') + '</span></div>' +
       '<div class="chart-row" style="gap:12px"><div class="axis-y"><span>Platform</span></div><div class="chart-body" style="gap:14px">' + progressRows +
       '<div class="hbar"><span></span><div class="ticks top-rule">' + ticks + '</div><span></span></div>' +

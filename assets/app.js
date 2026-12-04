@@ -443,6 +443,7 @@
   }
   /* Horizontal bar chart: rows [{name,color,value,label}] */
   function hbarChart(o) {
+    if (!o.rows.some(function (r) { return isNum(r.value); })) return '<p class="empty-chart">Belum ada data untuk periode ini.</p>';
     var vals = o.rows.map(function (r) { return r.value || 0; });
     var max = niceMax(Math.max.apply(null, vals.concat([0])));
     var rows = o.rows.map(function (r) {
@@ -452,6 +453,14 @@
     return '<div class="chart-row"><div class="axis-y"><span>' + esc(o.yTitle) + '</span></div><div class="chart-body">' + rows +
       '<div class="hbar compact"><span></span><div class="ticks top-rule"><span>0</span><span>' + esc(o.fmt(max / 2)) + '</span><span>' + esc(o.fmt(max)) + '</span></div><span></span></div>' +
       '<div class="axis-x-title">' + esc(o.xTitle) + '</div></div></div>';
+  }
+  /* Text colour for data labels in a series colour: darkened until it reads at 4.5:1 on white (bright brand reds/blues are too light). */
+  function readable(hex) {
+    if (!/^#[0-9a-f]{6}$/i.test(hex)) return hex;
+    var c = [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16); });
+    function lum(a) { var f = a.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; }
+    for (var k = 0; k < 20 && 1.05 / (lum(c) + 0.05) < 4.5; k++) c = c.map(function (v) { return Math.round(v * 0.9); });
+    return '#' + c.map(function (v) { return (v < 16 ? '0' : '') + v.toString(16); }).join('');
   }
   /* Which points get a data label: all of them for short ranges, about ten evenly spaced (plus the last) for long ones. */
   function labelStep(n) { return n <= 14 ? 1 : Math.ceil(n / 10); }
@@ -480,7 +489,7 @@
         var below = si % 2 === 1;
         var edge = i === 0 ? 'translateX(0)' : i === n - 1 && n > 1 ? 'translateX(-100%)' : 'translateX(-50%)';
         return '<i class="ldot" style="left:' + left + ';top:' + top + ';background:' + s.color + '"></i>' +
-          '<span class="dl" style="left:' + left + ';top:' + top + ';color:' + s.color + ';transform:' + edge + ' translateY(' + (below ? '6px' : '-130%') + ')">' + esc(o.fmt(v)) + '</span>';
+          '<span class="dl" style="left:' + left + ';top:' + top + ';color:' + readable(s.color) + ';transform:' + edge + ' translateY(' + (below ? '6px' : '-130%') + ')">' + esc(o.fmt(v)) + '</span>';
       }).join('');
     }).join('');
     var svg = '<div class="plotwrap" style="height:' + H + 'px"><svg class="plot" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + esc(o.label) + '" style="height:' + H + 'px">' +
