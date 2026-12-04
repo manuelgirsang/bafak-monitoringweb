@@ -1,72 +1,68 @@
 {
-  "generatedAt": "2026-12-04T20:50:00+07:00",
-  "window": {
-    "label": "Desember 2026",
-    "start": "2026-12-01",
-    "end": "2026-12-04"
-  },
-  "home": {
-    "analisa": [
-      "Dari 1 sampai 4 Desember BaFak mengunggah 8 video di tiap platform, konsisten dua video per hari. Perbandingan dengan tanggal yang sama bulan lalu tidak bisa dilakukan karena data BaFak baru dimulai 25 November.",
-      "Delapan video Desember sudah meraih 8.599 view di YouTube, 1.268 di TikTok dan 199 di Facebook. Rata-rata view per video naik dibanding sembilan video November: YouTube 1.075 berbanding 995, TikTok 159 berbanding 134.",
-      "Tema terkuat bulan ini adalah fakta khas Indonesia dan alam Indonesia: \"Mudik Terbesar\", \"Danau Bisa Berubah Warna\", \"Masuk Angin\" dan \"Nanti = Tidak\" berada di atas 1.200 view di YouTube. Video terlemah adalah \"Kenapa Orang Indonesia Suka Pedas?!\" dengan hanya 29 view di YouTube."
-    ],
-    "saran": [
-      "Pertahankan ritme dua video per hari dan prioritaskan dua tema yang paling kuat: kebiasaan unik orang Indonesia dan keajaiban alam Indonesia.",
-      "Fokus bulan ini adalah mengubah view menjadi follower: tambahkan ajakan follow di akhir video dan pakai seri bernomor agar penonton kembali.",
-      "Evaluasi video yang gagal didistribusikan (misalnya video pedas di YouTube dan video dengan 0 view di Facebook) lalu unggah ulang dengan judul yang lebih tajam."
-    ],
-    "ide": [
-      "Seri \"Cuma Ada di Indonesia\": \"Kerokan Cuma Ada di Indonesia?!\" untuk melanjutkan video Masuk Angin.",
-      "\"Indonesia Punya Gunung Berapi Aktif Terbanyak di Dunia?!\" untuk seri alam Indonesia."
-    ]
-  },
-  "youtube": {
-    "analisa": [
-      "Data harian Desember baru tersedia untuk 1 Desember: 2.756 view, 821 menit watch time dan 5 subscriber baru, hari terbaik sejak data dimulai. Sebagai pembanding, total view harian 25 sampai 30 November adalah 8.598.",
-      "Delapan video Desember mengumpulkan 8.599 view, 65 like dan 5 komentar. Terbaik: \"Mudik Terbesar Ada di Indonesia\" (1.453 view, watch time 403 menit), \"Danau Bisa Berubah Warna di Indonesia?!\" (1.409 view) dan \"Masuk Angin Cuma Ada di Indonesia?!\" (1.296 view, 3 subscriber).",
-      "Terlemah adalah \"Kenapa Orang Indonesia Suka Pedas?!\" dengan 29 view, sangat jauh dari rata-rata kanal sekitar 1.033 view per video. Perbandingan dengan tanggal yang sama bulan November belum ada karena kanal baru tercatat sejak 25 November."
-    ],
-    "saran": [
-      "Tiru pola judul yang menang: klaim besar tentang Indonesia dalam huruf kapital dengan tanda tanya dan seru (contoh \"MUDIK TERBESAR\", \"700 BAHASA\").",
-      "Unggah ulang topik cabai atau pedas dengan judul baru, karena topiknya sama dengan video TikTok yang mendapat 165 view tetapi versi YouTube tidak terdistribusi.",
-      "Buat playlist \"Cuma Ada di Indonesia\" agar penonton Shorts berpindah ke video lain dan peluang subscribe naik."
-    ],
-    "ide": [
-      "\"Kerokan Cuma Ada di Indonesia?!\" sebagai lanjutan video Masuk Angin yang menghasilkan subscriber.",
-      "\"Kenapa Macet Mudik Bisa Sampai Belasan Jam?\" sebagai lanjutan video Desember terbaik."
-    ]
-  },
-  "tiktok": {
-    "analisa": [
-      "Delapan video Desember di TikTok meraih 1.268 view, 54 like dan 8 komentar, rata-rata 159 view per video, lebih tinggi dari rata-rata video November (134 view).",
-      "Video Desember terbaik adalah \"Laut paling kaya karang di dunia...\" (193 view), \"Ada danau di Indonesia yang bisa ganti warna sendiri!\" (181 view) dan \"Di Indonesia nanti = tidak\" (180 view). Terlemah sejauh ini video tsunami 2004 (95 view, baru diunggah hari ini) dan \"Masuk angin cuma ada di Indo\" (147 view).",
-      "Share justru turun: video Desember belum mendapat share sama sekali, sedangkan video November mengumpulkan 11 share (6 di antaranya dari video mitos mi instan). Perbandingan per tanggal dengan bulan lalu belum bisa dilakukan karena data harian TikTok baru dimulai hari ini."
-    ],
-    "saran": [
-      "Kembalikan konten mitos kesehatan dan makanan seperti mi instan yang terbukti paling sering dibagikan, selingi dengan tema alam Indonesia yang sedang menarik view.",
-      "Tutup video dengan ajakan \"kirim ke temanmu yang masih percaya ini\" untuk menghidupkan kembali share.",
-      "Gunakan suara yang sedang tren dan teks pembuka besar agar video baru cepat masuk For You."
-    ],
-    "ide": [
-      "\"Minum Air Es Bikin Gendut, Mitos atau Fakta?\" untuk memancing share seperti video mi instan.",
-      "\"Ikan Badut Bisa Ganti Kelamin?!\" sebagai lanjutan video laut."
-    ]
-  },
-  "facebook": {
-    "analisa": [
-      "Delapan Reels Desember meraih 199 view, jauh di atas empat Reels November yang hanya 9 view, tetapi 167 view di antaranya berasal dari satu video, \"Ada danau di Indonesia yang bisa ganti warna sendiri!\".",
-      "Tiga Reels Desember (Mudik, Cabai dan Tsunami 2004) belum mendapat view sama sekali, dan seluruh Reels belum menghasilkan like, komentar maupun follow. Halaman masih 0 follower.",
-      "Data retensi yang ada menunjukkan penonton Facebook cepat pergi: rata-rata 54% bertahan di detik 10 dan 25% di detik 30, dari 5 video yang punya data. Perbandingan dengan bulan lalu belum bisa dilakukan karena data harian baru dimulai hari ini."
-    ],
-    "saran": [
-      "Prioritaskan membangun follower awal: undang jaringan pribadi, bagikan ke grup komunitas dan pasang link halaman di bio TikTok dan YouTube.",
-      "Jadikan video danau sebagai contoh: caption pertanyaan dan topik alam Indonesia; uji pola yang sama untuk video berikutnya.",
-      "Pertimbangkan jam unggah sore atau malam dan cross-post dari Instagram setelah akun Instagram aktif kembali."
-    ],
-    "ide": [
-      "\"Danau Tiga Warna Kelimutu Ternyata Punya Legenda!\" untuk melanjutkan satu-satunya Reels yang menembus 100 view.",
-      "\"Pantai Pink di Indonesia, Kenapa Pasirnya Bisa Merah Muda?\" sebagai seri alam Indonesia untuk Facebook."
-    ]
-  }
+ "generatedAt": "2026-12-04T23:47:00+07:00",
+ "window": {
+  "label": "Desember 2026",
+  "start": "2026-12-01",
+  "end": "2026-12-04"
+ },
+ "home": {
+  "analisa": [
+   "Dari 1 sampai 4 Desember BaFak mengunggah 8 video di setiap platform, tepat dua video per hari. Delapan video ini sudah meraih 8.753 view di YouTube, 1.362 di TikTok dan 199 di Facebook.",
+   "Rata-rata view per video Desember lebih tinggi daripada sembilan video November: YouTube 1.094 berbanding 996 dan TikTok 170 berbanding 134. Di Facebook, 199 dari 208 total view datang dari video Desember.",
+   "Tema terkuat bulan ini adalah alam Indonesia dan kebiasaan unik orang Indonesia: \"Mudik Terbesar\" (1.460 view), \"Danau Bisa Berubah Warna\" (1.409), \"Masuk Angin\" (1.296) dan \"Nanti = Tidak\" (1.270) di YouTube. Video terlemah adalah \"Kenapa Orang Indonesia Suka Pedas?!\" dengan 29 view di YouTube."
+  ],
+  "saran": [
+   "Pertahankan dua video per hari dan susun jadwal bergantian antara tema alam Indonesia dan kebiasaan unik orang Indonesia.",
+   "Fokus sisa bulan ini adalah follower: gunakan seri bernomor (misalnya \"Cuma Ada di Indonesia #1, #2\") agar penonton punya alasan untuk mengikuti akun.",
+   "Unggah ulang topik pedas dan cabai di YouTube dengan judul baru, karena di TikTok topik yang sama meraih 165 view sementara di YouTube hanya 29 view."
+  ],
+  "ide": [
+   "\"Kerokan Cuma Ada di Indonesia?!\" sebagai lanjutan video Masuk Angin.",
+   "\"Indonesia Punya Gunung Berapi Aktif Terbanyak di Dunia?!\" untuk seri alam Indonesia."
+  ]
+ },
+ "youtube": {
+  "analisa": [
+   "Delapan Shorts Desember sudah mengumpulkan 8.753 view, rata-rata 1.094 per video. Tujuh dari delapan video melewati 850 view, menandakan algoritma Shorts sudah rutin mendistribusikan video BaFak.",
+   "Data harian 1 Desember mencatat 2.756 view, 821 menit watch time dan 5 subscriber baru, hari terbaik kanal sejauh ini. Total subscriber naik menjadi 29.",
+   "Video terbaik bulan ini \"Mudik Terbesar Ada di Indonesia\" (1.460 view, rata-rata ditonton 47%); video terlemah \"Kenapa Orang Indonesia Suka Pedas?!\" (29 view) tampaknya hampir tidak didistribusikan."
+  ],
+  "saran": [
+   "Jaga konsistensi dua Shorts per hari dengan jam unggah yang sama setiap hari agar penonton terbiasa.",
+   "Rata-rata persentase ditonton berkisar 42% sampai 47%; potong bagian pengantar dan langsung masuk ke fakta utama untuk mendorong angka ini di atas 50% seperti \"Mie Instan Ada Lilinnya?!\" (57,3%).",
+   "Ganti judul atau unggah ulang video pedas dengan sudut yang lebih tajam, misalnya fakta cabai bukan asli Indonesia."
+  ],
+  "ide": [
+   "\"Cabai Ternyata Bukan Asli Indonesia?!\" sebagai versi baru topik pedas yang gagal.",
+   "\"Kenapa Orang Indonesia Selalu Bilang 'Otw' Padahal Belum Berangkat?\" melanjutkan seri kebiasaan unik."
+  ]
+ },
+ "tiktok": {
+  "analisa": [
+   "Delapan video TikTok Desember meraih 1.362 view, 56 like dan 8 komentar, dengan rata-rata 170 view per video, naik dari 134 view per video di November.",
+   "Video terbaik bulan ini \"Laut paling kaya karang di dunia ternyata ada di Indonesia!\" (239 view, 12 like); video terlemah video tsunami 2004 (141 view) dan \"Masuk angin cuma ada di Indo\" (147 view). Rentang yang sempit ini menunjukkan performa yang stabil.",
+   "Share Desember masih 0, berbeda dengan November ketika video mitos mi instan mendapat 6 share. Topik mitos kesehatan lebih mudah dibagikan daripada topik fakta alam."
+  ],
+  "saran": [
+   "Selipkan satu video mitos kesehatan atau makanan setiap beberapa hari untuk memancing share, seperti video mi instan.",
+   "Gunakan caption pembuka yang memancing jawaban (\"Kamu percaya ini?\") untuk menaikkan komentar dari rata-rata 1 per video."
+  ],
+  "ide": [
+   "\"Minum Es Bikin Gendut? Ini Faktanya!\" sebagai mitos makanan yang mudah dibagikan.",
+   "\"Ikan Badut Bisa Ganti Kelamin?!\" untuk melanjutkan tema laut terlaris."
+  ]
+ },
+ "facebook": {
+  "analisa": [
+   "Delapan Reels Desember meraih 199 view dan 18 menit watch time, sementara empat Reels November hanya 9 view. Pertumbuhan ini hampir seluruhnya berasal dari video danau (167 view).",
+   "Like, komentar dan follower halaman masih 0, dan setengah dari Reels Desember mendapat 0 sampai 1 view."
+  ],
+  "saran": [
+   "Bagikan setiap Reels ke grup Facebook bertema fakta dan wisata Indonesia pada hari unggah, karena satu-satunya video yang menembus ratusan view adalah video yang menyebar.",
+   "Bangun basis follower awal dengan mengundang jaringan pribadi menyukai halaman BaFak."
+  ],
+  "ide": [
+   "\"7 Keajaiban Alam Indonesia yang Jarang Diketahui\" sebagai Reels bertema wisata yang cocok dibagikan ke grup."
+  ]
+ }
 }
