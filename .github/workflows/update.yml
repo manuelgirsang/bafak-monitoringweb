@@ -66,7 +66,7 @@ jobs:
       - name: Build site
         run: |
           mkdir -p _site
-          cp -r index.html tiktok.html facebook.html youtube.html instagram.html privacy.html robots.txt assets _site/
+          cp -r index.html tiktok.html facebook.html youtube.html instagram.html privacy.html tiktok-callback.html robots.txt assets _site/
           mkdir -p _site/data
           cp -r data/sample _site/data/
           cp store/*.json _site/data/

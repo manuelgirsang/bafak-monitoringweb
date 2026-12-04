@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TikTok Callback</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f6f5f1; color: #222; margin: 0; padding: 32px 16px; }
+  main { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #ddd; padding: 24px; }
+  code { display: block; word-break: break-all; background: #f0efe9; padding: 12px; margin: 12px 0; font-size: 14px; }
+  button { padding: 8px 14px; font-size: 14px; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { body { background: #161616; color: #eee; } main { background: #1f1f1f; border-color: #333; } code { background: #2a2a2a; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kode Otorisasi TikTok</h1>
+  <p id="msg">Memeriksa kode…</p>
+  <code id="code" hidden></code>
+  <button id="copy" hidden>Salin kode</button>
+  <p>Kode ini hanya berlaku beberapa menit dan hanya bisa dipakai sekali.</p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get('code'), err = q.get('error');
+  const msg = document.getElementById('msg'), box = document.getElementById('code'), btn = document.getElementById('copy');
+  if (code) {
+    msg.textContent = 'Berhasil. Salin kode di bawah lalu tempel di langkah berikutnya.';
+    box.textContent = code; box.hidden = false; btn.hidden = false;
+    btn.onclick = () => navigator.clipboard.writeText(code).then(() => { btn.textContent = 'Tersalin'; });
+  } else {
+    msg.textContent = err ? 'TikTok menolak: ' + err + ' ' + (q.get('error_description') || '') : 'Halaman ini dipakai untuk menerima kode dari TikTok.';
+  }
+</script>
+</body>
+</html>
