@@ -396,10 +396,10 @@
   function aiNote(ai, period) {
     var r = periodRange(period), kind = aiKind(period);
     var when = '<strong>' + esc(fmtAiTime(ai.generatedAt)) + '</strong>';
-    if (kind === 'latest') return 'Analisa AI harian terbaru: ' + when + '. Analisa AI dibuat 4 kali sehari (' + AI_TIMES + '), sedangkan angka dan grafik diperbarui otomatis setiap 30 menit. Pilih satu tanggal atau satu bulan di Periode untuk melihat analisa AI lainnya.';
+    if (kind === 'latest') return 'Analisa AI harian terbaru: ' + when + '.';
     var what = kind === 'month' ? 'Analisa AI bulan ' + MONTHS_FULL[+r.start.slice(5, 7) - 1] + ' ' + r.start.slice(0, 4) + ', terakhir diperbarui ' :
       r.end === CAL.today ? 'Analisa AI terakhir: ' : 'Analisa AI terakhir pada tanggal ini: ';
-    return what + when + '. Analisa AI dibuat 4 kali sehari (' + AI_TIMES + '), sedangkan angka dan grafik diperbarui otomatis setiap 30 menit.';
+    return what + when + '.';
   }
   function aiList(title, items) {
     if (!items || !items.length) return '';

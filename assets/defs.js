@@ -30,7 +30,7 @@ window.BAFAK_DEF = {
   video: ['Video', 'Judul konten sesuai yang tercantum di platform.'],
 
   // ---- Module sections (shared wording)
-  aiSec: ['AI Insight', 'Analisa, saran, dan rekomendasi konten yang disusun AI (Claude) 4 kali sehari, pukul 09.00, 14.00, 19.00, dan 23.59 WIB. Tersedia per hari (pilih satu tanggal) dan per bulan (pilih tanggal 1 sampai akhir bulan). Untuk tanggal atau bulan yang sudah lewat, ditampilkan analisa terakhir pada hari atau bulan itu.'],
+  aiSec: ['AI Insight', 'Analisa, saran, dan rekomendasi konten yang disusun AI (Claude) 4 kali sehari, pukul 09.00, 14.00, 19.00, dan 23.59 WIB. Tersedia per hari (pilih satu tanggal) dan per bulan (pilih tanggal 1 sampai akhir bulan). Untuk tanggal atau bulan yang sudah lewat, ditampilkan analisa terakhir pada hari atau bulan itu. Angka dan grafik lain di web tetap diperbarui otomatis setiap 30 menit.'],
   modSummary: ['Summary', 'Ringkasan kinerja akun pada platform terkait.'],
   indikator: ['Indikator', 'Metrik atau aspek kinerja yang diukur.'],
   nilai: ['Nilai', 'Hasil pengukuran indikator pada periode yang dipilih.'],
