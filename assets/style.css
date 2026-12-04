@@ -589,3 +589,11 @@ a.hero-media:hover .play { transform: scale(1.08); background: rgba(0,0,0,.7); }
 .pv-tile .lbl { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
 .pv-tile b { font-size: 24px; font-variant-numeric: tabular-nums; }
 #ret-body { display: flex; flex-direction: column; gap: 14px; } #ret-body .ret-ai { margin-top: 6px; }
+/* Data health chips (stale data, fetch error, access about to expire) */
+.health-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; position: relative; }
+.health { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1px solid; }
+.health b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; flex: none; }
+.health.bad { background: #FEE2E2; border-color: #FCA5A5; color: #7F1D1D; } .health.bad b { background: #DC2626; color: #fff; }
+.health.warn { background: #FEF3C7; border-color: #FCD34D; color: #78350F; } .health.warn b { background: #D97706; color: #fff; }
+@media print { .health-row { display: none !important; } }
+.banner-top .live-chip ~ .live-chip { margin-left: 0; }

@@ -74,7 +74,9 @@
         });
         CAL.today = sample && lastDay ? lastDay : jakartaToday();
         CAL.first = first || CAL.today;
-        return { sample: sample, updated: updated, platforms: platforms, shown: shown, ai: null };
+        var raw = {};
+        list.forEach(function (d, i) { if (d) raw[ids[i]] = d; });
+        return { sample: sample, updated: updated, platforms: platforms, shown: shown, ai: null, health: sample ? [] : health(meta, raw, shown) };
       });
     });
   }
@@ -604,6 +606,32 @@
   };
   /* Header banner pieces: platform logo tile, "live" chip and stat chips. */
   function platIcon(id) { return ICON[id] ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + ICON[id] + '"/></svg>' : ''; }
+  /* Data health: a platform whose data has not come in for 2+ hours (fetch runs every 30 minutes), a fetch error,
+     or a Facebook token that expires within 30 days. Each item: { id, level: 'bad'|'warn', text }. */
+  function health(meta, raw, shown) {
+    var out = [], now = Date.now(), errs = meta.errors || {};
+    shown.forEach(function (id) {
+      var d = raw[id], name = PLAT[id].name, t = d && Date.parse(d.updated);
+      var age = isNaN(t) ? null : (now - t) / 3600e3;
+      if (age != null && age >= 2) out.push({ id: id, level: 'bad', text: 'Data ' + name + ' terakhir masuk ' + agoText(age) + '. Akses ' + name + ' perlu dicek.' });
+      else if (errs[id]) out.push({ id: id, level: 'warn', text: 'Data ' + name + ' gagal diperbarui pada pengambilan terakhir; yang tampil adalah data sebelumnya.' });
+      var a = d && d.access;
+      [a && a.tokenExpires, a && a.dataAccessExpires].forEach(function (x) {
+        var e = x && Date.parse(x);
+        if (!e || isNaN(e)) return;
+        var days = Math.floor((e - now) / 864e5);
+        if (days <= 30 && !out.some(function (o) { return o.id === id && o.exp; })) out.push({ id: id, level: days <= 7 ? 'bad' : 'warn', exp: true, text: days < 0 ? 'Akses data ' + name + ' sudah habis. Perlu diperbarui.' : 'Akses data ' + name + ' habis dalam ' + days + ' hari (' + fmtDate(new Date(e).toISOString().slice(0, 10)) + '). Perlu diperbarui sebelum tanggal itu.' });
+      });
+    });
+    return out;
+  }
+  function agoText(h) { return h < 48 ? Math.floor(h) + ' jam lalu' : Math.floor(h / 24) + ' hari lalu'; }
+  function healthChips(data, ids) {
+    var h = (data.health || []).filter(function (x) { return !ids || ids.indexOf(x.id) >= 0; }).map(function (x) {
+      return '<span class="health ' + (x.level === 'bad' ? 'bad' : 'warn') + '" role="status"><b aria-hidden="true">!</b>' + esc(x.text) + '</span>';
+    }).join('');
+    return h ? '<div class="health-row">' + h + '</div>' : '';
+  }
   function liveChip(updated) {
     return '<span class="live-chip"><i aria-hidden="true"></i>Data otomatis' + (updated ? ' · diperbarui ' + esc(fmtUpdated(updated)) : '') + '</span>';
   }
@@ -836,6 +864,6 @@
     windowOf: windowOf, stats: stats, sum: sum, erOf: erOf, median: median, change: change, progress: progress,
     hint: hint, setupHints: setupHints, aiSection: aiSection, aiGet: aiGet, aiList: aiList, fillAi: fillAi, aiKind: aiKind, aiPart: aiPart, aiNote: aiNote, fmtAiTime: fmtAiTime, header: header, footer: footer, sampleBanner: sampleBanner, analysisBox: analysisBox,
     hbarChart: hbarChart, lineChart: lineChart, retentionChart: retentionChart, topNote: topNote, fmtDur: fmtDur, dailyBars: dailyBars, columnChart: columnChart, niceMax: niceMax,
-    table: table, shortTitle: shortTitle, videoLink: videoLink, thumbBox: thumbBox, spark: spark, sparkDates: sparkDates, sparkLabel: sparkLabel, countUp: countUp, platIcon: platIcon, liveChip: liveChip, statChips: statChips, heroVideo: heroVideo
+    table: table, shortTitle: shortTitle, videoLink: videoLink, thumbBox: thumbBox, spark: spark, sparkDates: sparkDates, sparkLabel: sparkLabel, countUp: countUp, platIcon: platIcon, liveChip: liveChip, healthChips: healthChips, statChips: statChips, heroVideo: heroVideo
   };
 })();

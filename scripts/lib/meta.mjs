@@ -97,7 +97,14 @@ export async function fetchFacebook(env, prev) {
     followers: num(page.followers_count ?? page.fan_count), views: total('views'), watchHours: total('watchHours'),
     likes: total('likes'), comments: total('comments'), shares: total('shares'), saves: null, follows
   }, { avgWatchTime, followsReels: last?.cum?.follows != null ? Math.max(0, follows - last.cum.follows) : null });
-  return { platform: 'facebook', handle: page.name, daily, videos };
+  // When the Page token and its data access expire (unix seconds; 0 = never). The site warns 30 days ahead.
+  let access = null;
+  try {
+    const t = (await get('debug_token?input_token=' + encodeURIComponent(tk), tk)).data || {};
+    const iso = (x) => (x ? new Date(x * 1000).toISOString() : null);
+    access = { tokenExpires: iso(t.expires_at), dataAccessExpires: iso(t.data_access_expires_at) };
+  } catch (e) { warnOnce('facebook debug_token', e.message); }
+  return { platform: 'facebook', handle: page.name, daily, videos, access };
 }
 
 export async function fetchInstagram(env, prev) {
