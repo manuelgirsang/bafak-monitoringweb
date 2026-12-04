@@ -19,7 +19,11 @@
   <p id="msg">Memeriksa kode…</p>
   <code id="code" hidden></code>
   <button id="copy" hidden>Salin kode</button>
-  <p>Kode ini hanya berlaku beberapa menit dan hanya bisa dipakai sekali.</p>
+  <form id="start" hidden>
+    <p><label>Client key (Sandbox)<br><input id="ck" required style="width:100%;padding:8px;font-size:14px;box-sizing:border-box;margin-top:6px"></label></p>
+    <button type="submit">Login dengan TikTok</button>
+  </form>
+  <p id="note" hidden>Kode ini hanya berlaku beberapa menit dan hanya bisa dipakai sekali.</p>
 </main>
 <script>
   const q = new URLSearchParams(location.search);
@@ -27,10 +31,21 @@
   const msg = document.getElementById('msg'), box = document.getElementById('code'), btn = document.getElementById('copy');
   if (code) {
     msg.textContent = 'Berhasil. Salin kode di bawah lalu tempel di langkah berikutnya.';
-    box.textContent = code; box.hidden = false; btn.hidden = false;
+    box.textContent = code; box.hidden = false; btn.hidden = false; document.getElementById('note').hidden = false;
     btn.onclick = () => navigator.clipboard.writeText(code).then(() => { btn.textContent = 'Tersalin'; });
   } else {
-    msg.textContent = err ? 'TikTok menolak: ' + err + ' ' + (q.get('error_description') || '') : 'Halaman ini dipakai untuk menerima kode dari TikTok.';
+    msg.textContent = (err ? 'TikTok menolak: ' + err + ' ' + (q.get('error_description') || '') + '. ' : '') +
+      'Tempel Client key aplikasi TikTok (versi Sandbox), lalu login dengan akun TikTok yang ingin dipantau.';
+    const form = document.getElementById('start'); form.hidden = false;
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const p = new URLSearchParams({
+        client_key: document.getElementById('ck').value.trim(), response_type: 'code',
+        scope: 'user.info.basic,user.info.stats,video.list',
+        redirect_uri: location.origin + location.pathname, state: Math.random().toString(36).slice(2)
+      });
+      location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + p;
+    };
   }
 </script>
 </body>
