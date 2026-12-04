@@ -55,7 +55,7 @@ window.BAFAK_DEF = {
   fbRetention: ['Audience Retention', 'Persentase penonton yang masih menonton di setiap bagian video, sejak video diunggah (sama seperti grafik retensi di Meta Business Suite). Garis yang turun tajam di awal berarti banyak penonton pergi di detik-detik pertama. Pilih video lain dari daftar di kanan atas. Hanya video yang datanya disediakan Facebook yang muncul di daftar.'],
   fbAvgDur: ['Durasi tonton rata-rata', 'Rata-rata lama penonton menonton video ini (menit:detik), sejak video diunggah. Untuk Reels, tayangan ulang ikut dihitung.'],
   retAi: ['AI Insight', 'Analisa AI untuk video yang dipilih: performa video (View, Watch time, Subscriber/Follow dan peringkatnya dibanding video lain) dan grafik Audience Retention bila tersedia. Dibagi menjadi Analisa, Saran, dan Rekomendasi Konten. Setiap video dianalisa ulang sekali sehari pada jadwal AI Insight.'],
-  ytDelay: ['Data YouTube tertunda 1–2 hari', 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya. Angka hari-hari terakhir akan terisi otomatis.'],
+  ytDelay: ['Data YouTube tertunda 1–2 hari', 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya.'],
   retNone: ['Audience Retention', 'Grafik retensi menunjukkan persentase penonton yang masih menonton di setiap detik video. Data ini tidak disediakan oleh akses API platform ini yang kita pakai sekarang.'],
   avgDur: ['Durasi tonton rata-rata', 'Rata-rata lama penonton menonton video ini dalam satu kali tayang (menit:detik), sejak video diunggah.'],
   avgPct: ['Rata-rata % ditonton', 'Rata-rata persentase durasi video yang ditonton. Contoh: 80% berarti penonton rata-rata menyaksikan 80% durasi video.'],
