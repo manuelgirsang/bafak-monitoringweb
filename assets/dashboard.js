@@ -171,7 +171,8 @@
       }
       out.push(line);
     }
-    var noData = rows.filter(function (r) { return !B.isNum(r.s.views); });
+    // Only mention platforms whose view data will still arrive (YouTube delay; TikTok/Facebook today). Periods before recording started are left out silently.
+    var noData = rows.filter(function (r) { return !B.isNum(r.s.views) && (r.id === 'youtube' || B.isToday(period)); });
     if (noData.length) {
       out.push('<strong>' + joinNames(noData) + ' belum punya data view ' + pn + '.</strong> ' +
         (B.isToday(period) && noData.some(function (r) { return r.id === 'youtube'; }) ? 'Data YouTube dari Google tertunda 1–2 hari. ' : '') +
