@@ -169,12 +169,16 @@
     if (isMonthToDate(r.start, r.end)) return 'tanggal yang sama bulan lalu (' + rangeText(r.pstart, r.pend) + ')';
     return r.days + ' hari sebelumnya';
   }
-  /* Short word for "vs" labels. */
+  /* Short label for "vs" texts: the dates of the comparison range, e.g. "3 Des", "19–25 Nov", "28 Okt – 3 Nov". */
+  var MS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  function shortDay(x) { return +x.slice(8, 10) + ' ' + MS[+x.slice(5, 7) - 1]; }
   function prevWord(period) {
-    var r = periodRange(period);
-    if (r.start === r.end) return r.end === CAL.today ? 'kemarin' : 'hari sebelumnya';
-    if (isFullMonth(r.start, r.end) || isMonthToDate(r.start, r.end)) return 'bulan lalu';
-    return 'periode lalu';
+    var r = periodRange(period), a = r.pstart, b = r.pend;
+    if (!a || !b) return 'periode lalu';
+    var y = a.slice(0, 4) !== CAL.today.slice(0, 4) ? ' ' + a.slice(0, 4) : '';
+    if (a === b) return shortDay(a) + y;
+    if (a.slice(0, 7) === b.slice(0, 7)) return +a.slice(8, 10) + '–' + shortDay(b) + y;
+    return shortDay(a) + ' – ' + shortDay(b) + y;
   }
   function periodLabel(period) { var r = periodRange(period); return r.start === r.end ? fmtDay(r.start) : rangeText(r.start, r.end); }
   function setPeriod(v) { periodChosen = true; try { sessionStorage.setItem('bafak-periode', v); } catch (e) { /* ignore */ } }

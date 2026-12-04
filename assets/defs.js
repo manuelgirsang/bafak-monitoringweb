@@ -34,7 +34,7 @@ window.BAFAK_DEF = {
   modSummary: ['Summary', 'Ringkasan kinerja akun pada platform terkait.'],
   indikator: ['Indikator', 'Metrik atau aspek kinerja yang diukur.'],
   nilai: ['Nilai', 'Hasil pengukuran indikator pada periode yang dipilih.'],
-  vs: ['vs periode lalu', 'Perubahan kinerja dibandingkan periode sebelumnya.'],
+  vs: ['vs tanggal pembanding', 'Perubahan kinerja dibandingkan rentang tanggal sebelumnya dengan panjang yang sama. Tanggal pembandingnya tertulis di judul kolom.'],
   catatan: ['Catatan', 'Informasi mengenai cara penghitungan dan batasan data.'],
   perVideoSec: ['Per Video', 'Perbandingan sepuluh video dengan jumlah View tertinggi.'],
   viewPer: ['View per video', 'Jumlah tayangan yang diperoleh setiap video.'],
