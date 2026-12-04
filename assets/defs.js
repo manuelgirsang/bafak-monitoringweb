@@ -92,10 +92,10 @@ window.BAFAK_DEF = {
 
 /* Platform configuration. Only platforms that have data (a connected account) are shown. */
 window.BAFAK_PLATFORMS = {
-  tiktok:    { id: 'tiktok',    name: 'TikTok',    color: '#111111', page: 'tiktok.html',    handle: '@bafakbapakfakta', followerWord: 'Follower' },
-  facebook:  { id: 'facebook',  name: 'Facebook',  color: '#1877F2', page: 'facebook.html',  handle: 'Halaman BaFak',     followerWord: 'Follower' },
-  youtube:   { id: 'youtube',   name: 'YouTube',   color: '#FF0000', page: 'youtube.html',   handle: '@BaFakBapakFakta', followerWord: 'Subscriber' },
-  instagram: { id: 'instagram', name: 'Instagram', color: '#B5739D', page: 'instagram.html', handle: '@bafakbapakfakta', followerWord: 'Follower' }
+  tiktok:    { id: 'tiktok',    name: 'TikTok',    color: '#111111', page: 'tiktok.html',    handle: '@bafakbapakfakta', followerWord: 'Follower', url: 'https://www.tiktok.com/@bafakbapakfakta', linkName: '@bafakbapakfakta', linkBg: '#111111' },
+  facebook:  { id: 'facebook',  name: 'Facebook',  color: '#1877F2', page: 'facebook.html',  handle: 'Halaman BaFak',     followerWord: 'Follower', url: 'https://www.facebook.com/profile.php?id=61596822519630', linkName: 'BaFak Bapak-Fakta', linkBg: '#0B5FCC' },
+  youtube:   { id: 'youtube',   name: 'YouTube',   color: '#FF0000', page: 'youtube.html',   handle: '@BaFakBapakFakta', followerWord: 'Subscriber', url: 'https://www.youtube.com/@BaFakBapakFakta', linkName: '@BaFakBapakFakta', linkBg: '#CC0000' },
+  instagram: { id: 'instagram', name: 'Instagram', color: '#B5739D', page: 'instagram.html', handle: '@bafakbapakfakta', followerWord: 'Follower', url: 'https://www.instagram.com/bafakbapakfakta/', linkName: '@bafakbapakfakta', linkBg: '#A8326E' }
 };
 window.BAFAK_ORDER = ['tiktok', 'facebook', 'youtube', 'instagram'];
 

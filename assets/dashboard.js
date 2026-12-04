@@ -126,7 +126,7 @@
       '</section>';
 
     var head = '<div class="page-head"><div class="titles"><span class="kicker">Laporan Monitoring Media Sosial</span><h1>BaFak Monitoring Page</h1><span class="meta-line">Periode ' + esc(B.rangeText(pt.start, pt.end)) +
-      (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + ' · Tombol <span class="hint static" aria-hidden="true">i</span> untuk melihat penjelasan</span></div><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div></div>';
+      (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + ' · Tombol <span class="hint static" aria-hidden="true">i</span> untuk melihat penjelasan</span></div><div class="head-row"><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div>' + B.socialLinks(data.shown) + '</div></div>';
 
     return B.header('dashboard', data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + summary + B.aiSection() + comparison + charts + growth + top + '</main>' + B.footer(data);
   }

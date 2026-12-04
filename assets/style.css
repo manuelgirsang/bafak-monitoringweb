@@ -395,3 +395,20 @@ footer.site-foot { border-top: 1px solid var(--line); padding-top: 16px; }
   svg { max-width: 100% !important; height: auto; }
   img { max-width: 100%; }
 }
+
+/* Social profile buttons next to the period */
+.head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.socials { display: flex; align-items: center; }
+.socials-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.socials-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.social-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 12px; border-radius: 999px;
+  background: var(--brand); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,.16); transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+.social-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.24); filter: brightness(1.08); }
+.social-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.social-btn .sb-plat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.social-btn .sb-arrow { opacity: .85; transition: transform .18s ease; }
+.social-btn:hover .sb-arrow { transform: translate(2px, -2px); }
+@media (max-width: 640px) { .socials, .socials-row { width: 100%; } .social-btn { flex: 1 1 100%; min-height: 48px; } .social-btn .sb-arrow { margin-left: auto; } }
+@media (prefers-reduced-motion: reduce) { .social-btn, .social-btn .sb-arrow { transition: none; } .social-btn:hover { transform: none; } }
+@media print { .socials { display: none !important; } }
