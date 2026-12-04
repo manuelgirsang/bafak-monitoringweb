@@ -227,7 +227,7 @@
     // Per Video + Audience Retention: one card, one video picker (all videos, newest first; default = newest upload).
     var vids = d.videos.slice().sort(function (a, b) { return a.published < b.published ? 1 : a.published > b.published ? -1 : b.views - a.views; });
     var pick = vids[0];
-    var perVideo = '<section class="card" style="gap:16px"><div class="card-head"><div class="card-title"><h2>Per Video</h2>' + hint(C.perVideoHint || 'perVideoSec') + '</div>' +
+    var perVideo = '<section class="card" style="gap:16px"><div class="card-head"><div class="card-title"><h2>Video Insight</h2>' + hint(C.perVideoHint || 'perVideoSec') + '</div>' +
       (vids.length ? '<label class="ret-pick"><select id="ret-video" aria-label="Pilih video">' + vids.map(function (v) { return '<option value="' + esc(v.id) + '"' + (v === pick ? ' selected' : '') + '>' + esc(B.fmtDate(v.published)) + ' · ' + esc(B.shortTitle(v.title)) + ' (' + B.compact(v.views) + ' view)</option>'; }).join('') + '</select></label>' : '') + '</div>' +
       (vids.length ? '<div id="ret-body">' + retBody(pick) + '</div>' : '<p class="empty">Belum ada video.</p>') + '</section>';
     var retention = '';
