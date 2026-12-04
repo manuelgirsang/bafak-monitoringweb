@@ -172,10 +172,8 @@
 
   function limits(id) {
     return {
-      tiktok: 'Watch time, % ditonton sampai habis, traffic For You, dan kunjungan profil belum tersedia lewat API TikTok yang dipakai.',
-      facebook: 'Facebook menggabungkan share dan komentar Reels dalam satu angka; reach ke non-follower tidak tersedia via API.',
-      youtube: 'Data YouTube Analytics tertunda 1–2 hari, jadi hari-hari terakhir bisa belum lengkap.',
-      instagram: 'Reach ke non-follower dan replay tidak tersedia via API Instagram.'
+      facebook: 'Facebook menggabungkan share dan komentar Reels dalam satu angka.',
+      youtube: 'Data YouTube Analytics tertunda 1–2 hari, jadi hari-hari terakhir bisa belum lengkap.'
     }[id] || '';
   }
 

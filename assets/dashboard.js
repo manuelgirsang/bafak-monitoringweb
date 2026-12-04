@@ -103,7 +103,7 @@
     // ---- Bar charts
     function bars(title, key, fmt, xTitle, defKey) {
       return '<div class="card"><div class="card-title"><h2 class="small-h2" style="font-size:16px;font-weight:600">' + esc(title) + '</h2>' + hint(defKey) + '</div>' +
-        B.hbarChart({ yTitle: 'Platform', xTitle: xTitle, fmt: fmt, rows: rows.map(function (r) { return { name: r.name, color: r.color, value: r.s[key], label: fmt(r.s[key]) }; }) }) + '</div>';
+        B.hbarChart({ yTitle: 'Platform', xTitle: xTitle, fmt: fmt, rows: rows.filter(function (r) { return B.provided(r.id, key); }).map(function (r) { return { name: r.name, color: r.color, value: r.s[key], label: fmt(r.s[key]) }; }) }) + '</div>';
     }
     var charts = '<section class="grid-3">' +
       bars('Total view per platform', 'views', B.compact, 'Total View', 'chartView') +
@@ -217,14 +217,14 @@
     var P = B.PLAT;
     var rows = data.shown.map(function (id) {
       var s = B.stats(data.platforms[id], period);
-      return { name: P[id].name, color: P[id].color, views: s.views, wh: s.wh, followers: s.followers, growth: s.growth, er: s.er, median: s.median, posts: s.posts };
+      return { id: id, name: P[id].name, color: P[id].color, views: s.views, wh: s.wh, followers: s.followers, growth: s.growth, er: s.er, median: s.median, posts: s.posts };
     });
     B.table(document.getElementById('cmp'), {
       rows: rows, sortKey: 'views', minWidth: 900,
       cols: [
         { key: 'name', label: 'Platform', hint: 'platform', cls: 'strong', render: function (r) { return '<span class="cell-name"><span class="dot lg" style="background:' + r.color + '"></span>' + esc(r.name) + '</span>'; }, filter: { type: 'select', options: rows.map(function (r) { return [r.name, r.name]; }) } },
         { key: 'views', label: 'View', hint: 'view', num: true, render: function (r) { return B.compact(r.views); } },
-        { key: 'wh', label: 'Watch time (menit)', hint: 'wh', num: true, render: function (r) { return B.int(r.wh); } },
+        { key: 'wh', label: 'Watch time (menit)', hint: 'wh', num: true, render: function (r) { return B.provided(r.id || r.pid, 'wh') ? B.int(r.wh) : ''; } },
         { key: 'followers', label: 'Follower', hint: 'follower', num: true, render: function (r) { return B.compact(r.followers); } },
         { key: 'growth', label: 'Pertumbuhan', hint: 'growth', num: true, render: function (r) { return '<span class="' + B.deltaClass(r.growth) + '">' + B.signed(r.growth, function (n) { return B.dec(n, 1) + '%'; }) + '</span>'; } },
         { key: 'er', label: 'Engagement rate', hint: 'er', num: true, render: function (r) { return B.pct(r.er); } },
@@ -249,7 +249,7 @@
         { key: 'platform', label: 'Platform', hint: 'platform', render: function (r) { return '<span class="cell-name"><span class="dot" style="background:' + r.color + '"></span>' + esc(r.platform) + '</span>'; }, filter: { type: 'select', options: data.shown.map(function (id) { return [P[id].name, P[id].name]; }) } },
         { key: 'published', label: 'Upload date', hint: 'upload', render: function (r) { return B.fmtDate(r.published); }, filter: { type: 'date' } },
         { key: 'views', label: 'View', hint: 'view', num: true, render: function (r) { return B.compact(r.views); } },
-        { key: 'wh', label: 'Watch time (menit)', hint: 'wh', num: true, render: function (r) { return B.int(r.wh); } },
+        { key: 'wh', label: 'Watch time (menit)', hint: 'wh', num: true, render: function (r) { return B.provided(r.id || r.pid, 'wh') ? B.int(r.wh) : ''; } },
         { key: 'er', label: 'Engagement rate', hint: 'er', num: true, render: function (r) { return B.pct(r.er); } }
       ]
     });

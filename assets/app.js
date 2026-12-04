@@ -553,6 +553,13 @@
     var t = !n ? 'belum ada video yang diunggah pada periode ini' : n > 10 ? '10 teratas dari ' + n + ' video yang diunggah pada periode ini' : n + ' video diunggah pada periode ini';
     return ' <span class="top-note">(' + t + ')</span>';
   }
+  /* Data a platform's API access never provides: hidden instead of shown as "—". */
+  var NOT_PROVIDED = {
+    tiktok: ['watchHours', 'watchMin', 'wh', 'fullWatch', 'avgWatchTime', 'fyp', 'profileViews', 'newViewers', 'saves', 'retention'],
+    facebook: ['saves'],
+    instagram: ['retention']
+  };
+  function provided(pid, key) { return (NOT_PROVIDED[pid] || []).indexOf(key) < 0; }
   function fmtDur(sec) { if (!isNum(sec)) return '—'; sec = Math.round(sec); var m = Math.floor(sec / 60), r = sec % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
   /* Audience retention: x = position in the video (0..duration), y = % of viewers still watching. */
   function retentionChart(o) {
@@ -869,7 +876,7 @@
     isAll: isAll, isDay: isDay, isToday: isToday, chartPeriod: chartPeriod, periodName: periodName, prevName: prevName, periodLabel: periodLabel, CAL: CAL, addDays: addDays,
     windowOf: windowOf, stats: stats, sum: sum, erOf: erOf, median: median, change: change, progress: progress,
     hint: hint, setupHints: setupHints, aiSection: aiSection, aiGet: aiGet, aiList: aiList, fillAi: fillAi, aiKind: aiKind, aiPart: aiPart, aiNote: aiNote, fmtAiTime: fmtAiTime, header: header, footer: footer, sampleBanner: sampleBanner, analysisBox: analysisBox,
-    hbarChart: hbarChart, lineChart: lineChart, retentionChart: retentionChart, topNote: topNote, fmtDur: fmtDur, dailyBars: dailyBars, columnChart: columnChart, niceMax: niceMax,
+    hbarChart: hbarChart, lineChart: lineChart, retentionChart: retentionChart, topNote: topNote, provided: provided, fmtDur: fmtDur, dailyBars: dailyBars, columnChart: columnChart, niceMax: niceMax,
     table: table, shortTitle: shortTitle, videoLink: videoLink, thumbBox: thumbBox, spark: spark, sparkDates: sparkDates, sparkLabel: sparkLabel, countUp: countUp, platIcon: platIcon, liveChip: liveChip, healthChips: healthChips, statChips: statChips, heroVideo: heroVideo
   };
 })();
