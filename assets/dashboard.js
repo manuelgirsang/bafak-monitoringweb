@@ -52,9 +52,9 @@
 
     var summary = '<section class="card gap-lg"><div class="card-title"><h2>Summary</h2>' + hint('summary') + '</div>' +
       '<div class="stack" style="gap:4px"><div class="card-title"><h3>Peringkat kemajuan platform hari ini · ' + esc(B.fmtDay(today)) + '</h3>' + hint('progress') + '</div><span class="lead">Performa hari ini dibandingkan rata-rata 7 hari sebelumnya.</span></div>' +
-      '<div class="chart-row" style="gap:12px"><div class="axis-y"><span>Platform (sumbu Y)</span></div><div class="chart-body" style="gap:14px">' + progressRows +
+      '<div class="chart-row" style="gap:12px"><div class="axis-y"><span>Platform</span></div><div class="chart-body" style="gap:14px">' + progressRows +
       '<div class="hbar"><span></span><div class="ticks top-rule">' + ticks + '</div><span></span></div>' +
-      '<div class="axis-x-title">Skor kemajuan (sumbu X) · garis putus-putus = 100, kondisi biasa</div></div></div>' +
+      '<div class="axis-x-title">Skor Kemajuan · garis putus-putus = 100 (kondisi biasa)</div></div></div>' +
       B.analysisBox(analysis(rows, ranked, data, period)) + '</section>';
 
     // ---- Comparison
@@ -64,12 +64,12 @@
     // ---- Bar charts
     function bars(title, key, fmt, xTitle, defKey) {
       return '<div class="card"><div class="card-title"><h2 class="small-h2" style="font-size:16px;font-weight:600">' + esc(title) + '</h2>' + hint(defKey) + '</div>' +
-        B.hbarChart({ yTitle: 'Platform (sumbu Y)', xTitle: xTitle, fmt: fmt, rows: rows.map(function (r) { return { name: r.name, color: r.color, value: r.s[key], label: fmt(r.s[key]) }; }) }) + '</div>';
+        B.hbarChart({ yTitle: 'Platform', xTitle: xTitle, fmt: fmt, rows: rows.map(function (r) { return { name: r.name, color: r.color, value: r.s[key], label: fmt(r.s[key]) }; }) }) + '</div>';
     }
     var charts = '<section class="grid-3">' +
-      bars('Total view per platform', 'views', B.compact, 'Jumlah view (sumbu X)', 'chartView') +
-      bars('Total watch hour per platform', 'wh', B.int, 'Jam ditonton (sumbu X)', 'chartWh') +
-      bars('Follower per platform', 'followers', B.compact, 'Jumlah follower (sumbu X)', 'chartFollower') + '</section>';
+      bars('Total view per platform', 'views', B.compact, 'Total View', 'chartView') +
+      bars('Total watch hour per platform', 'wh', B.int, 'Total Watch Hour', 'chartWh') +
+      bars('Follower per platform', 'followers', B.compact, 'Total Follower', 'chartFollower') + '</section>';
 
     // ---- Growth
     var dates = [];

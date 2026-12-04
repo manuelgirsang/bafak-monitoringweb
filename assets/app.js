@@ -270,7 +270,7 @@
       '<line x1="0" y1="' + (H - 1) + '" x2="600" y2="' + (H - 1) + '" stroke="#CBD2DB" vector-effect="non-scaling-stroke"></line>' + lines + '</svg>';
     var legend = o.legend ? '<div class="legend indent">' + o.series.map(function (s) { return '<span><i style="background:' + s.color + '"></i>' + esc(s.name) + '</span>'; }).join('') + '</div>' : '';
     return '<div class="chart-row"><div class="axis-y"><span>' + esc(o.yTitle) + '</span></div><div class="yticks" style="height:' + H + 'px"><span>' + esc(o.fmt(hi)) + '</span><span>' + esc(o.fmt(mid)) + '</span><span>' + esc(o.fmt(lo)) + '</span></div>' + svg + '</div>' +
-      dateTicks(o.dates) + '<div class="axis-x-title indent">Tanggal (sumbu X)</div>' + legend;
+      dateTicks(o.dates) + '<div class="axis-x-title indent">Tanggal</div>' + legend;
   }
   function dateTicks(dates) {
     if (!dates.length) return '';
@@ -286,7 +286,7 @@
       return '<div class="b" style="height:' + h.toFixed(1) + '%;background:' + o.color + '" title="' + esc(fmtDate(o.dates[i]) + ': ' + int(v)) + '"></div>';
     }).join('');
     return '<div class="chart-row"><div class="axis-y"><span>' + esc(o.yTitle) + '</span></div><div class="yticks" style="height:' + H + 'px"><span>' + esc(o.fmt(max)) + '</span><span>' + esc(o.fmt(max / 2)) + '</span><span>0</span></div><div class="vbars plot" style="height:' + H + 'px;gap:' + (o.values.length > 60 ? 1 : 3) + 'px">' + bars + '</div></div>' +
-      dateTicks(o.dates) + '<div class="axis-x-title indent">Tanggal (sumbu X)</div>';
+      dateTicks(o.dates) + '<div class="axis-x-title indent">Tanggal</div>';
   }
   /* Column chart per video: items [{label,value,text}] */
   function columnChart(o) {
@@ -296,7 +296,7 @@
       return '<div class="col"><span>' + esc(it.text) + '</span><div style="height:' + h.toFixed(1) + '%;background:' + o.color + '"></div></div>';
     }).join('');
     var xl = o.items.map(function (it) { return '<span title="' + esc(it.label) + '">' + esc(it.label) + '</span>'; }).join('');
-    return '<div class="colchart"><div class="inner"><div class="axis-y" style="height:150px"><span>' + esc(o.yTitle) + '</span></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0"><div class="area">' + cols + '</div><div class="xl">' + xl + '</div><div class="axis-x-title">Judul video (sumbu X)</div></div></div></div>';
+    return '<div class="colchart"><div class="inner"><div class="axis-y" style="height:150px"><span>' + esc(o.yTitle) + '</span></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0"><div class="area">' + cols + '</div><div class="xl">' + xl + '</div><div class="axis-x-title">Judul Video</div></div></div></div>';
   }
 
   // ---------- sortable + filterable table ----------
