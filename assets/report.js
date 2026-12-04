@@ -93,10 +93,10 @@
     var s = f.s, out = [], isAll = B.isAll(period), cmp = prevName(period);
     var first = f.d.daily.length ? f.d.daily[0].date : null;
     var sum = B.isNum(s.views) ? 'Pada periode ini ' + f.name + ' mencatat <strong>' + B.compact(s.views) + ' view</strong>' :
-      'View harian ' + f.name + ' untuk periode ini belum tersedia' + (f.id === 'youtube' ? ' karena data dari Google tertunda 1–2 hari' : first ? ' karena pencatatan harian baru dimulai ' + esc(B.fmtDay(first)) : '');
+      (f.id === 'youtube' ? 'View harian ' + f.name + ' untuk periode ini belum tersedia karena data dari Google tertunda 1–2 hari' : '');
     if (!isAll && B.isNum(s.viewsPrev)) sum += ', ' + chgTxt(s.views, s.viewsPrev) + ' dibanding ' + cmp + ' (' + B.compact(s.viewsPrev) + ')';
     if (B.isNum(s.wh)) sum += ', dengan ' + B.int(s.wh) + ' menit tonton';
-    sum += '. Jumlah ' + f.fw + ' saat ini ' + B.int(s.followers) + (B.isNum(s.net) ? ' (' + B.signed(s.net, B.int) + ' bersih pada periode ini' + (!isAll && B.isNum(s.netPrev) ? ', ' + cmp + ' ' + B.signed(s.netPrev, B.int) : '') + ')' : '') + '.';
+    sum += (sum ? '. ' : '') + 'Jumlah ' + f.fw + ' saat ini ' + B.int(s.followers) + (B.isNum(s.net) ? ' (' + B.signed(s.net, B.int) + ' bersih pada periode ini' + (!isAll && B.isNum(s.netPrev) ? ', ' + cmp + ' ' + B.signed(s.netPrev, B.int) : '') + ')' : '') + '.';
     if (B.isNum(s.er)) sum += ' Engagement rate ' + B.pct(s.er) + (!isAll && B.isNum(s.erPrev) ? ' (' + cmp + ' ' + B.pct(s.erPrev) + ')' : '') + '.';
     out.push(['Kinerja umum', sum]);
 

@@ -48,7 +48,7 @@
         '<span class="num big">' + pr.score + '</span></div>';
     }).join('');
     // Connected platforms without a score for this period get a placeholder row with the reason.
-    progressRows += rows.filter(function (r) { return !(r.pr && B.isNum(r.pr.score)); }).map(function (r) {
+    progressRows += rows.filter(function (r) { return !(r.pr && B.isNum(r.pr.score)) && !(r.pr && r.pr.gone); }).map(function (r) {
       var note = (r.pr && r.pr.reason) || 'Belum ada data untuk periode ini.';
       return '<div class="hbar"><span class="name" style="font-weight:500"><span class="dot lg" style="background:' + r.color + '"></span>' + esc(r.name) + '</span>' +
         '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div class="track tall"></div><span class="detail">' + esc(note) + '</span></div>' +

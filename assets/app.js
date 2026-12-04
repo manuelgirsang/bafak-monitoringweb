@@ -333,7 +333,7 @@
     if (!isNum(vCur) || !isNum(vPrev)) {
       var first = d.daily.length ? d.daily[0].date : null;
       return { reason: !isNum(vCur) && d.platform === 'youtube' ? 'Data YouTube untuk periode ini belum tersedia (tertunda 1–2 hari dari Google).' :
-        'Belum ada data pembanding' + (first ? '; pencatatan harian dimulai ' + fmtDay(first) : '') + '.' };
+        'Belum ada data pembanding.', gone: !isToday(period) };
     }
     function ratio(cur, ref) { if (!isNum(cur) || !isNum(ref)) return 1; if (ref <= 0) return cur > 0 ? 1.5 : 1; return Math.min(cur / ref, 3); }
     var nf = function (rows) { return rows.reduce(function (a, r) { return a + (r.newFollowers || 0) - (r.lostFollowers || 0); }, 0); };
@@ -400,6 +400,7 @@
   // ---------- AI Insight ----------
   // Written 4 times a day by a scheduled Claude run and kept per day: data/ai/latest.json is the newest run,
   // data/ai/days/YYYY-MM-DD.json the last run of that day, data/ai/index.json lists the stored days.
+  var AI_FIRST = '2026-11-25'; // earliest stored AI analysis; older periods show no AI card
   var AI_TIMES = '09.00, 14.00, 19.00, dan 23.59 WIB';
   var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   var aiCache = {};
@@ -452,6 +453,7 @@
   }
   function aiCard(ai, scope, period) {
     var a = aiPart(ai, scope), kind = aiKind(period), body;
+    if (!a && kind && kind !== 'latest' && periodRange(period).end < AI_FIRST) return '';
     if (a) body = '<p class="ai-note">' + aiNote(ai, period) + '</p><div class="ai-grid">' + aiList('Analisa', a.analisa) + aiList('Saran', a.saran) + aiList('Rekomendasi Konten', a.ide) + '</div>';
     else if (!kind) body = '<p class="ai-note">Analisa AI tersedia per hari, per minggu, dan per bulan. Pilih satu tanggal (tanggal awal dan akhir sama), satu minggu (Senin sampai Minggu), atau satu bulan penuh (tanggal 1 sampai akhir bulan) untuk melihatnya.</p>';
     else if (kind === 'week') body = '<p class="ai-note">Belum ada analisa AI untuk minggu ini. Analisa mingguan dibuat setiap Senin pagi (sekitar 09.00 WIB) untuk minggu Senin–Minggu sebelumnya.</p>';
@@ -470,8 +472,9 @@
       var el = document.getElementById('ai-slot');
       if (!el) return;
       data.ai = ai;
-      el.innerHTML = aiCard(ai, scope, period);
-      el.hidden = false;
+      var html = aiCard(ai, scope, period);
+      el.innerHTML = html;
+      el.hidden = !html;
     });
   }
 
