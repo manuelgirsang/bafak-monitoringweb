@@ -47,6 +47,14 @@
         '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div class="track tall"><div class="fill" style="width:' + Math.min(100, pr.score / scoreMax * 100).toFixed(1) + '%;background:' + r.color + '"></div><div class="base" style="left:' + (100 / scoreMax * 100).toFixed(1) + '%"></div></div><span class="detail">' + esc(detail) + '</span></div>' +
         '<span class="num big">' + pr.score + '</span></div>';
     }).join('');
+    // Platforms that are connected but have fewer than 2 recorded days get a placeholder row instead of disappearing.
+    progressRows += rows.filter(function (r) { return !r.pr; }).map(function (r) {
+      var first = r.d.daily.length ? r.d.daily[0].date : null;
+      var note = 'Data harian baru mulai dicatat' + (first ? ' ' + B.fmtDay(first) : '') + '. Skor muncul besok, dan makin akurat setelah 7 hari.';
+      return '<div class="hbar"><span class="name" style="font-weight:500"><span class="dot lg" style="background:' + r.color + '"></span>' + esc(r.name) + '</span>' +
+        '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div class="track tall"></div><span class="detail">' + esc(note) + '</span></div>' +
+        '<span class="num big" style="color:var(--muted, #888)">–</span></div>';
+    }).join('');
     var ticks = '';
     for (var t = 0; t <= scoreMax; t += 50) ticks += '<span>' + t + '</span>';
 
