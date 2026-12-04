@@ -190,7 +190,13 @@
     function field(id, val, label) {
       return '<input type="date" id="' + id + '" value="' + val + '" max="' + CAL.today + '" aria-label="' + label + '">';
     }
-    return '<div class="period"><span class="plabel">Periode</span>' + field('p-from', r.start, 'Tanggal awal') + '<span class="sep">–</span>' + field('p-to', r.end, 'Tanggal akhir') + hint('period') + '</div>';
+    var t = CAL.today, ms = t.slice(0, 7) + '-01';
+    var presets = [['Hari ini', t, t], ['7 hari', addDays(t, -6), t], ['30 hari', addDays(t, -29), t], ['Bulan ini', ms, t]];
+    var seg = '<div class="presets" role="group" aria-label="Pilihan periode cepat">' + presets.map(function (x) {
+      var on = r.start === x[1] && r.end === x[2];
+      return '<button type="button" class="preset' + (on ? ' on' : '') + '" data-from="' + x[1] + '" data-to="' + x[2] + '"' + (on ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + x[0] + '</button>';
+    }).join('') + '</div>';
+    return '<div class="period-wrap">' + seg + '<div class="period"><span class="plabel">Periode</span>' + field('p-from', r.start, 'Tanggal awal') + '<span class="sep">–</span>' + field('p-to', r.end, 'Tanggal akhir') + hint('period') + '</div></div>';
   }
   /* Small in-page pop-up (no browser alert) with one OK button. */
   function popup(title, text, onClose) {
@@ -229,6 +235,12 @@
     }
     a.addEventListener('change', check);
     b.addEventListener('change', check);
+    Array.prototype.forEach.call(document.querySelectorAll('.preset'), function (btn) {
+      btn.addEventListener('click', function () {
+        var v = rangeValue(btn.getAttribute('data-from'), btn.getAttribute('data-to'));
+        setPeriod(v); onChange(v);
+      });
+    });
     [a, b].forEach(function (el) {
       function open(e) {
         if (!el.showPicker) return;

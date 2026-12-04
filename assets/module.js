@@ -240,7 +240,7 @@
       '</section>';
 
     var head = '<div class="page-head banner" style="--pc:' + esc(P.color) + '"><div class="banner-top"><span class="banner-logo plat" style="background:' + esc(P.linkBg || P.color) + '">' + B.platIcon(id) + '</span><div class="titles"><span class="crumb"><a href="index.html">Homepage</a> / ' + esc(P.name) + '</span><span class="kicker">Laporan Platform ' + esc(P.name) + '</span><h1>' + esc(P.name) + ' · ' + esc(d.handle || P.handle) + '</h1><span class="meta-line">Periode ' + esc(B.rangeText(w.start, w.end)) + (B.isToday(period) && id === 'youtube' ? ' (data YouTube dari Google tertunda 1–2 hari)' : '') + '</span></div>' + B.liveChip(data.updated) + '</div>' +
-      B.statChips([['total view', B.isNum(s.views) ? B.compact(s.views) : '—'], [fw.toLowerCase(), B.isNum(s.followers) ? B.compact(s.followers) : '—'], ['video diunggah', B.isNum(s.posts) ? B.int(s.posts) : '—'], ['watch time (menit)', B.isNum(s.wh) ? B.int(s.wh) : '—']]) +
+      
       '<div class="head-row"><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div>' + B.socialLinks([id]) + '</div></div>';
 
     return B.header(id, data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + '<div class="duo duo-top">' + summary + B.heroVideo(s.videos, period) + '</div>' + B.aiSection() + '<div class="duo duo-even">' + section + growth + '</div>' + perVideo + all + '</main>' + B.footer(data);

@@ -540,3 +540,24 @@ a.hero-media:hover .play { transform: scale(1.08); background: rgba(0,0,0,.7); }
   .banner-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .chip { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
+
+/* ---------- Simple banner + quick period buttons ---------- */
+.page-head.banner { gap: 16px; padding: 22px 28px; }
+.banner-logo { width: 60px; height: 60px; border-radius: 16px; }
+.banner-logo.plat svg { width: 30px; height: 30px; }
+.banner h1 { font-size: 34px; }
+.banner-stats { display: none; }
+.period-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.presets { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); }
+.preset { min-height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .15s ease, color .15s ease; }
+.preset:hover { background: var(--accent-soft); color: var(--ink); }
+.preset.on { background: var(--ink); color: var(--card); }
+.preset:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+@media (max-width: 640px) {
+  .page-head.banner { padding: 16px; }
+  .banner h1 { font-size: 26px; }
+  .presets { width: 100%; } .preset { flex: 1 1 0; padding: 0 6px; font-size: 13px; }
+  .period-wrap { width: 100%; }
+}
+@media print { .presets { display: none; } }
+@media (prefers-reduced-motion: reduce) { .preset { transition: none; } }
