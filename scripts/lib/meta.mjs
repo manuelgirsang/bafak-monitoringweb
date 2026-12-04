@@ -46,13 +46,13 @@ export async function fetchFacebook(env, prev) {
   const page = await get(`${pid}?fields=name,followers_count,fan_count`, tk);
   const videos = [];
 
-  const reels = await pages(`${pid}/video_reels?fields=id,description,created_time,permalink_url,length&limit=50`, tk).catch((e) => { warnOnce('facebook video_reels', e.message); return []; });
+  const reels = await pages(`${pid}/video_reels?fields=id,description,created_time,permalink_url,length,picture&limit=50`, tk).catch((e) => { warnOnce('facebook video_reels', e.message); return []; });
   for (const v of reels) {
     const i = await insights(v.id, ['blue_reels_play_count', 'post_video_avg_time_watched', 'post_video_view_time', 'post_video_followers', 'post_video_likes_by_reaction_type', 'post_video_social_actions'], tk);
     const likes = i.post_video_likes_by_reaction_type ? Object.values(i.post_video_likes_by_reaction_type).reduce((a, b) => a + b, 0) : null;
     videos.push({
       id: v.id, kind: 'Reels', title: (v.description || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
-      published: toJakartaDate(v.created_time), views: num(i.blue_reels_play_count),
+      published: toJakartaDate(v.created_time), thumb: /^https:\/\//.test(v.picture || '') ? v.picture : null, views: num(i.blue_reels_play_count),
       watchHours: i.post_video_view_time != null ? Math.round(i.post_video_view_time / 60000) / 60 : null,
       avgWatchTime: i.post_video_avg_time_watched != null ? r1(i.post_video_avg_time_watched / 1000) : null,
       follows: num(i.post_video_followers), likes, comments: null,
@@ -61,7 +61,7 @@ export async function fetchFacebook(env, prev) {
     });
   }
   const seen = new Set(videos.map((v) => v.id));
-  const vids = await pages(`${pid}/videos?fields=id,title,description,created_time,permalink_url,length,published,status,likes.summary(true).limit(0),comments.summary(true).limit(0)&limit=50`, tk).catch((e) => { warnOnce('facebook videos', e.message); return []; });
+  const vids = await pages(`${pid}/videos?fields=id,title,description,created_time,permalink_url,length,picture,published,status,likes.summary(true).limit(0),comments.summary(true).limit(0)&limit=50`, tk).catch((e) => { warnOnce('facebook videos', e.message); return []; });
   for (const v of vids) {
     if (seen.has(v.id)) continue;
     // Like YouTube, only published videos count; scheduled or draft uploads are left out.
@@ -69,7 +69,7 @@ export async function fetchFacebook(env, prev) {
     const i = await insights(v.id, ['total_video_views', 'total_video_avg_time_watched', 'total_video_view_total_time'], tk);
     videos.push({
       id: v.id, kind: 'Video', title: (v.title || v.description || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
-      published: toJakartaDate(v.created_time), views: num(i.total_video_views),
+      published: toJakartaDate(v.created_time), thumb: /^https:\/\//.test(v.picture || '') ? v.picture : null, views: num(i.total_video_views),
       watchHours: i.total_video_view_total_time != null ? Math.round(i.total_video_view_total_time / 60000) / 60 : null,
       avgWatchTime: i.total_video_avg_time_watched != null ? r1(i.total_video_avg_time_watched / 1000) : null,
       follows: null, likes: num(v.likes?.summary?.total_count), comments: num(v.comments?.summary?.total_count), shares: null, saves: null
@@ -92,7 +92,7 @@ export async function fetchFacebook(env, prev) {
 export async function fetchInstagram(env, prev) {
   const tk = env.META_PAGE_TOKEN, ig = env.IG_USER_ID;
   const user = await get(`${ig}?fields=username,followers_count,media_count`, tk);
-  const media = await pages(`${ig}/media?fields=id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count&limit=50`, tk, 1000);
+  const media = await pages(`${ig}/media?fields=id,caption,media_type,media_product_type,timestamp,permalink,thumbnail_url,like_count,comments_count&limit=50`, tk, 1000);
   const videos = [];
   for (const m of media) {
     if (m.media_type !== 'VIDEO' && m.media_product_type !== 'REELS') continue;
@@ -102,7 +102,8 @@ export async function fetchInstagram(env, prev) {
       views: num(i.views), likes: num(m.like_count), comments: num(m.comments_count), shares: num(i.shares), saves: num(i.saved),
       watchHours: i.ig_reels_video_view_total_time != null ? Math.round(i.ig_reels_video_view_total_time / 60000) / 60 : null,
       avgWatchTime: i.ig_reels_avg_watch_time != null ? r1(i.ig_reels_avg_watch_time / 1000) : null,
-      skipRate: num(i.reels_skip_rate)
+      skipRate: num(i.reels_skip_rate),
+      thumb: /^https:\/\//.test(m.thumbnail_url || '') ? m.thumbnail_url : null
     });
   }
   let profileViews = null;

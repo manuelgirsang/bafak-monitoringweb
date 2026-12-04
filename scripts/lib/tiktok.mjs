@@ -51,14 +51,15 @@ export async function fetchTikTok(env, prev, outDir = 'data') {
   const videos = [];
   let cursor = null, more = true;
   while (more && videos.length < 2000) {
-    const r = await http('https://open.tiktokapis.com/v2/video/list/?fields=id,title,video_description,create_time,share_url,view_count,like_count,comment_count,share_count,duration', {
+    const r = await http('https://open.tiktokapis.com/v2/video/list/?fields=id,title,video_description,create_time,share_url,view_count,like_count,comment_count,share_count,duration,cover_image_url', {
       method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' }, body: JSON.stringify(cursor ? { max_count: 20, cursor } : { max_count: 20 })
     });
     (r.data.videos || []).forEach((v) => videos.push({
       id: v.id, title: (v.title || v.video_description || '(tanpa judul)').split('\n')[0].replace(/#[^\s#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || '(tanpa judul)', url: v.share_url,
       published: toJakartaDate(v.create_time * 1000), duration: v.duration,
       views: num(v.view_count), likes: num(v.like_count), comments: num(v.comment_count), shares: num(v.share_count), saves: null,
-      watchHours: null, fullWatch: null, avgWatchTime: null
+      watchHours: null, fullWatch: null, avgWatchTime: null,
+      thumb: /^https:\/\//.test(v.cover_image_url || '') ? v.cover_image_url : null
     }));
     more = r.data.has_more; cursor = r.data.cursor;
   }

@@ -85,6 +85,9 @@
     d.daily.forEach(function (x) { toMin(x); toMin(x.cum); });
     (d.videos || []).forEach(toMin);
     (d.videos || []).forEach(function (v) {
+      v.pid = d.platform;
+      if (!v.thumb && d.platform === 'youtube' && /^[\w-]{6,20}$/.test(v.id || '')) v.thumb = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
+      if (v.thumb && !/^https:\/\//i.test(v.thumb)) v.thumb = null;
       var inter = (v.likes || 0) + (v.comments || 0) + (v.shares || 0) + (v.saves || 0);
       v.er = v.views ? inter / v.views * 100 : null;
     });
@@ -471,7 +474,7 @@
     var max = niceMax(Math.max.apply(null, vals.concat([0])));
     var rows = o.rows.map(function (r) {
       var w = isNum(r.value) ? Math.max(0, r.value / max * 100) : 0;
-      return '<div class="hbar compact"><span class="name">' + esc(r.name) + '</span><div class="track"><div class="fill" style="width:' + w.toFixed(1) + '%;background:' + r.color + '"></div></div><span class="num">' + esc(r.label) + '</span></div>';
+      return '<div class="hbar compact" tabindex="0" data-tip="' + esc(r.name + ': ' + r.label) + '"><span class="name">' + esc(r.name) + '</span><div class="track"><div class="fill" style="width:' + w.toFixed(1) + '%;background:' + r.color + '"></div></div><span class="num">' + esc(r.label) + '</span></div>';
     }).join('');
     return '<div class="chart-row"><div class="axis-y"><span>' + esc(o.yTitle) + '</span></div><div class="chart-body">' + rows +
       '<div class="hbar compact"><span></span><div class="ticks top-rule"><span>0</span><span>' + esc(o.fmt(max / 2)) + '</span><span>' + esc(o.fmt(max)) + '</span></div><span></span></div>' +
@@ -507,11 +510,13 @@
     // Dots and value labels are HTML on top of the SVG so text is not stretched by preserveAspectRatio="none".
     var marks = o.series.map(function (s, si) {
       return s.values.map(function (v, i) {
-        if (!isNum(v) || !showLabel(i, n)) return '';
+        if (!isNum(v)) return '';
         var left = (x(i) / W * 100).toFixed(2) + '%', top = y(v).toFixed(1) + 'px';
         var below = si % 2 === 1;
         var edge = i === 0 ? 'translateX(0)' : i === n - 1 && n > 1 ? 'translateX(-100%)' : 'translateX(-50%)';
-        return '<i class="ldot" style="left:' + left + ';top:' + top + ';background:' + s.color + '"></i>' +
+        var dot = '<i class="ldot" tabindex="0" data-tip="' + esc((o.series.length > 1 ? s.name + ' · ' : '') + fmtDate(o.dates[i]) + ': ' + o.fmt(v)) + '" style="left:' + left + ';top:' + top + ';background:' + s.color + '"></i>';
+        if (!showLabel(i, n)) return dot;
+        return dot +
           '<span class="dl" style="left:' + left + ';top:' + top + ';color:' + readable(s.color) + ';transform:' + edge + ' translateY(' + (below ? '6px' : '-130%') + ')">' + esc(o.fmt(v)) + '</span>';
       }).join('');
     }).join('');
@@ -536,7 +541,7 @@
     var bars = o.values.map(function (v, i) {
       var h = isNum(v) ? Math.max(0.5, v / max * 88) : 0;
       var lab = isNum(v) && showLabel(i, n) ? '<span class="dl-bar">' + esc(o.fmt(v)) + '</span>' : '';
-      return '<div class="bw" title="' + esc(fmtDate(o.dates[i]) + ': ' + int(v)) + '">' + lab + '<div class="b" style="height:' + h.toFixed(1) + '%;background:' + o.color + '"></div></div>';
+      return '<div class="bw" tabindex="0" data-tip="' + esc(fmtDate(o.dates[i]) + ': ' + (isNum(v) ? int(v) : 'belum ada data')) + '">' + lab + '<div class="b" style="height:' + h.toFixed(1) + '%;background:' + o.color + '"></div></div>';
     }).join('');
     return '<div class="chart-row"><div class="axis-y"><span>' + esc(o.yTitle) + '</span></div><div class="yticks" style="height:' + H + 'px"><span>' + esc(o.fmt(max)) + '</span><span>' + esc(o.fmt(max / 2)) + '</span><span>0</span></div><div class="vbars plot" style="height:' + H + 'px;gap:' + (o.values.length > 60 ? 1 : 3) + 'px">' + bars + '</div></div>' +
       dateTicks(o.dates) + '<div class="axis-x-title indent">Tanggal</div>';
@@ -546,7 +551,7 @@
     var max = Math.max.apply(null, o.items.map(function (i) { return i.value || 0; }).concat([0])) || 1;
     var cols = o.items.map(function (it) {
       var h = isNum(it.value) ? Math.max(1, it.value / max * 82) : 0;
-      return '<div class="col"><span>' + esc(it.text) + '</span><div style="height:' + h.toFixed(1) + '%;background:' + o.color + '"></div></div>';
+      return '<div class="col" tabindex="0" data-tip="' + esc(it.label + ': ' + it.text) + '"><span>' + esc(it.text) + '</span><div style="height:' + h.toFixed(1) + '%;background:' + o.color + '"></div></div>';
     }).join('');
     var xl = o.items.map(function (it) { return '<span title="' + esc(it.label) + '">' + esc(it.label) + '</span>'; }).join('');
     return '<div class="colchart"><div class="inner"><div class="axis-y" style="height:150px"><span>' + esc(o.yTitle) + '</span></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0"><div class="area">' + cols + '</div><div class="xl">' + xl + '</div><div class="axis-x-title">Judul Video</div></div></div></div>';
@@ -646,7 +651,98 @@
 
   function shortTitle(t, n) { t = String(t || '').replace(/\s+/g, ' ').trim(); n = n || 28; return t.length > n ? t.slice(0, n - 1) + '…' : t; }
   // Only real web links become clickable (guards against odd values such as javascript: URLs in API data).
-  function videoLink(v) { return /^https:\/\//i.test(v.url || '') ? '<a href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' + esc(v.title) + '</a>' : esc(v.title); }
+  function thumbBox(v, big) {
+    var pid = v.pid && PLAT[v.pid] ? v.pid : null;
+    var ph = '<span class="vthumb ph" style="--brand:' + (pid ? PLAT[pid].linkBg || PLAT[pid].color : '#5B6472') + '">' + (pid && ICON[pid] ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + ICON[pid] + '"/></svg>' : '') + '</span>';
+    if (!v.thumb) return ph;
+    return '<span class="vthumb' + (big ? ' big' : '') + '" data-ph="1" style="--brand:' + (pid ? PLAT[pid].linkBg || PLAT[pid].color : '#5B6472') + '"><img src="' + esc(v.thumb) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>';
+  }
+  function videoLink(v) {
+    var inner = thumbBox(v) + '<span class="vtitle">' + esc(v.title) + '</span>';
+    return /^https:\/\//i.test(v.url || '') ? '<a class="vlink" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>' : '<span class="vlink">' + inner + '</span>';
+  }
+  /* Broken thumbnails fall back to the platform tile (no inline handlers because of the CSP). */
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList.contains('vthumb')) { t.parentNode.classList.add('ph', 'broken'); t.remove(); }
+  }, true);
+
+  /* Highlight card: the period's most viewed video. */
+  function heroVideo(vids, period) {
+    var best = (vids || []).filter(function (v) { return isNum(v.views); }).sort(function (a, b) { return b.views - a.views; })[0];
+    if (!best) return '';
+    var p = PLAT[best.pid] || {};
+    var link = /^https:\/\//i.test(best.url || '') ? best.url : null;
+    var stats = [['view', compact(best.views)], ['like', compact(best.likes)], ['komentar', compact(best.comments)], ['engagement', pct(best.er)]]
+      .filter(function (x) { return x[1] !== '—'; })
+      .map(function (x, i) { return '<span class="hero-stat' + (i === 0 ? ' main' : '') + '"><span class="num">' + esc(x[1]) + '</span><span class="lab">' + x[0] + '</span></span>'; }).join('');
+    var thumb = thumbBox(best, true);
+    return '<section class="card hero">' +
+      (link ? '<a class="hero-media" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" aria-label="Tonton ' + esc(best.title) + ' di ' + esc(p.name || '') + ' (tab baru)">' + thumb + '<span class="play" aria-hidden="true"></span></a>' : '<span class="hero-media">' + thumb + '</span>') +
+      '<div class="hero-body"><span class="kicker">Video terbaik · ' + esc(periodLabel(period)) + '</span>' +
+      '<h2 class="hero-title">' + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(best.title) + '</a>' : esc(best.title)) + '</h2>' +
+      '<span class="hero-meta"><span class="dot" style="background:' + (p.color || '#5B6472') + '"></span>' + esc(p.name || '') + ' · diunggah ' + esc(fmtDate(best.published)) + '</span>' +
+      '<div class="hero-stats">' + stats + '</div></div></section>';
+  }
+  /* Sparkline: tiny trend line for KPI tiles. */
+  function spark(values, color, label) {
+    var pts = values.map(function (v, i) { return isNum(v) ? [i, v] : null; }).filter(Boolean);
+    if (pts.length < 2) return '';
+    var lo = Math.min.apply(null, pts.map(function (p) { return p[1]; })), hi = Math.max.apply(null, pts.map(function (p) { return p[1]; }));
+    if (hi === lo) { hi += 1; lo -= 1; }
+    var W = 100, H = 28, n = values.length - 1 || 1;
+    var xy = pts.map(function (p) { return (p[0] / n * W).toFixed(1) + ',' + (H - 2 - (p[1] - lo) / (hi - lo) * (H - 4)).toFixed(1); });
+    var last = xy[xy.length - 1].split(',');
+    return '<span class="spark" role="img" aria-label="' + esc(label) + '"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><polyline points="' + xy.join(' ') + '" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg><i style="left:' + last[0] + '%;top:' + (last[1] / H * 100).toFixed(1) + '%;background:' + (color || 'currentColor') + '"></i></span>';
+  }
+  /* The 7 days ending at the period end, for sparklines. */
+  function sparkDates(period) { var e = periodRange(period).end; return datesBetween(addDays(e, -6), e); }
+  function sparkLabel(name, dates) { return 'Tren ' + name + ' ' + fmtDate(dates[0], false) + ' sampai ' + fmtDate(dates[dates.length - 1], false); }
+
+  /* KPI numbers count up from 0 when the page is drawn. */
+  function countUp(root) {
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* ignore */ }
+    if (reduce || !window.requestAnimationFrame) return;
+    Array.prototype.forEach.call((root || document).querySelectorAll('.kpi .val, .hero-stat .num'), function (el) {
+      var txt = el.textContent, m = /\d[\d.]*(,\d+)?/.exec(txt);
+      if (!m) return;
+      var raw = m[0], decs = m[1] ? m[1].length - 1 : 0, target = parseFloat(raw.replace(/\./g, '').replace(',', '.'));
+      if (!isFinite(target) || target === 0) return;
+      var pre = txt.slice(0, m.index), post = txt.slice(m.index + raw.length), t0 = null, D = 700;
+      function fmt(v) { return v.toLocaleString('id-ID', { minimumFractionDigits: decs, maximumFractionDigits: decs, useGrouping: true }); }
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = k < 1 ? pre + fmt(target * e) + post : txt;
+        if (k < 1) requestAnimationFrame(step);
+      }
+      el.textContent = pre + fmt(0) + post;
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* Tooltips for chart points and bars: hover with a mouse, tap on a phone, focus with the keyboard. */
+  function setupTips() {
+    var tip = document.createElement('div');
+    tip.className = 'chart-tip'; tip.hidden = true; tip.setAttribute('role', 'status');
+    document.body.appendChild(tip);
+    var cur = null;
+    function show(el) {
+      cur = el; tip.textContent = el.getAttribute('data-tip'); tip.hidden = false;
+      var r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+      var x = Math.min(window.innerWidth - tw - 8, Math.max(8, r.left + r.width / 2 - tw / 2));
+      var y = r.top - th - 8; if (y < 8) y = r.bottom + 8;
+      tip.style.left = (x + window.scrollX) + 'px'; tip.style.top = (y + window.scrollY) + 'px';
+    }
+    function hide() { cur = null; tip.hidden = true; }
+    document.addEventListener('mouseover', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t) show(t); else if (cur) hide(); });
+    document.addEventListener('focusin', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t) show(t); });
+    document.addEventListener('focusout', hide);
+    document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t) show(t); else hide(); });
+    window.addEventListener('scroll', function () { if (cur) hide(); }, { passive: true });
+  }
+  setupTips();
 
   window.BAFAK = {
     DEF: DEF, PLAT: PLAT, ORDER: ORDER,
@@ -657,6 +753,6 @@
     windowOf: windowOf, stats: stats, sum: sum, erOf: erOf, median: median, change: change, progress: progress,
     hint: hint, setupHints: setupHints, aiSection: aiSection, fillAi: fillAi, aiKind: aiKind, aiPart: aiPart, aiNote: aiNote, fmtAiTime: fmtAiTime, header: header, footer: footer, sampleBanner: sampleBanner, analysisBox: analysisBox,
     hbarChart: hbarChart, lineChart: lineChart, dailyBars: dailyBars, columnChart: columnChart, niceMax: niceMax,
-    table: table, shortTitle: shortTitle, videoLink: videoLink
+    table: table, shortTitle: shortTitle, videoLink: videoLink, thumbBox: thumbBox, spark: spark, sparkDates: sparkDates, sparkLabel: sparkLabel, countUp: countUp, heroVideo: heroVideo
   };
 })();

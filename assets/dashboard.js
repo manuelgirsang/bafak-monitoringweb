@@ -13,6 +13,7 @@
       document.getElementById('pdf').addEventListener('click', function () { window.BAFAK_REPORT.download(data, data.shown, period, 'home'); });
       tables(data, period);
       B.fillAi(data, 'home', period);
+      B.countUp(root);
     }
     render(B.getPeriod());
   }).catch(function (e) {
@@ -69,14 +70,23 @@
     var fT = rows.map(function (r) { var d = r.d.daily.filter(function (x) { return x.date <= pt.end && B.isNum(x.followers); }); return d.length ? d[d.length - 1].followers : null; }).filter(B.isNum).reduce(function (a, b) { return a + b; }, null);
     var vT = tot('views'), vP = tot('viewsPrev'), nT = tot('net'), pT = tot('posts'), ppT = tot('postsPrev');
     var erT = B.erOf(allCur), erP = allPrev.length ? B.erOf(allPrev) : null;
+    // Sparklines: the 7 days up to the period end, all platforms together.
+    var sd = B.sparkDates(period);
+    function daySum(key) { return sd.map(function (dt) { var t = 0, any = false; rows.forEach(function (r) { r.d.daily.forEach(function (x) { if (x.date === dt && B.isNum(x[key])) { t += x[key]; any = true; } }); }); return any ? t : null; }); }
+    var sparkV = B.spark(daySum('views'), '#3B5C8C', B.sparkLabel('view', sd));
+    var sparkF = B.spark(sd.map(function (dt) {
+      var t = 0, n = 0;
+      rows.forEach(function (r) { var d = r.d.daily.filter(function (x) { return x.date <= dt && B.isNum(x.followers); }); if (d.length) { t += d[d.length - 1].followers; n++; } });
+      return n === rows.length ? t : null;
+    }), '#2F6B4F', B.sparkLabel('follower', sd));
     var kpiTiles = [
-      { label: 'Total view', hint: 'view', value: B.isNum(vT) ? B.compact(vT) : '—', delta: delta(vT, vP) },
-      { label: 'Total follower', hint: 'follower', value: B.isNum(fT) ? B.compact(fT) : '—', delta: '<span class="delta ' + B.deltaClass(nT) + '">' + (B.isNum(nT) ? B.signed(nT, B.int) + ' bersih ' + esc(periodName(period)) : 'belum ada data') + '</span>' },
+      { label: 'Total view', hint: 'view', value: B.isNum(vT) ? B.compact(vT) : '—', delta: delta(vT, vP), spark: sparkV },
+      { label: 'Total follower', hint: 'follower', value: B.isNum(fT) ? B.compact(fT) : '—', spark: sparkF, delta: '<span class="delta ' + B.deltaClass(nT) + '">' + (B.isNum(nT) ? B.signed(nT, B.int) + ' bersih ' + esc(periodName(period)) : 'belum ada data') + '</span>' },
       { label: 'Engagement rate', hint: 'er', value: B.isNum(erT) ? B.pct(erT) : '—', delta: B.isNum(erT) && B.isNum(erP) ? '<span class="delta ' + B.deltaClass(erT - erP) + '">' + B.signed(erT - erP, function (n) { return B.dec(n, 1) + ' poin'; }) + ' vs ' + esc(B.prevWord(period)) + '</span>' : '<span class="delta flat">tanpa pembanding</span>' },
       { label: 'Video diunggah', hint: 'posts', value: B.isNum(pT) ? B.int(pT) : '—', delta: delta(pT, ppT) }
     ];
     var kpiStrip = '<div class="kpis kpis-home">' + kpiTiles.map(function (k) {
-      return '<div class="kpi"><div class="lbl">' + esc(k.label) + hint(k.hint, k.label) + '</div><span class="val">' + k.value + '</span>' + k.delta + '</div>';
+      return '<div class="kpi"><div class="lbl">' + esc(k.label) + hint(k.hint, k.label) + '</div><span class="val">' + k.value + '</span>' + k.delta + (k.spark || '') + '</div>';
     }).join('') + '</div>';
 
     var summary = '<section class="card gap-lg"><div class="card-title"><h2>Summary</h2>' + hint('summary') + '</div>' + kpiStrip +
@@ -128,7 +138,9 @@
     var head = '<div class="page-head"><div class="titles"><span class="kicker">Laporan Monitoring Media Sosial</span><h1>BaFak Monitoring Page</h1><span class="meta-line">Periode ' + esc(B.rangeText(pt.start, pt.end)) +
       (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + ' · Tombol <span class="hint static" aria-hidden="true">i</span> untuk melihat penjelasan</span></div><div class="head-row"><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div>' + B.socialLinks(data.shown) + '</div></div>';
 
-    return B.header('dashboard', data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + summary + B.aiSection() + comparison + charts + growth + top + '</main>' + B.footer(data);
+    var heroList = [];
+    data.shown.forEach(function (id) { B.stats(data.platforms[id], period).videos.forEach(function (v) { heroList.push(v); }); });
+    return B.header('dashboard', data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + B.heroVideo(heroList, period) + summary + B.aiSection() + comparison + charts + growth + top + '</main>' + B.footer(data);
   }
 
   /* Short Analysis follows the selected period: each figure is compared with the period just before it
@@ -224,7 +236,7 @@
       var d = data.platforms[id], s = B.stats(d, period);
       if (s.w.end > today) today = s.w.end;
       s.videos.forEach(function (v) {
-        vids.push({ title: v.title, url: v.url, platform: P[id].name, color: P[id].color, published: v.published, views: v.views, wh: v.watchMin, er: v.er });
+        vids.push({ title: v.title, url: v.url, thumb: v.thumb, pid: id, likes: v.likes, comments: v.comments, platform: P[id].name, color: P[id].color, published: v.published, views: v.views, wh: v.watchMin, er: v.er });
       });
     });
     B.table(document.getElementById('top'), {
