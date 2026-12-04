@@ -1,0 +1,80 @@
+name: Update data and publish
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # every 30 minutes (GitHub may delay scheduled runs a few minutes)
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-publish
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Collected data lives on the "data" branch so main only holds the website code.
+      - name: Load stored data
+        run: |
+          mkdir -p store
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch --depth 1 origin data
+            git --work-tree=store checkout origin/data -- .
+            git reset -q
+          fi
+
+      - name: Fetch platform data
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: node scripts/fetch.mjs store
+
+      - name: Save data to the data branch
+        run: |
+          cd store
+          git init -q
+          git config user.name "bafak-bot"
+          git config user.email "bafak-bot@users.noreply.github.com"
+          git checkout -q -b data
+          git add -A
+          git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+
+      - name: Build site
+        run: |
+          mkdir -p _site
+          cp -r index.html tiktok.html facebook.html youtube.html instagram.html privacy.html robots.txt assets _site/
+          mkdir -p _site/data
+          cp -r data/sample _site/data/
+          cp store/*.json _site/data/
+          rm -rf store/.git
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

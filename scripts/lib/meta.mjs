@@ -1,0 +1,105 @@
+// Facebook Page and Instagram (professional account linked to the Page) via the Meta Graph API.
+// Secrets: META_PAGE_TOKEN (long-lived Page token), META_PAGE_ID; Instagram also needs IG_USER_ID.
+// Meta renames insight metrics often; every insight call is best-effort so one missing metric never stops the run.
+import { http, num, r1, todayJakarta, toJakartaDate, upsertSnapshotDay } from './util.mjs';
+
+const G = 'https://graph.facebook.com/v21.0/';
+export const facebookSecrets = ['META_PAGE_TOKEN', 'META_PAGE_ID'];
+export const instagramSecrets = ['META_PAGE_TOKEN', 'IG_USER_ID'];
+
+const get = (path, token) => http(G + path + (path.includes('?') ? '&' : '?') + 'access_token=' + encodeURIComponent(token));
+async function insights(id, metrics, token) {
+  const out = {};
+  for (const m of metrics) {
+    try {
+      const r = await get(`${id}/${id.includes('/') ? '' : ''}insights?metric=${m}`, token);
+      const d = r.data && r.data[0];
+      if (d) out[m] = d.values ? d.values[d.values.length - 1].value : d.total_value?.value;
+    } catch { /* metric not available for this item */ }
+  }
+  return out;
+}
+async function pages(path, token, limit = 500) {
+  const items = [];
+  let r = await get(path, token);
+  while (r && items.length < limit) {
+    items.push(...(r.data || []));
+    r = r.paging && r.paging.next ? await http(r.paging.next) : null;
+  }
+  return items;
+}
+
+export async function fetchFacebook(env, prev) {
+  const tk = env.META_PAGE_TOKEN, pid = env.META_PAGE_ID;
+  const page = await get(`${pid}?fields=name,followers_count,fan_count`, tk);
+  const videos = [];
+
+  const reels = await pages(`${pid}/video_reels?fields=id,description,created_time,permalink_url,length&limit=50`, tk).catch(() => []);
+  for (const v of reels) {
+    const i = await insights(v.id, ['blue_reels_play_count', 'post_video_avg_time_watched', 'post_video_view_time', 'post_video_followers', 'post_video_likes_by_reaction_type', 'post_video_social_actions'], tk);
+    const likes = i.post_video_likes_by_reaction_type ? Object.values(i.post_video_likes_by_reaction_type).reduce((a, b) => a + b, 0) : null;
+    videos.push({
+      id: v.id, kind: 'Reels', title: (v.description || '(tanpa judul)').split('\n')[0].slice(0, 120), url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
+      published: toJakartaDate(v.created_time), views: num(i.blue_reels_play_count),
+      watchHours: i.post_video_view_time != null ? Math.round(i.post_video_view_time / 3600000) : null,
+      avgWatchTime: i.post_video_avg_time_watched != null ? r1(i.post_video_avg_time_watched / 1000) : null,
+      follows: num(i.post_video_followers), likes, comments: null,
+      // Meta reports Reels shares and comments as one "social actions" number.
+      shares: num(i.post_video_social_actions?.SHARE ?? i.post_video_social_actions), saves: null
+    });
+  }
+  const seen = new Set(videos.map((v) => v.id));
+  const vids = await pages(`${pid}/videos?fields=id,title,description,created_time,permalink_url,length,likes.summary(true).limit(0),comments.summary(true).limit(0)&limit=50`, tk).catch(() => []);
+  for (const v of vids) {
+    if (seen.has(v.id)) continue;
+    const i = await insights(v.id, ['total_video_views', 'total_video_avg_time_watched', 'total_video_view_total_time'], tk);
+    videos.push({
+      id: v.id, kind: 'Video', title: (v.title || v.description || '(tanpa judul)').split('\n')[0].slice(0, 120), url: v.permalink_url ? 'https://www.facebook.com' + v.permalink_url : null,
+      published: toJakartaDate(v.created_time), views: num(i.total_video_views),
+      watchHours: i.total_video_view_total_time != null ? Math.round(i.total_video_view_total_time / 3600000) : null,
+      avgWatchTime: i.total_video_avg_time_watched != null ? r1(i.total_video_avg_time_watched / 1000) : null,
+      follows: null, likes: num(v.likes?.summary?.total_count), comments: num(v.comments?.summary?.total_count), shares: null, saves: null
+    });
+  }
+
+  const total = (k) => videos.reduce((a, v) => a + (v[k] || 0), 0);
+  const watched = videos.filter((v) => v.avgWatchTime != null && v.views);
+  const avgWatchTime = watched.length ? r1(watched.reduce((a, v) => a + v.avgWatchTime * v.views, 0) / watched.reduce((a, v) => a + v.views, 0)) : null;
+  const prevDaily = prev?.daily || [];
+  const last = prevDaily.filter((r) => r.date < todayJakarta()).pop();
+  const follows = total('follows');
+  const daily = upsertSnapshotDay(prevDaily, todayJakarta(), {
+    followers: num(page.followers_count ?? page.fan_count), views: total('views'), watchHours: total('watchHours'),
+    likes: total('likes'), comments: total('comments'), shares: total('shares'), saves: null, follows
+  }, { avgWatchTime, followsReels: last?.cum?.follows != null ? Math.max(0, follows - last.cum.follows) : null });
+  return { platform: 'facebook', handle: page.name, daily, videos };
+}
+
+export async function fetchInstagram(env, prev) {
+  const tk = env.META_PAGE_TOKEN, ig = env.IG_USER_ID;
+  const user = await get(`${ig}?fields=username,followers_count,media_count`, tk);
+  const media = await pages(`${ig}/media?fields=id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count&limit=50`, tk, 1000);
+  const videos = [];
+  for (const m of media) {
+    if (m.media_type !== 'VIDEO' && m.media_product_type !== 'REELS') continue;
+    const i = await insights(m.id, ['views', 'reach', 'saved', 'shares', 'ig_reels_avg_watch_time', 'ig_reels_video_view_total_time', 'reels_skip_rate'], tk);
+    videos.push({
+      id: m.id, title: (m.caption || '(tanpa judul)').split('\n')[0].slice(0, 120), url: m.permalink, published: toJakartaDate(m.timestamp),
+      views: num(i.views), likes: num(m.like_count), comments: num(m.comments_count), shares: num(i.shares), saves: num(i.saved),
+      watchHours: i.ig_reels_video_view_total_time != null ? Math.round(i.ig_reels_video_view_total_time / 3600000) : null,
+      avgWatchTime: i.ig_reels_avg_watch_time != null ? r1(i.ig_reels_avg_watch_time / 1000) : null,
+      skipRate: num(i.reels_skip_rate)
+    });
+  }
+  let profileViews = null;
+  try {
+    const r = await get(`${ig}/insights?metric=profile_views&period=day&metric_type=total_value`, tk);
+    profileViews = r.data?.[0]?.total_value?.value ?? null;
+  } catch { /* not available */ }
+  const total = (k) => videos.reduce((a, v) => a + (v[k] || 0), 0);
+  const wavg = (k) => { const s = videos.filter((v) => v[k] != null && v.views); const w = s.reduce((a, v) => a + v.views, 0); return w ? r1(s.reduce((a, v) => a + v[k] * v.views, 0) / w) : null; };
+  const daily = upsertSnapshotDay(prev?.daily || [], todayJakarta(), {
+    followers: num(user.followers_count), views: total('views'), watchHours: total('watchHours'), likes: total('likes'), comments: total('comments'), shares: total('shares'), saves: total('saves')
+  }, { skipRate: wavg('skipRate'), avgWatchTime: wavg('avgWatchTime'), profileViews });
+  return { platform: 'instagram', handle: '@' + user.username, daily, videos };
+}
