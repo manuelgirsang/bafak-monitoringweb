@@ -250,9 +250,9 @@
     var out = [];
     var ch = B.change(s.views, s.viewsPrev);
     if (B.isNum(ch)) {
-      out.push('<strong>View ' + (ch >= 0 ? 'naik ' : 'turun ') + B.dec(Math.abs(ch), 1) + '% dibanding ' + B.prevWord(period) + '</strong>, menjadi ' + B.compact(s.views) + ' view' + (B.isNum(s.wh) ? ' dengan ' + B.int(s.wh) + ' menit tontonr.' : '.'));
+      out.push('<strong>View ' + (ch >= 0 ? 'naik ' : 'turun ') + B.dec(Math.abs(ch), 1) + '% dibanding ' + B.prevWord(period) + '</strong>, menjadi ' + B.compact(s.views) + ' view' + (B.isNum(s.wh) ? ' dengan ' + B.int(s.wh) + ' menit tonton.' : '.'));
     } else {
-      out.push('<strong>Total ' + B.compact(s.views) + ' view</strong> pada periode ini' + (B.isNum(s.wh) ? ', dengan ' + B.int(s.wh) + ' menit tontonr.' : '.'));
+      out.push('<strong>Total ' + B.compact(s.views) + ' view</strong> pada periode ini' + (B.isNum(s.wh) ? ', dengan ' + B.int(s.wh) + ' menit tonton.' : '.'));
     }
     var best = s.videos.slice().sort(function (a, b) { return b.views - a.views; })[0];
     if (best) {
