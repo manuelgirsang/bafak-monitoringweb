@@ -73,9 +73,9 @@ export async function fetchYouTube(env, prev) {
     });
   } catch (e) { console.warn('youtube per-video analytics:', e.message); }
 
-  // Audience retention curve (lifetime) for the 30 most viewed videos: share of viewers still watching at
+  // Audience retention curve (lifetime) for every video with views (up to 200): share of viewers still watching at
   // each 1% of the video. Values above 1 mean parts were rewatched. One request per video (API rule).
-  const ranked = videos.filter((v) => v.views > 0).sort((a, b) => b.views - a.views).slice(0, 30);
+  const ranked = videos.filter((v) => v.views > 0).sort((a, b) => b.views - a.views).slice(0, 200);
   for (const v of ranked) {
     try {
       const rows = await report(auth, { startDate: v.published < created ? created : dateAdd(v.published, -1), endDate: end, dimensions: 'elapsedVideoTimeRatio', metrics: 'audienceWatchRatio', filters: 'video==' + v.id, sort: 'elapsedVideoTimeRatio' });
