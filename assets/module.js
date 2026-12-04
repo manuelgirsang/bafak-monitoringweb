@@ -128,7 +128,8 @@
       if (pdf) pdf.addEventListener('click', function () { window.BAFAK_REPORT.download(data, [id], period, 'platform'); });
       allTable(d, period);
       var rs = document.getElementById('ret-video');
-      if (rs) rs.addEventListener('change', function () { var v = d.videos.filter(function (x) { return x.id === rs.value; })[0]; if (v) document.getElementById('ret-body').innerHTML = retBody(v); });
+      if (rs) rs.addEventListener('change', function () { var v = d.videos.filter(function (x) { return x.id === rs.value; })[0]; if (v) { document.getElementById('ret-body').innerHTML = retBody(v); fillRetAi(); } });
+      fillRetAi();
       B.fillAi(data, id, period);
       B.countUp(root);
     }
@@ -261,7 +262,21 @@
       (B.isNum(v.avgPct) ? '<div><b>' + B.pct(v.avgPct, 1) + '</b><span>Rata-rata % ditonton' + hint('avgPct') + '</span></div>' : '') +
       '<div><b>' + B.fmtDur(v.duration) + '</b><span>Panjang video</span></div>' +
       '<div class="ret-link">' + B.videoLink(v) + '</div></div>' +
-      B.retentionChart({ points: v.retention, duration: v.duration, color: P.color, label: 'Grafik audience retention untuk video ' + v.title });
+      B.retentionChart({ points: v.retention, duration: v.duration, color: P.color, label: 'Grafik audience retention untuk video ' + v.title }) +
+      '<div class="ret-ai" id="ret-ai" data-key="' + esc(id + ':' + v.id) + '"></div>';
+  }
+  /* AI Insight per video for retention: data/ai/retention.json = { videos: { "<platform>:<id>": { generatedAt, analisa, saran, ide } } } */
+  function fillRetAi() {
+    var box = document.getElementById('ret-ai');
+    if (!box) return;
+    var key = box.getAttribute('data-key');
+    B.aiGet('retention.json').then(function (all) {
+      if (!box.isConnected || box.getAttribute('data-key') !== key) return;
+      var a = all && all.videos && all.videos[key];
+      box.innerHTML = '<div class="card-title"><h3>AI Insight Retensi</h3>' + hint('retAi') + '</div>' + (a && (a.analisa || a.saran || a.ide) ?
+        '<p class="ai-note">Analisa AI untuk video ini, terakhir diperbarui <strong>' + esc(B.fmtAiTime(a.generatedAt)) + '</strong>.</p><div class="ai-grid">' + B.aiList('Analisa', a.analisa) + B.aiList('Saran', a.saran) + B.aiList('Rekomendasi Konten', a.ide) + '</div>' :
+        '<p class="ai-note">Belum ada analisa AI untuk video ini. Analisa retensi diperbarui sekali sehari untuk setiap video yang punya data retensi.</p>');
+    });
   }
 
   function shade(hex) {
