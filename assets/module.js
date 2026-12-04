@@ -227,12 +227,12 @@
     // Growth
     var gcur = B.isDay(period) ? B.windowOf(d, B.chartPeriod(period)).cur : w.cur;
     var series = [{ name: fw, color: shade(P.color), values: gcur.map(function (x) { return x.followers; }) }];
-    var growth = '<section class="card" style="gap:12px"><div class="card-title"><h2>Growth</h2>' + hint(C.growthHint || 'modGrowth') + (B.isDay(period) ? '<span class="note">grafik 7 hari sampai tanggal ini, agar tren terlihat</span>' : '') + '</div>' +
+    var growth = '<section class="card" style="gap:12px"><div class="card-title"><h2>Growth</h2>' + hint(C.growthHint || 'modGrowth') + '</div>' +
       '<span class="lead">' + (B.isNum(s.newFollowers) ? B.signed(s.newFollowers, B.int) + ' ' + fw.toLowerCase() + ' baru, ' : '') + (B.isNum(s.lostFollowers) ? '−' + B.int(s.lostFollowers) + ' berhenti mengikuti, ' : '') + 'pertumbuhan bersih ' + B.signed(s.net, B.int) + (B.isToday(period) ? ' hari ini.' : B.isDay(period) ? ' pada tanggal ini.' : ' pada periode ini.') + '</span>' +
       B.lineChart({ series: series, dates: gcur.map(function (x) { return x.date; }), yTitle: 'Jumlah ' + fw.toLowerCase(), fmt: B.compact, label: 'Grafik garis jumlah ' + fw.toLowerCase() + ' ' + P.name + ' per hari', height: 180 }) + '</section>';
 
-    var all = '<section class="card"><div class="card-head"><div class="card-title"><h2>All Videos</h2>' + hint(C.allHint || 'allSec') + '</div><span class="note">Filter di bawah judul kolom, klik judul kolom untuk mengurutkan</span></div><div id="all"></div>' +
-      '<p class="note">Angka per video adalah total sejak video diunggah.</p></section>';
+    var all = '<section class="card"><div class="card-head"><div class="card-title"><h2>All Videos</h2>' + hint(C.allHint || 'allSec') + '</div></div><div id="all"></div>' +
+      '</section>';
 
     var head = '<div class="page-head"><div class="titles"><span class="crumb"><a href="index.html">Homepage</a> / ' + esc(P.name) + '</span><span class="kicker">Laporan Platform ' + esc(P.name) + '</span><h1>' + esc(P.name) + ' · ' + esc(d.handle || P.handle) + '</h1><span class="meta-line">Periode ' + esc(B.rangeText(w.start, w.end)) + (B.isToday(period) && id === 'youtube' ? ' (data YouTube dari Google tertunda 1–2 hari)' : '') +
       (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + '</span></div><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div></div>';

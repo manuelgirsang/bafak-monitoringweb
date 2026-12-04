@@ -87,8 +87,8 @@
       B.analysisBox(analysis(rows, ranked, data, period)) + '</section>';
 
     // ---- Comparison
-    var comparison = '<section class="card"><div class="card-head"><div class="card-title"><h2>Platform Comparison</h2>' + hint('comparison') + '</div><span class="note">Klik judul kolom untuk mengurutkan</span></div><div id="cmp"></div>' +
-      '<p class="note">Catatan metodologi: definisi "view" berbeda di tiap platform, sehingga perbandingan antarplatform bersifat indikatif. Tanda "—" berarti platform belum menyediakan angka tersebut.</p></section>';
+    var comparison = '<section class="card"><div class="card-head"><div class="card-title"><h2>Platform Comparison</h2>' + hint('comparison') + '</div></div><div id="cmp"></div>' +
+      '</section>';
 
     // ---- Bar charts
     function bars(title, key, fmt, xTitle, defKey) {
@@ -116,14 +116,14 @@
       rows.forEach(function (r) { gw(r).forEach(function (x) { if (x.date === dt && B.isNum(x.views)) { t += x.views; any = true; } }); });
       return any ? t : null;
     });
-    var growth = '<section class="card"><div class="card-title"><h2>Growth</h2>' + hint('growthSec') + (B.isDay(period) ? '<span class="note">grafik 7 hari sampai tanggal ini, agar tren terlihat</span>' : '') + '</div><div class="grid-2">' +
+    var growth = '<section class="card"><div class="card-title"><h2>Growth</h2>' + hint('growthSec') + '</div><div class="grid-2">' +
       '<div class="stack"><div class="card-title"><h3>Pertumbuhan follower per platform</h3>' + hint('followerGrowth') + '</div>' +
       B.lineChart({ series: series, dates: dates, yTitle: 'Follower baru (kumulatif)', fmt: function (n) { return B.signed(n, B.compact); }, label: 'Grafik garis pertumbuhan follower per platform', legend: true, zeroBase: true }) + '</div>' +
       '<div class="stack"><div class="card-title"><h3>View harian, semua platform</h3>' + hint('dailyViews') + '</div>' +
       B.dailyBars({ values: dailyTotals, dates: dates, color: '#8FA7C7', yTitle: 'View per hari', fmt: B.compact }) + '</div></div></section>';
 
-    var top = '<section class="card"><div class="card-head"><div class="card-title"><h2>Top 10 Video</h2>' + hint('top10') + '</div><span class="note">Filter di bawah judul kolom, klik judul kolom untuk mengurutkan</span></div><div id="top"></div>' +
-      '<p class="note">View, watch hour, dan engagement rate per video adalah total sejak video diunggah.</p></section>';
+    var top = '<section class="card"><div class="card-head"><div class="card-title"><h2>Top 10 Video</h2>' + hint('top10') + '</div></div><div id="top"></div>' +
+      '</section>';
 
     var head = '<div class="page-head"><div class="titles"><span class="kicker">Laporan Monitoring Media Sosial</span><h1>BaFak Monitoring Page</h1><span class="meta-line">Periode ' + esc(B.rangeText(pt.start, pt.end)) +
       (data.updated ? ' · diperbarui ' + esc(B.fmtUpdated(data.updated)) : '') + ' · Tombol <span class="hint static" aria-hidden="true">i</span> untuk melihat penjelasan</span></div><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div></div>';
