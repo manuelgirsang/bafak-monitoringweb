@@ -372,3 +372,26 @@ footer.site-foot { border-top: 1px solid var(--line); padding-top: 16px; }
 .period input[type=date] { cursor: pointer; caret-color: transparent; user-select: none; }
 .period input[type=date]::-webkit-datetime-edit { pointer-events: none; }
 .period input[type=date]::-webkit-calendar-picker-indicator { cursor: pointer; }
+
+/* PDF: every table and chart fits the A4 width */
+@media print {
+  html, body { width: auto !important; min-width: 0 !important; }
+  .wrap { max-width: none !important; padding: 0 !important; }
+  .card { padding: 14px 12px !important; overflow: hidden; }
+  table.data { min-width: 0 !important; width: 100% !important; table-layout: auto; font-size: 10.5px; }
+  table.data th, table.data td { padding: 5px 5px !important; min-width: 0 !important; white-space: normal !important; overflow-wrap: normal; word-break: normal; vertical-align: top; }
+  table.data td.num { white-space: nowrap !important; }
+  table.data th { font-size: 9px; letter-spacing: .03em; }
+  table.data .th { flex-wrap: wrap; gap: 2px; }
+  table.data button.sort { padding: 0 !important; min-height: 0 !important; font-size: inherit; text-align: inherit; white-space: normal; }
+  #all table.data th:first-child, #all table.data td:first-child { min-width: 0 !important; }
+  .grid-2, .grid-3, .ai-grid { gap: 10px !important; }
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .kpis-home { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .ai-grid { grid-template-columns: 1fr !important; }
+  .ai-grid > * { break-inside: avoid; }
+  .card:has(.ai-grid), .card:has(table.data) { break-inside: auto; }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  svg { max-width: 100% !important; height: auto; }
+  img { max-width: 100%; }
+}
