@@ -22,7 +22,7 @@
     youtube: {
       summaryHint: 'ytSummary', viewHint: 'ytView', followerHint: 'subs', growthHint: 'ytGrowth', allHint: 'ytAll', titleHint: 'ytJudul', perVideoHint: 'ytPerVideo',
       kpiExtra: { key: 'avgPct', label: 'Rata-rata % ditonton', hint: 'avgPct', fmt: 'pct' },
-      section: { title: 'Shorts Performance', hint: 'shortsSec', rows: [
+      section: { title: 'YouTube Shorts', hint: 'shortsSec', rows: [
         { key: 'swipeWatched', label: 'Ditonton vs di-swipe', hint: 'swipe', fmt: 'ratio', note: 'Estimasi. Angka resmi hanya tersedia di YouTube Studio.' },
         { key: 'avgPct', label: 'Rata-rata % ditonton', hint: 'avgPct', fmt: 'pct', note: 'Dapat melebihi 100% bila penonton menonton ulang.' },
         { key: 'shortsFeed', label: 'Traffic dari Shorts feed', hint: 'feed', fmt: 'pct', note: 'Porsi view dari feed Shorts.' },
