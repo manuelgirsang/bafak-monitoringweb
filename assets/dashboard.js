@@ -135,8 +135,7 @@
     var top = '<section class="card"><div class="card-head"><div class="card-title"><h2>Top 10 Video</h2>' + hint('top10') + '</div></div><div id="top"></div>' +
       '</section>';
 
-    var head = '<div class="page-head banner"><div class="banner-top"><img class="banner-logo" src="assets/logo.jpg" alt="Logo BaFak"><div class="titles"><span class="kicker">Laporan Monitoring Media Sosial</span><h1>BaFak Monitoring Page</h1><span class="meta-line">Periode ' + esc(B.rangeText(pt.start, pt.end)) +
-      ' · Tombol <span class="hint static" aria-hidden="true">i</span> untuk melihat penjelasan</span></div>' + B.liveChip(data.updated) + '</div>' +
+    var head = '<div class="page-head banner"><div class="banner-top"><img class="banner-logo" src="assets/logo.jpg" alt="Logo BaFak"><div class="titles"><span class="kicker">Laporan Monitoring Media Sosial</span><h1>BaFak Monitoring Page</h1></div>' + B.liveChip(data.updated) + '</div>' +
       
       '<div class="head-row"><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div>' + B.socialLinks(data.shown) + '</div></div>';
 

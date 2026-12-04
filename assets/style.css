@@ -561,3 +561,7 @@ a.hero-media:hover .play { transform: scale(1.08); background: rgba(0,0,0,.7); }
 }
 @media print { .presets { display: none; } }
 @media (prefers-reduced-motion: reduce) { .preset { transition: none; } }
+.live-chip.warn { background: rgba(251,191,36,.16); border-color: rgba(251,191,36,.45); color: #FDE68A; }
+.banner-top .live-chip { margin-left: auto; }
+.banner-top { gap: 10px 14px; }
+@media (max-width: 640px) { .banner-top .live-chip { margin-left: 0; } }
