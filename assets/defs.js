@@ -58,7 +58,7 @@ window.BAFAK_DEF = {
   pend_youtube: ['Data YouTube belum masuk', 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya.'],
   pend_facebook: ['Data Facebook belum masuk', 'Kebijakan Facebook: data insight video (watch time, durasi tonton, retensi) baru dihitung Facebook 1–2 hari setelah video diunggah.'],
   pend_tiktok: ['Data TikTok hari ini', 'TikTok hanya memberi angka total, jadi angka harian dihitung dari selisih total dan terus bertambah sampai hari berakhir.'],
-  na_tiktok: ['Tidak tersedia dari TikTok', 'TikTok tidak memberikan data ini lewat akses API yang dipakai sekarang, jadi TikTok tidak ikut dihitung di sini.'],
+  na_tiktok: ['Tidak disediakan TikTok', 'Kebijakan TikTok: API TikTok untuk akun kreator hanya memberikan view, like, komentar, dan share. Watch time, durasi tonton, dan retensi tidak dibagikan lewat API dan hanya bisa dilihat di TikTok Studio, jadi TikTok tidak ikut dihitung di sini.'],
   na_facebook: ['Tidak tersedia dari Facebook', 'Facebook tidak memberikan data ini lewat API, jadi Facebook tidak ikut dihitung di sini.'],
   kpiPending: ['Belum termasuk', 'Angka total untuk periode ini belum memasukkan platform tersebut karena datanya belum dirilis (Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya). Total akan naik otomatis setelah datanya masuk.'],
   ytDelay: ['Data YouTube tertunda 1–2 hari', 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya.'],

@@ -609,3 +609,6 @@ a.hero-media:hover .play { transform: scale(1.08); background: rgba(0,0,0,.7); }
 .hbar .num .kpi-pending{margin-top:0;font-size:11px;white-space:nowrap}
 .kpi-pending.na{background:#F3F4F6;border-color:#D1D5DB;color:#374151}
 .table-scroll .kpi-pending,.data .kpi-pending{margin-top:0;font-size:11px;white-space:nowrap}
+.hbar .track.track-note{display:flex;align-items:center;padding:0 4px;background:transparent;border:1px dashed var(--line,#D1D5DB);overflow:visible;height:auto;min-height:22px}
+.hbar .track.track-note .kpi-pending{margin:0;font-size:11px;white-space:nowrap}
+.hbar .track.track-note{grid-column:2 / span 2}

@@ -174,7 +174,7 @@
     return {
       facebook: 'Facebook menggabungkan share dan komentar Reels dalam satu angka. Kebijakan Facebook: data insight video (watch time, durasi tonton, retensi) baru dihitung 1–2 hari setelah video diunggah.',
       youtube: 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya, jadi hari-hari terakhir bisa belum lengkap.',
-      tiktok: 'TikTok tidak memberikan data watch time, durasi tonton, dan retensi lewat akses API yang dipakai sekarang.'
+      tiktok: 'Kebijakan TikTok: watch time, durasi tonton, dan retensi tidak dibagikan lewat API (hanya ada di TikTok Studio).'
     }[id] || '';
   }
 

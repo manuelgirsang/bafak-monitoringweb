@@ -523,7 +523,7 @@
     if (max < 2) max = 2; // keeps the tick labels distinct (0 · 1 · 2) for tiny values
     var rows = o.rows.map(function (r) {
       var w = isNum(r.value) ? Math.max(0, r.value / max * 100) : 0;
-      return '<div class="hbar compact" tabindex="0" data-tip="' + esc(r.name + ': ' + r.label) + '"><span class="name">' + esc(r.name) + '</span><div class="track"><div class="fill" style="width:' + w.toFixed(1) + '%;background:' + r.color + '"></div></div><span class="num">' + (r.labelHtml || esc(r.label)) + '</span></div>';
+      return '<div class="hbar compact" tabindex="0" data-tip="' + esc(r.name + ': ' + r.label) + '"><span class="name">' + esc(r.name) + '</span>' + (r.trackHtml ? '<div class="track track-note">' + r.trackHtml + '</div></div>' : '<div class="track"><div class="fill" style="width:' + w.toFixed(1) + '%;background:' + r.color + '"></div></div><span class="num">' + esc(r.label) + '</span></div>');
     }).join('');
     return '<div class="chart-row"><div class="axis-y"><span>' + esc(o.yTitle) + '</span></div><div class="chart-body">' + rows +
       '<div class="hbar compact"><span></span><div class="ticks top-rule"><span>0</span><span>' + esc(o.fmt(max / 2)) + '</span><span>' + esc(o.fmt(max)) + '</span></div><span></span></div>' +

@@ -109,10 +109,10 @@
     function isPend(r) { return B.pendingDays(r.d, pt.start, pt.end).length > 0; }
     function bars(title, key, fmt, xTitle, defKey) {
       return '<div class="card"><div class="card-title"><h2 class="small-h2" style="font-size:16px;font-weight:600">' + esc(title) + '</h2>' + hint(defKey) + '</div>' +
-        rows.filter(function (r) { return !B.provided(r.id, key); }).map(function (r) { return '<div class="pending-note">' + B.naChip(r.id, 'Tidak termasuk ' + r.name) + '</div>'; }).join('') +
-        B.hbarChart({ yTitle: 'Platform', xTitle: xTitle, fmt: fmt, rows: rows.filter(function (r) { return B.provided(r.id, key); }).map(function (r) {
+        B.hbarChart({ yTitle: 'Platform', xTitle: xTitle, fmt: fmt, rows: rows.map(function (r) {
+          if (!B.provided(r.id, key)) return { name: r.name, color: r.color, value: null, label: '', trackHtml: B.naChip(r.id, 'Tidak disediakan ' + r.name) };
           var v = key === 'followers' ? lastFollowers(r) : r.s[key];
-          return { name: r.name, color: r.color, value: v, label: fmt(v), labelHtml: !B.isNum(v) && isPend(r) ? B.pendingChip(r.id) : '' };
+          return { name: r.name, color: r.color, value: v, label: fmt(v), trackHtml: !B.isNum(v) && isPend(r) ? B.pendingChip(r.id, 'Data ' + r.name + ' belum masuk') : '' };
         }) }) + '</div>';
     }
     var charts = '<section class="grid-3">' +
