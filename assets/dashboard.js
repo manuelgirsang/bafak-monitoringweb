@@ -51,7 +51,7 @@
     progressRows += rows.filter(function (r) { return !(r.pr && B.isNum(r.pr.score)) && !(r.pr && r.pr.gone); }).map(function (r) {
       var note = (r.pr && r.pr.reason) || 'Belum ada data untuk periode ini.';
       return '<div class="hbar"><span class="name" style="font-weight:500"><span class="dot lg" style="background:' + r.color + '"></span>' + esc(r.name) + '</span>' +
-        '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div class="track tall"></div><span class="detail">' + esc(note) + '</span></div>' +
+        '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div class="track tall"></div><span class="detail">' + (r.pr && r.pr.pendPid ? B.pendingChip(r.pr.pendPid) : esc(note)) + '</span></div>' +
         '<span class="num big" style="color:var(--muted, #888)">–</span></div>';
     }).join('');
     var ticks = '';
@@ -81,7 +81,7 @@
     }), '#2F6B4F', B.sparkLabel('follower', sd));
     // Platforms whose numbers for this period will still arrive (YouTube Analytics lag), named under the totals.
     var pending = rows.filter(function (r) { return !B.isNum(r.s.views) && (r.id === 'youtube' || B.isToday(period)); });
-    var pendNote = pending.length ? '<span class="kpi-pending">Belum termasuk ' + esc(pending.map(function (r) { return r.name; }).join(' dan ')) + hint('kpiPending') + '</span>' : '';
+    var pendNote = pending.map(function (r) { return B.pendingChip(r.id, 'Belum termasuk ' + r.name); }).join('');
     var kpiTiles = [
       { label: 'Total view', hint: 'view', value: B.isNum(vT) ? B.compact(vT) : '—', delta: delta(vT, vP) + pendNote, spark: sparkV },
       { label: 'Total follower', hint: 'follower', value: B.isNum(fT) ? B.compact(fT) : '—', spark: sparkF, delta: '<span class="delta ' + B.deltaClass(nT) + '">' + (B.isNum(nT) ? B.signed(nT, B.int) + ' bersih ' + esc(periodName(period)) : 'belum ada data') + '</span>' },
@@ -104,9 +104,16 @@
       '</section>';
 
     // ---- Bar charts
+    // Followers: newest known count up to the period end (YouTube lags 1-2 days). A missing number that will still arrive gets a yellow chip.
+    function lastFollowers(r) { var d = r.d.daily.filter(function (x) { return x.date <= pt.end && B.isNum(x.followers); }); return d.length ? d[d.length - 1].followers : null; }
+    function isPend(r) { return B.pendingDays(r.d, pt.start, pt.end).length > 0; }
     function bars(title, key, fmt, xTitle, defKey) {
       return '<div class="card"><div class="card-title"><h2 class="small-h2" style="font-size:16px;font-weight:600">' + esc(title) + '</h2>' + hint(defKey) + '</div>' +
-        B.hbarChart({ yTitle: 'Platform', xTitle: xTitle, fmt: fmt, rows: rows.filter(function (r) { return B.provided(r.id, key); }).map(function (r) { return { name: r.name, color: r.color, value: r.s[key], label: fmt(r.s[key]) }; }) }) + '</div>';
+        rows.filter(function (r) { return !B.provided(r.id, key); }).map(function (r) { return '<div class="pending-note">' + B.naChip(r.id, 'Tidak termasuk ' + r.name) + '</div>'; }).join('') +
+        B.hbarChart({ yTitle: 'Platform', xTitle: xTitle, fmt: fmt, rows: rows.filter(function (r) { return B.provided(r.id, key); }).map(function (r) {
+          var v = key === 'followers' ? lastFollowers(r) : r.s[key];
+          return { name: r.name, color: r.color, value: v, label: fmt(v), labelHtml: !B.isNum(v) && isPend(r) ? B.pendingChip(r.id) : '' };
+        }) }) + '</div>';
     }
     var charts = '<section class="grid-3">' +
       bars('Total view per platform', 'views', B.compact, 'Total View', 'chartView') +
@@ -129,10 +136,11 @@
       rows.forEach(function (r) { gw(r).forEach(function (x) { if (x.date === dt && B.isNum(x.views)) { t += x.views; any = true; } }); });
       return any ? t : null;
     });
+    var gNote = B.pendingNote(rows.map(function (r) { return { name: r.name, pid: r.id, days: B.pendingDays(r.d, gr.start, gr.end) }; }));
     var growth = '<section class="card"><div class="card-title"><h2>Growth</h2>' + hint('growthSec') + '</div><div class="grid-2">' +
-      '<div class="stack"><div class="card-title"><h3>Pertumbuhan follower per platform</h3>' + hint('followerGrowth') + '</div>' +
+      '<div class="stack"><div class="card-title"><h3>Pertumbuhan follower per platform</h3>' + hint('followerGrowth') + '</div>' + gNote +
       B.lineChart({ series: series, dates: dates, yTitle: 'Follower baru (kumulatif)', fmt: function (n) { return B.signed(n, B.compact); }, label: 'Grafik garis pertumbuhan follower per platform', legend: true, zeroBase: true }) + '</div>' +
-      '<div class="stack"><div class="card-title"><h3>View harian, semua platform</h3>' + hint('dailyViews') + '</div>' +
+      '<div class="stack"><div class="card-title"><h3>View harian, semua platform</h3>' + hint('dailyViews') + '</div>' + gNote +
       B.dailyBars({ values: dailyTotals, dates: dates, color: '#8FA7C7', yTitle: 'View per hari', fmt: B.compact }) + '</div></div></section>';
 
     var nVid = data.shown.reduce(function (a, id) { return a + B.stats(data.platforms[id], period).videos.length; }, 0);
@@ -178,7 +186,7 @@
     var noData = rows.filter(function (r) { return !B.isNum(r.s.views) && (r.id === 'youtube' || B.isToday(period)); });
     if (noData.length) {
       out.push('<strong>' + joinNames(noData) + ' belum punya data view ' + pn + '.</strong> ' +
-        (B.isToday(period) && noData.some(function (r) { return r.id === 'youtube'; }) ? 'Data YouTube dari Google tertunda 1–2 hari. ' : '') +
+        (B.isToday(period) && noData.some(function (r) { return r.id === 'youtube'; }) ? 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya. ' : '') +
         (noData.some(function (r) { return r.id !== 'youtube'; }) ? 'Untuk TikTok dan Facebook, view harian dihitung dari selisih total antar hari, sehingga baru muncul sehari setelah pencatatan dimulai.' : ''));
     }
 
@@ -220,19 +228,20 @@
   function tables(data, period) {
     var P = B.PLAT;
     var rows = data.shown.map(function (id) {
-      var s = B.stats(data.platforms[id], period);
-      return { id: id, name: P[id].name, color: P[id].color, views: s.views, wh: s.wh, followers: s.followers, growth: s.growth, er: s.er, median: s.median, posts: s.posts };
+      var s = B.stats(data.platforms[id], period), d = data.platforms[id], pr = B.periodRange(period);
+      var fl = d.daily.filter(function (x) { return x.date <= pr.end && B.isNum(x.followers); });
+      return { id: id, pend: B.pendingDays(d, pr.start, pr.end).length > 0, name: P[id].name, color: P[id].color, views: s.views, wh: s.wh, followers: fl.length ? fl[fl.length - 1].followers : s.followers, growth: s.growth, er: s.er, median: s.median, posts: s.posts };
     });
     B.table(document.getElementById('cmp'), {
       rows: rows, sortKey: 'views', minWidth: 900,
       cols: [
         { key: 'name', label: 'Platform', hint: 'platform', cls: 'strong', render: function (r) { return '<span class="cell-name"><span class="dot lg" style="background:' + r.color + '"></span>' + esc(r.name) + '</span>'; }, filter: { type: 'select', options: rows.map(function (r) { return [r.name, r.name]; }) } },
-        { key: 'views', label: 'View', hint: 'view', num: true, render: function (r) { return B.compact(r.views); } },
-        { key: 'wh', label: 'Watch time (menit)', hint: 'wh', num: true, render: function (r) { return B.provided(r.id || r.pid, 'wh') ? B.int(r.wh) : ''; } },
+        { key: 'views', label: 'View', hint: 'view', num: true, render: function (r) { return B.isNum(r.views) || !r.pend ? B.compact(r.views) : B.pendingChip(r.id); } },
+        { key: 'wh', label: 'Watch time (menit)', hint: 'wh', num: true, render: function (r) { return !B.provided(r.id || r.pid, 'wh') ? B.naChip(r.id || r.pid) : B.isNum(r.wh) || !r.pend ? B.int(r.wh) : B.pendingChip(r.id); } },
         { key: 'followers', label: 'Follower', hint: 'follower', num: true, render: function (r) { return B.compact(r.followers); } },
         { key: 'growth', label: 'Pertumbuhan', hint: 'growth', num: true, render: function (r) { return '<span class="' + B.deltaClass(r.growth) + '">' + B.signed(r.growth, function (n) { return B.dec(n, 1) + '%'; }) + '</span>'; } },
-        { key: 'er', label: 'Engagement rate', hint: 'er', num: true, render: function (r) { return B.pct(r.er); } },
-        { key: 'median', label: 'Median view/video', hint: 'median', num: true, render: function (r) { return B.compact(r.median); } },
+        { key: 'er', label: 'Engagement rate', hint: 'er', num: true, render: function (r) { return B.isNum(r.er) || !r.pend ? B.pct(r.er) : B.pendingChip(r.id); } },
+        { key: 'median', label: 'Median view/video', hint: 'median', num: true, render: function (r) { return B.isNum(r.median) || !r.pend ? B.compact(r.median) : B.pendingChip(r.id); } },
         { key: 'posts', label: 'Posting', hint: 'posts', num: true, render: function (r) { return B.int(r.posts); } }
       ]
     });
@@ -242,7 +251,7 @@
       var d = data.platforms[id], s = B.stats(d, period);
       if (s.w.end > today) today = s.w.end;
       s.videos.forEach(function (v) {
-        vids.push({ title: v.title, url: v.url, thumb: v.thumb, pid: id, likes: v.likes, comments: v.comments, platform: P[id].name, color: P[id].color, published: v.published, views: v.views, wh: v.watchMin, er: v.er });
+        vids.push({ title: v.title, url: v.url, thumb: v.thumb, pid: id, likes: v.likes, comments: v.comments, platform: P[id].name, color: P[id].color, published: v.published, views: v.views, wh: v.watchMin, whPend: B.videoPending(id, v, 'watchMin'), er: v.er });
       });
     });
     B.table(document.getElementById('top'), {
@@ -253,7 +262,7 @@
         { key: 'platform', label: 'Platform', hint: 'platform', render: function (r) { return '<span class="cell-name"><span class="dot" style="background:' + r.color + '"></span>' + esc(r.platform) + '</span>'; }, filter: { type: 'select', options: data.shown.map(function (id) { return [P[id].name, P[id].name]; }) } },
         { key: 'published', label: 'Upload date', hint: 'upload', render: function (r) { return B.fmtDate(r.published); }, filter: { type: 'date' } },
         { key: 'views', label: 'View', hint: 'view', num: true, render: function (r) { return B.compact(r.views); } },
-        { key: 'wh', label: 'Watch time (menit)', hint: 'wh', num: true, render: function (r) { return B.provided(r.id || r.pid, 'wh') ? B.int(r.wh) : ''; } },
+        { key: 'wh', label: 'Watch time (menit)', hint: 'wh', num: true, render: function (r) { return !B.provided(r.pid, 'wh') ? B.naChip(r.pid) : r.whPend ? B.pendingChip(r.pid) : B.int(r.wh); } },
         { key: 'er', label: 'Engagement rate', hint: 'er', num: true, render: function (r) { return B.pct(r.er); } }
       ]
     });

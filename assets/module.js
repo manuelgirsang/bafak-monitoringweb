@@ -192,11 +192,14 @@
     var vsTxt = isAll ? '' : 'vs ' + B.prevWord(period);
     function chg(c, p) { return B.signed(B.change(c, p), function (x) { return B.dec(x, 1) + '%'; }); }
 
+    var pr = B.periodRange(period), pend = B.pendingDays(d, pr.start, pr.end).length > 0;
+    var fl = d.daily.filter(function (x) { return x.date <= pr.end && B.isNum(x.followers); });
+    if (!B.isNum(s.followers) && fl.length) s.followers = fl[fl.length - 1].followers; // newest known count (YouTube lags 1-2 days)
     var kx = ind(d, period, C.kpiExtra.key);
     var kpis0 = [
       { label: 'Total view', hint: C.viewHint || 'ytView', value: B.compact(s.views), delta: deltaSpan(s.views, s.viewsPrev, chg, false, vsTxt) },
       { label: 'Watch time (menit)', hint: id === 'tiktok' ? 'tt_wh' : 'wh', value: B.int(s.wh), delta: deltaSpan(s.wh, s.whPrev, chg) },
-      { label: fw, hint: C.followerHint || 'follower', value: B.compact(s.followers), delta: '<span class="delta ' + B.deltaClass(s.net) + '">' + B.signed(s.net, B.int) + ' bersih</span>' },
+      { label: fw, hint: C.followerHint || 'follower', value: B.compact(s.followers), delta: B.isNum(s.net) || !pend ? '<span class="delta ' + B.deltaClass(s.net) + '">' + B.signed(s.net, B.int) + ' bersih</span>' : B.pendingChip(id, 'Pertumbuhan belum masuk') },
       { label: C.kpiExtra.label, hint: C.kpiExtra.hint, value: FMT[C.kpiExtra.fmt].v(kx.value), delta: deltaSpan(kx.value, kx.prev, FMT[C.kpiExtra.fmt].d, C.kpiExtra.lowerBetter) },
       { label: 'Engagement rate', hint: 'er', value: B.pct(s.er), delta: deltaSpan(s.er, s.erPrev, FMT.pct.d) },
       { label: 'Median view/video', hint: 'median', value: B.compact(s.median), delta: deltaSpan(s.median, s.medianPrev, chg) }
@@ -208,7 +211,8 @@
     if (!C.viewHint) kpis0[0].hint = id === 'youtube' ? 'ytView' : 'view';
     var kpis = kpis0.filter(function (k, i) { return !(i === 1 && !dataHas(d, 'watchHours')) && !(i === 3 && !indHas(d, C.kpiExtra.key)); });
     var kpiHtml = '<div class="kpis">' + kpis.map(function (k) {
-      return '<div class="kpi"><div class="lbl">' + esc(k.label) + hint(k.hint, k.label) + '</div><span class="val">' + k.value + '</span>' + k.delta + (k.spark || '') + '</div>';
+      var miss = pend && (k.value === '—' || k.value === '' || k.value == null);
+      return '<div class="kpi"><div class="lbl">' + esc(k.label) + hint(k.hint, k.label) + '</div><span class="val">' + k.value + '</span>' + k.delta + (miss ? B.pendingChip(id) : '') + (k.spark || '') + '</div>';
     }).join('') + '</div>';
 
     var summary = '<section class="card gap-lg"><div class="card-title"><h2>Summary</h2>' + hint(C.summaryHint || 'modSummary') + '</div>' + kpiHtml + B.analysisBox(analysis(d, s, period)) + '</section>';
@@ -216,7 +220,7 @@
     // Indicator table
     var indRows = C.section.rows.filter(function (r) { return !r.na && indHas(d, r.key); }).map(function (r) {
       var x = ind(d, period, r.key);
-      var val = r.na ? '<span class="mute" style="font-size:14px;font-weight:400">Tidak tersedia</span>' : FMT[r.fmt].v(x.value);
+      var val = r.na ? '<span class="mute" style="font-size:14px;font-weight:400">Tidak tersedia</span>' : !B.isNum(x.value) && pend ? B.pendingChip(id) : FMT[r.fmt].v(x.value);
       var dl = r.na ? '—' : deltaSpan(x.value, x.prev, FMT[r.fmt].d, r.lowerBetter);
       return '<tr><td class="strong"><div class="th" style="display:flex;align-items:center;gap:6px"><span>' + esc(r.label) + '</span>' + hint(r.hint, r.label) + '</div></td><td class="big">' + val + '</td><td class="num">' + dl + '</td><td class="small">' + esc(r.note) + '</td></tr>';
     }).join('');
@@ -236,8 +240,8 @@
     // Growth
     var gcur = B.isDay(period) ? B.windowOf(d, B.chartPeriod(period)).cur : w.cur;
     var series = [{ name: fw, color: shade(P.color), values: gcur.map(function (x) { return x.followers; }) }];
-    var growth = '<section class="card" style="gap:12px"><div class="card-title"><h2>Growth</h2>' + hint(C.growthHint || 'modGrowth') + '</div>' +
-      '<span class="lead">' + (B.isNum(s.newFollowers) ? B.signed(s.newFollowers, B.int) + ' ' + fw.toLowerCase() + ' baru, ' : '') + (B.isNum(s.lostFollowers) ? '−' + B.int(s.lostFollowers) + ' berhenti mengikuti, ' : '') + 'pertumbuhan bersih ' + B.signed(s.net, B.int) + (B.isToday(period) ? ' hari ini.' : B.isDay(period) ? ' pada tanggal ini.' : ' pada periode ini.') + '</span>' +
+    var growth = '<section class="card" style="gap:12px"><div class="card-title"><h2>Growth</h2>' + hint(C.growthHint || 'modGrowth') + '</div>' + (gcur.length ? B.pendingNote([{ pid: id, name: P.name, days: B.pendingDays(d, gcur[0].date, B.periodRange(B.isDay(period) ? B.chartPeriod(period) : period).end) }]) : '') +
+      '<span class="lead">' + (B.isNum(s.newFollowers) ? B.signed(s.newFollowers, B.int) + ' ' + fw.toLowerCase() + ' baru, ' : '') + (B.isNum(s.lostFollowers) ? '−' + B.int(s.lostFollowers) + ' berhenti mengikuti, ' : '') + (B.isNum(s.net) || !pend ? 'pertumbuhan bersih ' + B.signed(s.net, B.int) + (B.isToday(period) ? ' hari ini.' : B.isDay(period) ? ' pada tanggal ini.' : ' pada periode ini.') : 'Pertumbuhan ' + fw.toLowerCase() + ' untuk periode ini belum masuk.') + '</span>' +
       B.lineChart({ series: series, dates: gcur.map(function (x) { return x.date; }), yTitle: 'Jumlah ' + fw.toLowerCase(), fmt: B.compact, label: 'Grafik garis jumlah ' + fw.toLowerCase() + ' ' + P.name + ' per hari', height: 180 }) + '</section>';
 
     var all = '<section class="card"><div class="card-head"><div class="card-title"><h2>All Videos</h2>' + hint(C.allHint || 'allSec') + '</div></div><div id="all"></div>' +
@@ -262,15 +266,16 @@
   }
   function retBody(v) {
     var tiles = C.perVideo.filter(function (c) { return dataHas(curD, c.key === 'watchMin' ? 'watchHours' : c.key); }).map(function (c) {
-      return '<div class="pv-tile"><span class="lbl">' + esc(c.title.replace(/ per video/i, '')) + hint(c.hint, c.title) + '</span><b>' + (B.isNum(v[c.key]) ? c.fmt(v[c.key]) : '—') + '</b><span class="sub">' + esc(B.isNum(v[c.key]) ? rankOf(v, c.key) : '') + '</span></div>';
+      return '<div class="pv-tile"><span class="lbl">' + esc(c.title.replace(/ per video/i, '')) + hint(c.hint, c.title) + '</span><b>' + (B.videoPending(id, v, c.key) ? B.pendingChip(id) : B.isNum(v[c.key]) ? c.fmt(v[c.key]) : '—') + '</b><span class="sub">' + esc(B.isNum(v[c.key]) ? rankOf(v, c.key) : '') + '</span></div>';
     });
     var dur = B.isNum(v.avgDur) ? v.avgDur : v.avgWatchTime;
+    if (!B.isNum(dur) && B.videoPending(id, v, 'avgDur') && dataHas(curD, 'avgDur')) tiles.push('<div class="pv-tile"><span class="lbl">Durasi tonton rata-rata' + hint(id === 'facebook' ? 'fbAvgDur' : 'avgDur') + '</span><b>' + B.pendingChip(id) + '</b></div>');
     if (B.isNum(dur)) tiles.push('<div class="pv-tile"><span class="lbl">Durasi tonton rata-rata' + hint(id === 'facebook' ? 'fbAvgDur' : 'avgDur') + '</span><b>' + B.fmtDur(dur) + '</b><span class="sub">' + (B.isNum(v.duration) ? 'dari ' + B.fmtDur(v.duration) + ' panjang video' : '') + '</span></div>');
     if (B.isNum(v.avgPct)) tiles.push('<div class="pv-tile"><span class="lbl">Rata-rata % ditonton' + hint('avgPct') + '</span><b>' + B.pct(v.avgPct, 1) + '</b><span class="sub">' + esc(rankOf(v, 'avgPct')) + '</span></div>');
     var has = v.retention && v.retention.length;
     var retAny = dataHas(curD, 'retention');
     var none = id === 'tiktok' || id === 'instagram' ? 'Grafik retensi tidak disediakan oleh akses ' + P.name + ' yang kita pakai sekarang.' :
-      'Data retensi untuk video ini belum tersedia. Video yang baru diunggah atau masih sedikit view-nya biasanya baru punya data retensi setelah 1–3 hari.';
+      'Data retensi untuk video ini belum masuk. ' + (id === 'youtube' ? 'Kebijakan YouTube: data retensi baru tersedia 1–3 hari setelah video diunggah atau setelah view-nya cukup banyak.' : 'Kebijakan Facebook: data retensi baru dihitung 1–2 hari setelah video diunggah atau setelah view-nya cukup banyak.');
     return '<div class="pv-head">' + B.videoLink(v) + '<span class="sub">Diunggah ' + esc(B.fmtDay(v.published)) + '</span></div>' +
       '<div class="pv-tiles">' + tiles.join('') + '</div>' +
       (retAny ? '<div class="ret-chart"><div class="card-title" style="margin-top:8px"><h3>Audience Retention</h3>' + hint(id === 'youtube' ? 'ytRetention' : id === 'facebook' ? 'fbRetention' : 'retNone') + '</div>' +
@@ -303,12 +308,14 @@
     if (B.isNum(ch)) {
       out.push('<strong>View ' + (ch >= 0 ? 'naik ' : 'turun ') + B.dec(Math.abs(ch), 1) + '% dibanding ' + B.prevWord(period) + '</strong>, menjadi ' + B.compact(s.views) + ' view' + (B.isNum(s.wh) ? ' dengan ' + B.int(s.wh) + ' menit tonton.' : '.'));
     } else {
-      out.push('<strong>Total ' + B.compact(s.views) + ' view</strong> pada periode ini' + (B.isNum(s.wh) ? ', dengan ' + B.int(s.wh) + ' menit tonton.' : '.'));
+      var prA = B.periodRange(period);
+      if (!B.isNum(s.views) && B.pendingDays(d, prA.start, prA.end).length) out.push('<strong>View ' + esc(P.name) + ' untuk periode ini belum masuk.</strong> ' + (id === 'youtube' ? 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya.' : ''));
+      else if (B.isNum(s.views)) out.push('<strong>Total ' + B.compact(s.views) + ' view</strong> pada periode ini' + (B.isNum(s.wh) ? ', dengan ' + B.int(s.wh) + ' menit tonton.' : '.'));
     }
     var best = s.videos.slice().sort(function (a, b) { return b.views - a.views; })[0];
     if (best) {
       var times = s.median ? best.views / s.median : null;
-      out.push('<strong>Video terbaik:</strong> "' + esc(best.title) + '" meraih ' + B.compact(best.views) + ' view' + (B.isNum(times) && times >= 1.5 ? ', ' + B.dec(times, 1) + ' kali median video ' + P.name + ' pada periode ini.' : '.'));
+      out.push('<strong>Video terbaik:</strong> "' + esc(best.title) + '" meraih ' + B.compact(best.views) + ' view sejak diunggah' + (B.isNum(times) && times >= 1.5 ? ', ' + B.dec(times, 1) + ' kali median video ' + P.name + ' pada periode ini.' : '.'));
     }
     var i = function (k) { return ind(d, period, k); };
     if (id === 'youtube') {
@@ -338,7 +345,7 @@
     if (C.kinds) cols.push({ key: 'kind', label: 'Jenis', hint: C.kindHint, cls: 'mute', filter: { type: 'select', options: C.kinds } });
     cols.push({ key: 'published', label: 'Upload date', hint: 'upload', render: function (v) { return B.fmtDate(v.published); }, filter: { type: 'date' } });
     cols.push({ key: 'views', label: 'View', hint: 'view', num: true, render: function (v) { return B.compact(v.views); } });
-    C.cols.filter(function (c) { return dataHas(d, c.key === 'watchMin' ? 'watchHours' : c.key); }).forEach(function (c) { cols.push({ key: c.key, label: c.label, hint: c.hint, num: true, render: c.render }); });
+    C.cols.filter(function (c) { return dataHas(d, c.key === 'watchMin' ? 'watchHours' : c.key); }).forEach(function (c) { cols.push({ key: c.key, label: c.label, hint: c.hint, num: true, render: function (v, i) { return B.videoPending(id, v, c.key) ? B.pendingChip(id) : c.render(v, i); } }); });
     cols.push({ key: 'er', label: 'Engagement rate', hint: 'er', num: true, render: function (v) { return B.pct(v.er); } });
     B.table(document.getElementById('all'), { rows: s.videos, sortKey: 'views', cols: cols, minWidth: 1060, today: s.w.end });
   }

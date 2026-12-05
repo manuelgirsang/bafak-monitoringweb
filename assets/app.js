@@ -157,6 +157,30 @@
   /* Every calendar date from a to b, inclusive. */
   function datesBetween(a, b) { var out = []; for (var d = a; d <= b && out.length < 4000; d = addDays(d, 1)) out.push(d); return out; }
   /* Range used for trend charts: a single day is shown with the 6 days before it so a trend is visible. */
+  /* Days in [a,b] whose numbers will still arrive: after the platform's last day with views, and either YouTube (Analytics lag) or today. */
+  function pendingDays(d, a, b) {
+    var last = '';
+    (d.daily || []).forEach(function (x) { if (isNum(x.views) && x.date > last) last = x.date; });
+    return datesBetween(a, b).filter(function (dt) { return dt > last && (d.platform === 'youtube' || dt === CAL.today); });
+  }
+  /* Yellow "will fill in" chip (with hint) shown where a number is still missing. */
+  function pendingChip(pid, text) { return '<span class="kpi-pending">' + esc(text || 'Belum masuk') + hint(DEF['pend_' + pid] ? 'pend_' + pid : 'kpiPending') + '</span>'; }
+  /* Grey-yellow chip for data a platform does not give at all, where leaving it out would make totals or rows look wrong. */
+  function naChip(pid, text) { return '<span class="kpi-pending na">' + esc(text || 'Tidak tersedia') + hint(DEF['na_' + pid] ? 'na_' + pid : 'kpiPending') + '</span>'; }
+  /* A per-video number that the platform will still deliver: YouTube Analytics (1-2 days) and Facebook video insights for new videos. */
+  function videoPending(pid, v, key) {
+    if (!v || !v.published || daysBetween(v.published, CAL.today) > 3) return false;
+    var x = v[key];
+    // YouTube: every Analytics number per video lags. Facebook: only the video-insight numbers (watch time, watch duration) come later.
+    return pid === 'youtube' ? !isNum(x) && ['watchHours', 'watchMin', 'avgDur', 'avgPct', 'subsGained', 'shares', 'subsPerK', 'sharesPerK', 'spk'].indexOf(key) >= 0 :
+      pid === 'facebook' ? (!isNum(x) || x === 0) && ['watchHours', 'watchMin', 'avgDur', 'avgWatchTime'].indexOf(key) >= 0 : false;
+  }
+  /* Yellow note under a chart title: "Belum termasuk YouTube (3 Des – 5 Des)". items: [{name, days:[dates]}] */
+  function pendingNote(items) {
+    items = items.filter(function (x) { return x.days.length; });
+    if (!items.length) return '';
+    return '<div class="pending-note">' + items.map(function (x) { var a = x.days[0], b = x.days[x.days.length - 1]; return pendingChip(x.pid, 'Belum termasuk ' + x.name + ' (' + (a === b ? fmtDate(a) : fmtDate(a) + ' – ' + fmtDate(b)) + ')'); }).join('') + '</div>';
+  }
   function chartPeriod(period) { var r = periodRange(period); return r.start === r.end ? rangeValue(addDays(r.end, -6), r.end) : period; }
   /* Texts for the period, in sentences. */
   function periodName(period) {
@@ -332,8 +356,9 @@
     var vCur = sum(w.cur, 'views'), vPrev = sum(w.prev, 'views');
     if (!isNum(vCur) || !isNum(vPrev)) {
       var first = d.daily.length ? d.daily[0].date : null;
-      return { reason: !isNum(vCur) && d.platform === 'youtube' ? 'Data YouTube untuk periode ini belum tersedia (tertunda 1–2 hari dari Google).' :
-        'Belum ada data pembanding.', gone: !isToday(period) };
+      var ytPend = !isNum(vCur) && d.platform === 'youtube';
+      return ytPend ? { reason: 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya.', pendPid: 'youtube' } :
+        { reason: 'Belum ada data pembanding.', gone: !isToday(period) };
     }
     function ratio(cur, ref) { if (!isNum(cur) || !isNum(ref)) return 1; if (ref <= 0) return cur > 0 ? 1.5 : 1; return Math.min(cur / ref, 3); }
     var nf = function (rows) { return rows.reduce(function (a, r) { return a + (r.newFollowers || 0) - (r.lostFollowers || 0); }, 0); };
@@ -495,9 +520,10 @@
     if (!o.rows.some(function (r) { return isNum(r.value); })) return '<p class="empty-chart">Belum ada data untuk periode ini.</p>';
     var vals = o.rows.map(function (r) { return r.value || 0; });
     var max = niceMax(Math.max.apply(null, vals.concat([0])));
+    if (max < 2) max = 2; // keeps the tick labels distinct (0 · 1 · 2) for tiny values
     var rows = o.rows.map(function (r) {
       var w = isNum(r.value) ? Math.max(0, r.value / max * 100) : 0;
-      return '<div class="hbar compact" tabindex="0" data-tip="' + esc(r.name + ': ' + r.label) + '"><span class="name">' + esc(r.name) + '</span><div class="track"><div class="fill" style="width:' + w.toFixed(1) + '%;background:' + r.color + '"></div></div><span class="num">' + esc(r.label) + '</span></div>';
+      return '<div class="hbar compact" tabindex="0" data-tip="' + esc(r.name + ': ' + r.label) + '"><span class="name">' + esc(r.name) + '</span><div class="track"><div class="fill" style="width:' + w.toFixed(1) + '%;background:' + r.color + '"></div></div><span class="num">' + (r.labelHtml || esc(r.label)) + '</span></div>';
     }).join('');
     return '<div class="chart-row"><div class="axis-y"><span>' + esc(o.yTitle) + '</span></div><div class="chart-body">' + rows +
       '<div class="hbar compact"><span></span><div class="ticks top-rule"><span>0</span><span>' + esc(o.fmt(max / 2)) + '</span><span>' + esc(o.fmt(max)) + '</span></div><span></span></div>' +
@@ -878,7 +904,7 @@
     load: load, getPeriod: getPeriod, periodRange: periodRange, prevWord: prevWord, datesBetween: datesBetween, periodSelect: periodSelect, mins: mins, socialLinks: socialLinks, bindPeriod: bindPeriod,
     isAll: isAll, isDay: isDay, isToday: isToday, chartPeriod: chartPeriod, periodName: periodName, prevName: prevName, periodLabel: periodLabel, CAL: CAL, addDays: addDays,
     windowOf: windowOf, stats: stats, sum: sum, erOf: erOf, median: median, change: change, progress: progress,
-    hint: hint, setupHints: setupHints, aiSection: aiSection, aiGet: aiGet, aiList: aiList, fillAi: fillAi, aiKind: aiKind, aiPart: aiPart, aiNote: aiNote, fmtAiTime: fmtAiTime, header: header, footer: footer, sampleBanner: sampleBanner, analysisBox: analysisBox,
+    hint: hint, pendingDays: pendingDays, pendingChip: pendingChip, pendingNote: pendingNote, naChip: naChip, videoPending: videoPending, setupHints: setupHints, aiSection: aiSection, aiGet: aiGet, aiList: aiList, fillAi: fillAi, aiKind: aiKind, aiPart: aiPart, aiNote: aiNote, fmtAiTime: fmtAiTime, header: header, footer: footer, sampleBanner: sampleBanner, analysisBox: analysisBox,
     hbarChart: hbarChart, lineChart: lineChart, retentionChart: retentionChart, topNote: topNote, provided: provided, fmtDur: fmtDur, dailyBars: dailyBars, columnChart: columnChart, niceMax: niceMax,
     table: table, shortTitle: shortTitle, videoLink: videoLink, thumbBox: thumbBox, spark: spark, sparkDates: sparkDates, sparkLabel: sparkLabel, countUp: countUp, platIcon: platIcon, liveChip: liveChip, healthChips: healthChips, statChips: statChips, heroVideo: heroVideo
   };

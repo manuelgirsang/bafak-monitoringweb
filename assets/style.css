@@ -605,3 +605,7 @@ a.hero-media:hover .play { transform: scale(1.08); background: rgba(0,0,0,.7); }
 @media print{.pending{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 .kpi-pending{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;font-weight:600;color:#78350F;background:#FEF3C7;border:1px solid #FCD34D;border-radius:999px;padding:2px 4px 2px 10px;width:fit-content}
+.pending-note{margin:-2px 0 4px}
+.hbar .num .kpi-pending{margin-top:0;font-size:11px;white-space:nowrap}
+.kpi-pending.na{background:#F3F4F6;border-color:#D1D5DB;color:#374151}
+.table-scroll .kpi-pending,.data .kpi-pending{margin-top:0;font-size:11px;white-space:nowrap}

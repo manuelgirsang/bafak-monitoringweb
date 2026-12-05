@@ -93,7 +93,7 @@
     var s = f.s, out = [], isAll = B.isAll(period), cmp = prevName(period);
     var first = f.d.daily.length ? f.d.daily[0].date : null;
     var sum = B.isNum(s.views) ? 'Pada periode ini ' + f.name + ' mencatat <strong>' + B.compact(s.views) + ' view</strong>' :
-      (f.id === 'youtube' ? 'View harian ' + f.name + ' untuk periode ini belum tersedia karena data dari Google tertunda 1–2 hari' : '');
+      (f.id === 'youtube' ? 'View harian ' + f.name + ' untuk periode ini belum masuk (kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya)' : '');
     if (!isAll && B.isNum(s.viewsPrev)) sum += ', ' + chgTxt(s.views, s.viewsPrev) + ' dibanding ' + cmp + ' (' + B.compact(s.viewsPrev) + ')';
     if (B.isNum(s.wh)) sum += ', dengan ' + B.int(s.wh) + ' menit tonton';
     sum += (sum ? '. ' : '') + 'Jumlah ' + f.fw + ' saat ini ' + B.int(s.followers) + (B.isNum(s.net) ? ' (' + B.signed(s.net, B.int) + ' bersih pada periode ini' + (!isAll && B.isNum(s.netPrev) ? ', ' + cmp + ' ' + B.signed(s.netPrev, B.int) : '') + ')' : '') + '.';
@@ -172,8 +172,9 @@
 
   function limits(id) {
     return {
-      facebook: 'Facebook menggabungkan share dan komentar Reels dalam satu angka.',
-      youtube: 'Data YouTube Analytics tertunda 1–2 hari, jadi hari-hari terakhir bisa belum lengkap.'
+      facebook: 'Facebook menggabungkan share dan komentar Reels dalam satu angka. Kebijakan Facebook: data insight video (watch time, durasi tonton, retensi) baru dihitung 1–2 hari setelah video diunggah.',
+      youtube: 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya, jadi hari-hari terakhir bisa belum lengkap.',
+      tiktok: 'TikTok tidak memberikan data watch time, durasi tonton, dan retensi lewat akses API yang dipakai sekarang.'
     }[id] || '';
   }
 
@@ -192,7 +193,8 @@
     var withV = rows.filter(function (r) { return B.isNum(r.s.views); });
     var tot = withV.reduce(function (a, r) { return a + r.s.views; }, 0);
     var out = [];
-    if (tot) out.push('Total view semua platform <strong>' + B.compact(tot) + '</strong>. Porsi per platform: ' + withV.sort(function (a, b) { return b.s.views - a.s.views; }).map(function (r) { return r.name + ' ' + B.pct(r.s.views / tot * 100, 0); }).join(', ') + '.');
+    var pendR = rows.filter(function (r) { var pr = B.periodRange(period); return !B.isNum(r.s.views) && B.pendingDays(data.platforms[r.id], pr.start, pr.end).length; });
+    if (tot) out.push('Total view semua platform <strong>' + B.compact(tot) + '</strong>' + (pendR.length ? ' (belum termasuk ' + pendR.map(function (r) { return r.name; }).join(' dan ') + ' karena datanya belum dirilis)' : '') + '. Porsi per platform: ' + withV.sort(function (a, b) { return b.s.views - a.s.views; }).map(function (r) { return r.name + ' ' + B.pct(r.s.views / tot * 100, 0); }).join(', ') + '.');
     var fol = rows.filter(function (r) { return B.isNum(r.s.followers); }).map(function (r) { return r.name + ' ' + B.int(r.s.followers) + (B.isNum(r.s.net) ? ' (' + B.signed(r.s.net, B.int) + ')' : ''); });
     if (fol.length) out.push('Follower/subscriber saat ini: ' + fol.join(', ') + '.');
     var er = rows.filter(function (r) { return B.isNum(r.s.er); }).sort(function (a, b) { return b.s.er - a.s.er; });
