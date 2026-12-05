@@ -357,7 +357,7 @@
     if (!isNum(vCur) || !isNum(vPrev)) {
       var first = d.daily.length ? d.daily[0].date : null;
       var ytPend = !isNum(vCur) && d.platform === 'youtube';
-      return ytPend ? { reason: 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya.', pendPid: 'youtube' } :
+      return ytPend ? { reason: 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah diunggah.', pendPid: 'youtube' } :
         { reason: 'Belum ada data pembanding.', gone: !isToday(period) };
     }
     function ratio(cur, ref) { if (!isNum(cur) || !isNum(ref)) return 1; if (ref <= 0) return cur > 0 ? 1.5 : 1; return Math.min(cur / ref, 3); }

@@ -93,7 +93,7 @@
     var s = f.s, out = [], isAll = B.isAll(period), cmp = prevName(period);
     var first = f.d.daily.length ? f.d.daily[0].date : null;
     var sum = B.isNum(s.views) ? 'Pada periode ini ' + f.name + ' mencatat <strong>' + B.compact(s.views) + ' view</strong>' :
-      (f.id === 'youtube' ? 'View harian ' + f.name + ' untuk periode ini belum masuk (kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya)' : '');
+      (f.id === 'youtube' ? 'View harian ' + f.name + ' untuk periode ini belum masuk (kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah diunggah)' : '');
     if (!isAll && B.isNum(s.viewsPrev)) sum += ', ' + chgTxt(s.views, s.viewsPrev) + ' dibanding ' + cmp + ' (' + B.compact(s.viewsPrev) + ')';
     if (B.isNum(s.wh)) sum += ', dengan ' + B.int(s.wh) + ' menit tonton';
     sum += (sum ? '. ' : '') + 'Jumlah ' + f.fw + ' saat ini ' + B.int(s.followers) + (B.isNum(s.net) ? ' (' + B.signed(s.net, B.int) + ' bersih pada periode ini' + (!isAll && B.isNum(s.netPrev) ? ', ' + cmp + ' ' + B.signed(s.netPrev, B.int) : '') + ')' : '') + '.';
@@ -173,7 +173,7 @@
   function limits(id) {
     return {
       facebook: 'Facebook menggabungkan share dan komentar Reels dalam satu angka. Kebijakan Facebook: data insight video (watch time, durasi tonton, retensi) baru dihitung 1–2 hari setelah video diunggah.',
-      youtube: 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya, jadi hari-hari terakhir bisa belum lengkap.',
+      youtube: 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah diunggah, jadi hari-hari terakhir bisa belum lengkap.',
       tiktok: 'Kebijakan TikTok: watch time, durasi tonton, dan retensi tidak dibagikan lewat API (hanya ada di TikTok Studio).'
     }[id] || '';
   }

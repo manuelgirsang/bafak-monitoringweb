@@ -309,7 +309,7 @@
       out.push('<strong>View ' + (ch >= 0 ? 'naik ' : 'turun ') + B.dec(Math.abs(ch), 1) + '% dibanding ' + B.prevWord(period) + '</strong>, menjadi ' + B.compact(s.views) + ' view' + (B.isNum(s.wh) ? ' dengan ' + B.int(s.wh) + ' menit tonton.' : '.'));
     } else {
       var prA = B.periodRange(period);
-      if (!B.isNum(s.views) && B.pendingDays(d, prA.start, prA.end).length) out.push('<strong>View ' + esc(P.name) + ' untuk periode ini belum masuk.</strong> ' + (id === 'youtube' ? 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya.' : ''));
+      if (!B.isNum(s.views) && B.pendingDays(d, prA.start, prA.end).length) out.push('<strong>View ' + esc(P.name) + ' untuk periode ini belum masuk.</strong> ' + (id === 'youtube' ? 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah diunggah.' : ''));
       else if (B.isNum(s.views)) out.push('<strong>Total ' + B.compact(s.views) + ' view</strong> pada periode ini' + (B.isNum(s.wh) ? ', dengan ' + B.int(s.wh) + ' menit tonton.' : '.'));
     }
     var best = s.videos.slice().sort(function (a, b) { return b.views - a.views; })[0];

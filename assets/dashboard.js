@@ -186,7 +186,7 @@
     var noData = rows.filter(function (r) { return !B.isNum(r.s.views) && (r.id === 'youtube' || B.isToday(period)); });
     if (noData.length) {
       out.push('<strong>' + joinNames(noData) + ' belum punya data view ' + pn + '.</strong> ' +
-        (B.isToday(period) && noData.some(function (r) { return r.id === 'youtube'; }) ? 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah tanggalnya. ' : '') +
+        (B.isToday(period) && noData.some(function (r) { return r.id === 'youtube'; }) ? 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah diunggah. ' : '') +
         (noData.some(function (r) { return r.id !== 'youtube'; }) ? 'Untuk TikTok dan Facebook, view harian dihitung dari selisih total antar hari, sehingga baru muncul sehari setelah pencatatan dimulai.' : ''));
     }
 
