@@ -765,7 +765,7 @@
     if (!best) return '';
     var p = PLAT[best.pid] || {};
     var link = /^https:\/\//i.test(best.url || '') ? best.url : null;
-    var stats = [['view', compact(best.views)], ['like', compact(best.likes)], ['komentar', compact(best.comments)], ['engagement', pct(best.er)]]
+    var stats = [['view sejak diunggah', compact(best.views)], ['like', compact(best.likes)], ['komentar', compact(best.comments)], ['engagement', pct(best.er)]]
       .filter(function (x) { return x[1] !== '—'; })
       .map(function (x, i) { return '<span class="hero-stat' + (i === 0 ? ' main' : '') + '"><span class="num">' + esc(x[1]) + '</span><span class="lab">' + x[0] + '</span></span>'; }).join('');
     var thumb = thumbBox(best, true);

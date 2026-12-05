@@ -79,10 +79,13 @@
       rows.forEach(function (r) { var d = r.d.daily.filter(function (x) { return x.date <= dt && B.isNum(x.followers); }); if (d.length) { t += d[d.length - 1].followers; n++; } });
       return n === rows.length ? t : null;
     }), '#2F6B4F', B.sparkLabel('follower', sd));
+    // Platforms whose numbers for this period will still arrive (YouTube Analytics lag), named under the totals.
+    var pending = rows.filter(function (r) { return !B.isNum(r.s.views) && (r.id === 'youtube' || B.isToday(period)); });
+    var pendNote = pending.length ? '<span class="kpi-pending">Belum termasuk ' + esc(pending.map(function (r) { return r.name; }).join(' dan ')) + hint('kpiPending') + '</span>' : '';
     var kpiTiles = [
-      { label: 'Total view', hint: 'view', value: B.isNum(vT) ? B.compact(vT) : '—', delta: delta(vT, vP), spark: sparkV },
+      { label: 'Total view', hint: 'view', value: B.isNum(vT) ? B.compact(vT) : '—', delta: delta(vT, vP) + pendNote, spark: sparkV },
       { label: 'Total follower', hint: 'follower', value: B.isNum(fT) ? B.compact(fT) : '—', spark: sparkF, delta: '<span class="delta ' + B.deltaClass(nT) + '">' + (B.isNum(nT) ? B.signed(nT, B.int) + ' bersih ' + esc(periodName(period)) : 'belum ada data') + '</span>' },
-      { label: 'Engagement rate', hint: 'er', value: B.isNum(erT) ? B.pct(erT) : '—', delta: B.isNum(erT) && B.isNum(erP) ? '<span class="delta ' + B.deltaClass(erT - erP) + '">' + B.signed(erT - erP, function (n) { return B.dec(n, 1) + ' poin'; }) + ' vs ' + esc(B.prevWord(period)) + '</span>' : '<span class="delta flat">tanpa pembanding</span>' },
+      { label: 'Engagement rate', hint: 'er', value: B.isNum(erT) ? B.pct(erT) : '—', delta: B.isNum(erT) && B.isNum(erP) ? '<span class="delta ' + B.deltaClass(erT - erP) + '">' + B.signed(erT - erP, function (n) { return B.dec(n, 1) + ' poin'; }) + ' vs ' + esc(B.prevWord(period)) + '</span>' + pendNote : '<span class="delta flat">tanpa pembanding</span>' + pendNote },
       { label: 'Video diunggah', hint: 'posts', value: B.isNum(pT) ? B.int(pT) : '—', delta: delta(pT, ppT) }
     ];
     var kpiStrip = '<div class="kpis kpis-home">' + kpiTiles.map(function (k) {
