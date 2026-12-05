@@ -212,7 +212,7 @@
     var all = [];
     rows.forEach(function (r) { r.s.videos.forEach(function (v) { if (B.isNum(v.views)) all.push({ v: v, name: r.name }); }); });
     all.sort(function (a, b) { return b.v.views - a.v.views; });
-    if (all.length) out.push('<strong>Video terbaik yang diunggah ' + pn + ':</strong> "' + esc(all[0].v.title) + '" di ' + esc(all[0].name) + ' dengan ' + B.compact(all[0].v.views) + ' view.');
+    if (all.length) out.push('<strong>Video terbaik yang diunggah ' + pn + ':</strong> "' + esc(all[0].v.title) + '" di ' + esc(all[0].name) + ' dengan ' + B.compact(all[0].v.views) + ' view sejak diunggah.');
     else out.push('<strong>Belum ada video baru yang diunggah ' + pn + '.</strong>');
     return out;
   }
