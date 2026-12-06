@@ -1,20 +1,20 @@
 {
- "generatedAt": "2026-12-05T23:46:54+07:00",
+ "generatedAt": "2026-12-06T08:46:44+07:00",
  "window": {
   "label": "Desember 2026",
   "start": "2026-12-01",
-  "end": "2026-12-05"
+  "end": "2026-12-06"
  },
  "home": {
   "analisa": [
-   "Dari 1 sampai 5 Desember BaFak mengunggah 10 video di setiap platform, tepat dua video per hari. Video Desember sudah mengumpulkan 10.832 view di YouTube, 1.779 view di TikTok dan 223 view di Facebook.",
-   "Dalam lima hari, 10 video Desember di YouTube sudah melampaui 9 video November yang total meraih 8.975 view. Di TikTok, video Desember (1.779 view) juga sudah melewati video November (1.204 view).",
-   "Tema terkuat bulan ini adalah kebiasaan khas Indonesia (mudik, masuk angin), keajaiban alam (danau berubah warna, laut terumbu karang) dan, sejak 5 Desember, sejarah perjuangan yang langsung diterima baik."
+   "Dari 1 sampai 6 Desember BaFak sudah mengunggah 10 video di setiap platform, dua video per hari sampai 5 Desember. Video Desember mengumpulkan 11.076 view di YouTube, 1.806 view di TikTok dan 227 view di Facebook.",
+   "YouTube masih membawa sebagian besar view: 10 video Desember di YouTube sudah lebih banyak view daripada 9 video November (8.975 view). Delapan dari 10 video Desember di YouTube sudah melewati 1.000 view.",
+   "Tema terkuat bulan ini adalah kebiasaan khas Indonesia (mudik, masuk angin), keajaiban alam (danau berubah warna, laut terumbu karang) dan sejarah perjuangan (Surabaya, Garuda) yang sejak 5 Desember langsung diterima baik."
   ],
   "saran": [
-   "Tetapkan tiga pilar konten: kebiasaan unik Indonesia, keajaiban alam Indonesia dan sejarah perjuangan, agar penonton tahu apa yang bisa ditunggu.",
-   "Jaga ritme dua video per hari dengan jeda beberapa jam di antaranya, agar video pertama sempat didorong algoritma sebelum video kedua tayang.",
-   "Fokuskan distribusi Facebook pada grup bertema fakta dan sejarah, karena 189 dari 223 view video Desember di Facebook datang dari satu video."
+   "Tetapkan tiga pilar konten: kebiasaan unik Indonesia, keajaiban alam Indonesia dan sejarah perjuangan, lalu gilir ketiganya setiap hari.",
+   "Jaga ritme dua video per hari dengan jeda beberapa jam, karena sejak ritme ini berjalan view harian YouTube naik dari sekitar 2.000 menjadi di atas 2.600.",
+   "Dorong Facebook lewat grup bertema fakta dan sejarah, karena 192 dari 227 view video Desember di Facebook datang dari satu video."
   ],
   "ide": [
    "\"Bung Tomo: Pidato yang Membakar Semangat Surabaya?!\" untuk memperkuat pilar sejarah perjuangan.",
@@ -23,45 +23,47 @@
  },
  "youtube": {
   "analisa": [
-   "Data harian 1 sampai 2 Desember mencatat 5.533 view, 1.546 menit watch time, 48 like dan 11 subscriber baru, sehingga subscriber naik dari 23 menjadi 34.",
-   "Video Desember terbaik adalah \"Mudik Terbesar Ada di Indonesia\" dengan 1.477 view. Delapan dari 10 video Desember sudah melewati 1.000 view, termasuk dua video sejarah 5 Desember (Garuda 1.083 dan Surabaya 876 view di hari pertama).",
+   "Data harian 1 sampai 3 Desember mencatat 8.143 view, 2.218 menit watch time, 64 like dan 13 subscriber baru (1 berhenti), sehingga subscriber naik dari 22 menjadi 34.",
+   "Video Desember terbaik adalah \"Mudik Terbesar Ada di Indonesia\" dengan 1.479 view, disusul \"Masuk Angin Cuma Ada di Indonesia?!\" (1.299 view) dan \"Danau Bisa Berubah Warna\" (1.282 view). Dua video sejarah 5 Desember sudah di 1.118 (Surabaya) dan 1.083 view (Garuda).",
    "Video terlemah bulan ini adalah \"Kenapa Orang Indonesia Suka Pedas?!\" dengan 30 view, padahal topik yang sama meraih 165 view di TikTok dengan judul \"Cabai bukan asli Indonesia?!\"."
   ],
   "saran": [
    "Pakai pola judul \"[hal sehari-hari] + Cuma/Terbesar di Indonesia?!\" untuk topik kebiasaan, dan pola \"X VS Y! MENANG?!\" untuk topik sejarah.",
    "Unggah ulang topik cabai dengan judul \"Cabai Ternyata Bukan Asli Indonesia?!\", karena sudut ini berhasil di TikTok.",
-   "Letakkan ajakan subscribe di tengah video sebelum penonton mulai pergi, karena rata-rata video ditonton sekitar 25 detik dari 60 detik."
+   "Letakkan ajakan subscribe sebelum detik 30, karena rata-rata retensi YouTube BaFak 68% di detik 10 dan 43% di detik 30."
   ],
   "ide": [
-   "\"Kerokan Benar-Benar Mengeluarkan Angin?!\" sebagai lanjutan video masuk angin.",
-   "\"Bung Tomo: Pidato yang Membakar Semangat Surabaya?!\" sebagai lanjutan video sejarah."
+   "\"Bung Tomo VS Mallaby: Siapa yang Menyulut Pertempuran Surabaya?!\" memakai pola judul VS yang sedang naik.",
+   "\"Lebaran Ketupat Cuma Ada di Indonesia?!\" untuk melanjutkan tema kebiasaan yang paling banyak ditonton."
   ]
  },
  "tiktok": {
   "analisa": [
-   "Sejak 4 Desember follower TikTok naik dari 20 menjadi 22 dan total view dari 2.571 menjadi 2.983.",
-   "10 video Desember meraih 1.779 view, 63 like dan 8 komentar. Tiga video teratas akun semuanya dari Desember: laut terumbu karang (277 view), danau berubah warna (227 view) dan Garuda (192 view).",
-   "Video Desember terlemah adalah Surabaya (126 view, baru satu hari) dan masuk angin (147 view), sedangkan video mudik memegang komentar terbanyak (4)."
+   "10 video TikTok Desember sudah meraih 1.806 view, melampaui 9 video November (1.204 view). Follower TikTok kini 22.",
+   "Video Desember terbaik adalah laut terumbu karang (280 view, 12 like), danau berubah warna (228 view, 10 like) dan Garuda (192 view). Video Desember yang paling sedikit view adalah masuk angin dan Surabaya, masing-masing 147 view.",
+   "Video mudik mendapat komentar terbanyak di TikTok bulan ini dengan 4 komentar, sedangkan video hewan bertiga jantung dan \"nanti = tidak\" masing-masing mendapat 8 like."
   ],
   "saran": [
-   "Utamakan keajaiban alam Indonesia di TikTok, karena dua video alam menempati peringkat 1 dan 2 akun.",
-   "Tulis caption sebagai pertanyaan yang memancing jawaban, seperti di video mudik yang mendapat 4 komentar."
+   "Utamakan topik keajaiban alam Indonesia di TikTok, karena dua video teratas bulan ini sama-sama bertema alam.",
+   "Akhiri video kebiasaan dengan pertanyaan pengalaman penonton seperti di video mudik, karena format ini paling banyak memancing komentar.",
+   "Pertahankan dua unggahan per hari agar setiap hari ada video baru yang didorong ke halaman For You."
   ],
   "ide": [
-   "\"Pantai Pink Cuma Ada di 7 Tempat di Dunia, Salah Satunya Indonesia?!\" untuk melanjutkan pilar keajaiban alam."
+   "\"Pulau Komodo Bukan Satu-Satunya Rumah Komodo?!\" untuk menggabungkan tema alam dan hewan unik.",
+   "\"Kenapa Orang Indonesia Selalu Bilang 'Otw' padahal Belum Berangkat?!\" sebagai lanjutan video \"nanti = tidak\"."
   ]
  },
  "facebook": {
   "analisa": [
-   "10 Reels Desember di Facebook meraih 223 view, dan total akun kini 232 view.",
-   "Hampir semua view datang dari satu Reels, \"Ada danau di Indonesia yang bisa ganti warna sendiri!\", dengan 189 view dan 18 menit watch time; Reels lain di bawah 30 view."
+   "10 Reels Facebook Desember meraih 227 view, dan 192 di antaranya dari video danau berubah warna. Reels lain bulan ini berada di 0 sampai 28 view.",
+   "Total watch time Reels Facebook sejauh ini 20 menit dengan rata-rata tonton sekitar 5 detik per tayangan."
   ],
   "saran": [
-   "Ulangi resep video danau di Facebook: keajaiban alam Indonesia yang bisa dibuktikan dengan gambar, dibuka dengan visual paling mencolok.",
-   "Bagikan setiap Reels ke grup Facebook bertema wisata, sejarah dan fakta Indonesia pada hari unggah."
+   "Uji ulang judul dan cover Reels: pakai teks besar berisi pertanyaan di cover seperti video danau, karena video itu satu-satunya yang menyebar.",
+   "Bagikan setiap Reels baru ke grup Facebook bertema fakta, alam dan sejarah Indonesia di hari unggahnya."
   ],
   "ide": [
-   "\"Gunung Api Biru di Ijen, Satu dari Sedikit di Dunia?!\" sebagai Reels keajaiban alam berikutnya."
+   "\"Danau Kelimutu Pernah Berwarna Merah Darah?!\" untuk memanfaatkan satu-satunya topik yang menyebar di Facebook."
   ]
  }
 }
