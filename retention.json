@@ -1,837 +1,968 @@
 {
- "generatedAt": "2026-12-06T18:55:00+07:00",
+ "generatedAt": "2026-12-08T18:03:00+07:00",
  "videos": {
   "youtube:IzNbYacKMYs": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.602 view (6 hari tayang, peringkat 1 dari 21 video YouTube), watch time 414 menit, 7 subscriber baru, 14 like, 1 komentar dan 1 share.",
-    "Retensi: 104% di detik 0,5, 100% di detik 5, 61% di detik 10, 46% di detik 20, 40% di detik 30, 31% di detik 45, dan 6% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 7 sampai 10 (turun 28 poin). Rata-rata ditonton 25 detik dari 60 detik (43% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih lemah di detik 10 dan lebih lemah di detik 30."
+    "Performa: 1.606 view (online 8 hari, peringkat 2 dari 24 video YouTube), watch time 420 menit, 7 subscriber baru, 15 like, 1 komentar dan 1 share.",
+    "Retensi penonton: 104,5% di 0,5 detik, 99,8% di 5 detik, 61,7% di 10 detik, 45,7% di 20 detik, 40,5% di 30 detik, 31% di 45 detik dan 6% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 38 poin).",
+    "Rata-rata ditonton 25 detik (43,1% dari durasi 60 detik). Retensi 10 detik (61,7%) di bawah rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (40,5%) di bawah rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 7 sampai 10 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, tampilkan angka 718 bahasa daerah di layar sejak awal.",
-    "Pakai pola \"Indonesia punya [angka] [hal]?!\" lagi, karena video ini memberi subscriber baru terbanyak di YouTube."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Bahasa daerahmu apa?\") ke tengah video, karena hanya 6% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Bahasa Daerah yang Cuma Dipakai Satu Desa?!\" untuk melanjutkan tema bahasa."
+    "\"Bahasa Daerah yang Hampir Punah di Indonesia?!\" karena topik bahasa paling banyak menambah subscriber."
    ]
   },
   "youtube:tkO5-RRyIPQ": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.481 view (4 hari tayang, peringkat 2 dari 21 video YouTube), watch time 485 menit, 2 subscriber baru, 10 like, 0 komentar dan 0 share.",
-    "Retensi: 114% di detik 0,5, 106% di detik 5, 66% di detik 10, 52% di detik 20, 43% di detik 30, 31% di detik 45, dan 15% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 7 sampai 10 (turun 28 poin). Rata-rata ditonton 28 detik dari 60 detik (47,9% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini setara di detik 10 dan setara di detik 30."
+    "Performa: 1.484 view (online 6 hari, peringkat 3 dari 24 video YouTube), watch time 506 menit, 2 subscriber baru, 10 like, 0 komentar dan 0 share.",
+    "Retensi penonton: 115,1% di 0,5 detik, 107,1% di 5 detik, 67,1% di 10 detik, 53,4% di 20 detik, 43,9% di 30 detik, 31,3% di 45 detik dan 16% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 40 poin).",
+    "Rata-rata ditonton 29 detik (48,6% dari durasi 60 detik). Retensi 10 detik (67,1%) di bawah rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (43,9%) di atas rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 7 sampai 10 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, buka dengan angka jumlah pemudik dan gambar kemacetan.",
-    "Pakai pola judul \"[hal khas] + TERBESAR ADA DI INDONESIA\" lagi, karena video ini masuk tiga besar view YouTube."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Pertahankan alur cerita di bagian tengah dan tutup dengan pertanyaan \"Kamu mudik ke mana tahun ini?\" agar penonton yang bertahan sampai akhir ikut berkomentar."
    ],
    "ide": [
-    "\"Kenapa Macet Mudik Bisa Sampai Belasan Jam?!\" sebagai lanjutan langsung."
+    "\"Kenapa Orang Indonesia Wajib Pulang Kampung?!\" untuk melanjutkan tema budaya yang ditonton paling lama."
    ]
   },
   "youtube:ZR7UB14iJNI": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.373 view (7 hari tayang, peringkat 3 dari 21 video YouTube), watch time 321 menit, 2 subscriber baru, 11 like, 1 komentar dan 0 share.",
-    "Retensi: 109% di detik 0,5, 103% di detik 5, 60% di detik 10, 46% di detik 20, 36% di detik 30, 26% di detik 45, dan 11% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 6 sampai 9 (turun 29 poin). Rata-rata ditonton 24 detik dari 59 detik (42,2% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih lemah di detik 10 dan lebih lemah di detik 30."
+    "Performa: 1.375 view (online 9 hari, peringkat 4 dari 24 video YouTube), watch time 321 menit, 2 subscriber baru, 11 like, 1 komentar dan 0 share.",
+    "Retensi penonton: 109,1% di 0,5 detik, 102,8% di 5 detik, 59,9% di 10 detik, 45,8% di 20 detik, 35,9% di 30 detik, 26,4% di 45 detik dan 10,9% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 43 poin).",
+    "Rata-rata ditonton 24 detik (42,2% dari durasi 59 detik). Retensi 10 detik (59,9%) di bawah rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (35,9%) di bawah rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 6 sampai 9 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, buka dengan adegan makan bakso lalu kalimat \"belum makan\".",
-    "Tutup video dengan pertanyaan \"Kamu juga begitu?\", karena topik kebiasaan makan mudah memancing komentar."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Kamu juga merasa belum makan kalau belum makan nasi?\") ke tengah video, karena hanya 10,9% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Kenapa Orang Indonesia Makan Pakai Tangan Lebih Enak?!\" untuk melanjutkan tema kebiasaan makan."
+    "\"Kenapa Orang Indonesia Makan Nasi Tiga Kali Sehari?!\" untuk melanjutkan topik kebiasaan makan."
    ]
   },
   "youtube:Bgi3xa7q2c0": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.351 view (7 hari tayang, peringkat 4 dari 21 video YouTube), watch time 376 menit, 1 subscriber baru, 13 like, 0 komentar dan 1 share.",
-    "Retensi: 108% di detik 0,5, 101% di detik 5, 78% di detik 10, 67% di detik 20, 59% di detik 30, 46% di detik 45, dan 12% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 4 sampai 7 (turun 21 poin). Rata-rata ditonton 34 detik dari 60 detik (57,3% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih kuat di detik 10 dan lebih kuat di detik 30."
+    "Performa: 1.352 view (online 9 hari, peringkat 5 dari 24 video YouTube), watch time 376 menit, 1 subscriber baru, 13 like, 0 komentar dan 1 share.",
+    "Retensi penonton: 108,3% di 0,5 detik, 100,7% di 5 detik, 77,6% di 10 detik, 66,8% di 20 detik, 59% di 30 detik, 46,1% di 45 detik dan 12,4% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 4–9 (turun 27 poin).",
+    "Rata-rata ditonton 34 detik (57,3% dari durasi 60 detik). Retensi 10 detik (77,6%) di atas rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (59%) di atas rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 4 sampai 7 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, buka dengan pertanyaan \"Mi instan ada lilinnya?!\" dan close-up mi.",
-    "Buat lebih banyak video bergaya \"mitos atau fakta\" seperti ini, karena video ini punya retensi detik 30 tertinggi di YouTube dan share terbanyak di TikTok."
+    "Penonton paling banyak pergi di detik 4–9, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 4, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Pertahankan alur cerita di bagian tengah dan tutup dengan pertanyaan \"Mitos makanan apa yang kamu percaya dulu?\" agar penonton yang bertahan sampai akhir ikut berkomentar."
    ],
    "ide": [
-    "\"Minum Air Es Bikin Gemuk, Mitos atau Fakta?!\" untuk melanjutkan format mitos makanan."
+    "\"Makan Mi Instan Mentah Bahaya Nggak Sih?!\" untuk melanjutkan seri mitos makanan yang ditonton paling lama."
    ]
   },
   "youtube:0Hl5NIIvXrI": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.300 view (5 hari tayang, peringkat 5 dari 21 video YouTube), watch time 326 menit, 3 subscriber baru, 15 like, 0 komentar dan 1 share.",
-    "Retensi: 104% di detik 0,5, 100% di detik 5, 62% di detik 10, 48% di detik 20, 45% di detik 30, 24% di detik 45, dan 7% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 5 sampai 8 (turun 33 poin). Rata-rata ditonton 25 detik dari 60 detik (42,3% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih lemah di detik 10 dan setara di detik 30."
+    "Performa: 1.306 view (online 7 hari, peringkat 6 dari 24 video YouTube), watch time 327 menit, 3 subscriber baru, 16 like, 0 komentar dan 1 share.",
+    "Retensi penonton: 104,4% di 0,5 detik, 100,3% di 5 detik, 61,5% di 10 detik, 47,7% di 20 detik, 44,8% di 30 detik, 23,8% di 45 detik dan 7% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 4–9 (turun 39 poin).",
+    "Rata-rata ditonton 25 detik (42,3% dari durasi 60 detik). Retensi 10 detik (61,5%) di bawah rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (44,8%) di atas rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 5 sampai 8 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, buka dengan gambar kerokan di punggung.",
-    "Tutup video dengan pertanyaan \"Kamu tim kerokan atau tim minyak angin?\" agar penonton berkomentar."
+    "Penonton paling banyak pergi di detik 4–9, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 4, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Kamu tim kerokan atau tim minyak angin?\") ke tengah video, karena hanya 7% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Kerokan Itu Bahaya atau Bermanfaat?!\" sebagai lanjutan langsung."
+    "\"Kerokan Itu Bahaya atau Bermanfaat?!\" sebagai lanjutan langsung dari mitos masuk angin."
    ]
   },
   "youtube:0LUK4IbMfWc": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.208 view (6 hari tayang, peringkat 9 dari 21 video YouTube), watch time 375 menit, 0 subscriber baru, 12 like, 1 komentar dan 0 share.",
-    "Retensi: 109% di detik 0,5, 105% di detik 5, 72% di detik 10, 58% di detik 20, 51% di detik 30, 39% di detik 45, dan 13% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 6 sampai 9 (turun 24 poin). Rata-rata ditonton 30 detik dari 59 detik (51,9% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih kuat di detik 10 dan lebih kuat di detik 30."
+    "Performa: 1.211 view (online 8 hari, peringkat 12 dari 24 video YouTube), watch time 375 menit, 0 subscriber baru, 12 like, 1 komentar dan 0 share.",
+    "Retensi penonton: 109,4% di 0,5 detik, 105,2% di 5 detik, 72,1% di 10 detik, 58,3% di 20 detik, 51% di 30 detik, 39,2% di 45 detik dan 12,5% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 33 poin).",
+    "Rata-rata ditonton 30 detik (51,9% dari durasi 59 detik). Retensi 10 detik (72,1%) di atas rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (51%) di atas rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 6 sampai 9 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, buka dengan angka peringkat dunia dan berapa tahun berturut-turut.",
-    "Tambahkan contoh nyata (misalnya tradisi berbagi saat Ramadan) di bagian tengah video, karena video ini menahan penonton lebih lama dari rata-rata."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Pertahankan alur cerita di bagian tengah dan tutup dengan pertanyaan \"Kapan terakhir kamu membantu orang asing?\" agar penonton yang bertahan sampai akhir ikut berkomentar."
    ],
    "ide": [
-    "\"Tradisi Gotong Royong yang Cuma Ada di Indonesia?!\" untuk melanjutkan tema kebanggaan Indonesia."
+    "\"Kenapa Orang Indonesia Suka Gotong Royong?!\" untuk melanjutkan tema kebanggaan budaya."
    ]
   },
   "youtube:Cvg0PAM9ZlM": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 979 view (11 hari tayang, peringkat 15 dari 21 video YouTube), watch time 165 menit, 6 subscriber baru, 5 like, 1 komentar dan 1 share.",
-    "Retensi: 112% di detik 0,5, 105% di detik 5, 65% di detik 10, 48% di detik 20, 43% di detik 30, 34% di detik 45, dan 13% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 5 sampai 8 (turun 29 poin). Rata-rata ditonton 26 detik dari 57 detik (45,8% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih lemah di detik 10 dan setara di detik 30."
+    "Performa: 980 view (online 13 hari, peringkat 18 dari 24 video YouTube), watch time 165 menit, 6 subscriber baru, 5 like, 1 komentar dan 1 share.",
+    "Retensi penonton: 111,5% di 0,5 detik, 105,1% di 5 detik, 64,8% di 10 detik, 48,3% di 20 detik, 42,6% di 30 detik, 34% di 45 detik dan 13,4% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 4–9 (turun 41 poin).",
+    "Rata-rata ditonton 26 detik (45,8% dari durasi 57 detik). Retensi 10 detik (64,8%) di bawah rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (42,6%) di atas rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 5 sampai 8 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, tampilkan angka 17.380 di layar sejak detik pertama.",
-    "Pakai lagi pola angka besar di judul, karena video ini memberi subscriber baru terbanyak kedua di YouTube."
+    "Penonton paling banyak pergi di detik 4–9, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 4, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Pertahankan alur cerita di bagian tengah dan tutup dengan pertanyaan \"Pulau mana yang paling ingin kamu kunjungi?\" agar penonton yang bertahan sampai akhir ikut berkomentar."
    ],
    "ide": [
-    "\"Pulau di Indonesia yang Belum Punya Nama?!\" sebagai lanjutan langsung."
+    "\"Pulau Terkecil di Indonesia yang Ada Penghuninya?!\" untuk melanjutkan tema geografi Indonesia."
    ]
   },
   "youtube:-3xaH5kFd_k": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 818 view (9 hari tayang, peringkat 16 dari 21 video YouTube), watch time 187 menit, 0 subscriber baru, 9 like, 0 komentar dan 0 share.",
-    "Retensi: 110% di detik 0,5, 106% di detik 5, 81% di detik 10, 72% di detik 20, 63% di detik 30, 36% di detik 45, dan 12% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 5 sampai 8 (turun 21 poin). Rata-rata ditonton 33 detik dari 59 detik (56,9% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih kuat di detik 10 dan lebih kuat di detik 30."
+    "Performa: 819 view (online 11 hari, peringkat 20 dari 24 video YouTube), watch time 187 menit, 0 subscriber baru, 9 like, 0 komentar dan 0 share.",
+    "Retensi penonton: 110,3% di 0,5 detik, 106,1% di 5 detik, 80,7% di 10 detik, 72,4% di 20 detik, 62,9% di 30 detik, 35,7% di 45 detik dan 12,1% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 4–9 (turun 27 poin).",
+    "Rata-rata ditonton 33 detik (56,9% dari durasi 59 detik). Retensi 10 detik (80,7%) di atas rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (62,9%) di atas rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 5 sampai 8 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, buka dengan pertanyaan langsung \"Habis makan langsung mandi, bahaya?\".",
-    "Pakai judul huruf kapital dengan tanda \"?!\" seperti video Desember, karena judul gaya ini rata-rata meraih view lebih tinggi."
+    "Penonton paling banyak pergi di detik 4–9, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 4, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Pertahankan alur cerita di bagian tengah dan tutup dengan pertanyaan \"Kamu pernah dilarang mandi habis makan?\" agar penonton yang bertahan sampai akhir ikut berkomentar."
    ],
    "ide": [
-    "\"Tidur Habis Makan Bikin Gemuk, Mitos atau Fakta?!\" untuk melanjutkan format mitos kesehatan."
+    "\"Berenang Habis Makan Bikin Kram, Fakta atau Mitos?!\" untuk melanjutkan mitos sehari-hari dengan retensi tinggi."
    ]
   },
   "youtube:3U_a6QVhFF8": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 713 view (9 hari tayang, peringkat 17 dari 21 video YouTube), watch time 99 menit, 0 subscriber baru, 3 like, 0 komentar dan 0 share.",
-    "Retensi: 106% di detik 0,5, 100% di detik 5, 73% di detik 10, 48% di detik 20, 36% di detik 30, 22% di detik 45, dan 6% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 4 sampai 7 (turun 22 poin). Rata-rata ditonton 24 detik dari 60 detik (40,3% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih kuat di detik 10 dan lebih lemah di detik 30."
+    "Performa: 714 view (online 11 hari, peringkat 21 dari 24 video YouTube), watch time 99 menit, 0 subscriber baru, 3 like, 0 komentar dan 0 share.",
+    "Retensi penonton: 106,2% di 0,5 detik, 99,5% di 5 detik, 73,2% di 10 detik, 47,7% di 20 detik, 36,4% di 30 detik, 21,5% di 45 detik dan 6,2% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 4–9 (turun 29 poin).",
+    "Rata-rata ditonton 24 detik (40,3% dari durasi 60 detik). Retensi 10 detik (73,2%) di atas rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (36,4%) di bawah rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 4 sampai 7 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, tampilkan komodo dan tulisan \"TANPA JANTAN\" sejak awal.",
-    "Tambahkan kata \"Indonesia\" di judul, karena judul yang menyebut Indonesia mendominasi video teratas BaFak."
+    "Penonton paling banyak pergi di detik 4–9, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 4, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Hewan Indonesia apa yang ingin kamu bahas?\") ke tengah video, karena hanya 6,2% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Komodo Cuma Ada di Indonesia, Kenapa?!\" untuk mengaitkan hewan unik dengan Indonesia."
+    "\"Komodo Bisa Berenang ke Pulau Lain?!\" untuk melanjutkan fakta hewan khas Indonesia."
    ]
   },
   "youtube:vRm0Mlh4v3s": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 574 view (8 hari tayang, peringkat 18 dari 21 video YouTube), watch time 113 menit, 1 subscriber baru, 4 like, 2 komentar dan 0 share.",
-    "Retensi: 108% di detik 0,5, 101% di detik 5, 70% di detik 10, 51% di detik 20, 44% di detik 30, 26% di detik 45, dan 8% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 5 sampai 8 (turun 21 poin). Rata-rata ditonton 26 detik dari 61 detik (44,2% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini setara di detik 10 dan setara di detik 30."
+    "Performa: 575 view (online 10 hari, peringkat 22 dari 24 video YouTube), watch time 113 menit, 1 subscriber baru, 4 like, 2 komentar dan 0 share.",
+    "Retensi penonton: 108% di 0,5 detik, 101,2% di 5 detik, 70,5% di 10 detik, 50,8% di 20 detik, 43,7% di 30 detik, 25,6% di 45 detik dan 7,5% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 31 poin).",
+    "Rata-rata ditonton 26 detik (44,2% dari durasi 61 detik). Retensi 10 detik (70,5%) di atas rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (43,7%) di atas rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 5 sampai 8 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, ajak penonton langsung mencoba menahan menguap di detik pertama.",
-    "Pakai lagi ajakan interaktif \"coba tahan...\" di awal, karena format ini memancing share di TikTok."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Kamu ikut menguap waktu nonton ini?\") ke tengah video, karena hanya 7,5% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Kenapa Kita Merinding Saat Dengar Lagu?!\" untuk tema tubuh manusia yang interaktif."
+    "\"Kenapa Kita Bersin Kalau Lihat Matahari?!\" untuk melanjutkan fakta tubuh yang bisa langsung dicoba."
    ]
   },
   "youtube:yVXmFpU69Xw": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 359 view (10 hari tayang, peringkat 19 dari 21 video YouTube), watch time 72 menit, 2 subscriber baru, 3 like, 0 komentar dan 0 share.",
-    "Retensi: 106% di detik 0,5, 98% di detik 5, 74% di detik 10, 49% di detik 20, 32% di detik 30, 18% di detik 45, dan 8% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 4 sampai 7 (turun 21 poin). Rata-rata ditonton 24 detik dari 59 detik (40,7% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih kuat di detik 10 dan lebih lemah di detik 30."
+    "Performa: 360 view (online 12 hari, peringkat 23 dari 24 video YouTube), watch time 72 menit, 2 subscriber baru, 3 like, 0 komentar dan 0 share.",
+    "Retensi penonton: 105,9% di 0,5 detik, 98,3% di 5 detik, 74,1% di 10 detik, 48,5% di 20 detik, 32,2% di 30 detik, 18,3% di 45 detik dan 7,8% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 4–9 (turun 25 poin).",
+    "Rata-rata ditonton 24 detik (40,7% dari durasi 59 detik). Retensi 10 detik (74,1%) di atas rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (32,2%) di bawah rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 4 sampai 7 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, buka dengan jam di layar HP yang menunjukkan jam 2 pagi.",
-    "Pakai judul huruf kapital dengan sudut Indonesia, misalnya \"ORANG INDONESIA PALING LAMA MAIN HP?!\", agar topik ini terasa lebih dekat."
+    "Penonton paling banyak pergi di detik 4–9, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 4, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Kamu biasanya tidur jam berapa?\") ke tengah video, karena hanya 7,8% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Orang Indonesia Paling Lama Main HP di Dunia?!\" untuk mengaitkan topik kebiasaan dengan Indonesia."
+    "\"Tidur Siang Bikin Pintar atau Malah Lemas?!\" untuk melanjutkan tema kebiasaan tidur."
    ]
   },
   "youtube:mmqBoYLovhU": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.040 view (2 hari tayang, peringkat 14 dari 21 video YouTube), 4 like dan 2 komentar.",
-    "Rasio like-nya 0,4% dari view. Topik yang sama meraih 155 view di TikTok dan 1 view di Facebook."
+    "Performa: 1.049 view (online 4 hari, peringkat 17 dari 24 video YouTube), watch time 273 menit, 2 subscriber baru, 5 like, 2 komentar dan 0 share.",
+    "Retensi penonton: 104,5% di 0,5 detik, 101,2% di 5 detik, 58,9% di 10 detik, 39,5% di 20 detik, 33,1% di 30 detik, 29,2% di 45 detik dan 6,9% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 42 poin).",
+    "Rata-rata ditonton 23 detik (39,9% dari durasi 60 detik). Retensi 10 detik (58,9%) di bawah rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (33,1%) di bawah rata-rata 42,4%."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, perdengarkan potongan lagu \"smong\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Tulis kata kunci \"smong\" dan \"Simeulue\" di judul atau caption, supaya penonton yang mencari kisah ini menemukannya."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Di daerahmu ada cerita leluhur seperti smong?\") ke tengah video, karena hanya 6,9% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Tradisi Leluhur Indonesia yang Terbukti Ilmiah?!\" untuk melanjutkan tema kearifan lokal."
+    "\"Kearifan Lokal yang Ternyata Terbukti Secara Ilmiah?!\" karena kisah kearifan lokal mudah dikaitkan dengan sains."
    ]
   },
   "youtube:0ZhahpDR6uo": {
-   "generatedAt": "2026-12-06T08:46:44+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.234 view (2 hari tayang, peringkat 9 dari 19 video YouTube), watch time 306 menit, 2 subscriber baru, 7 like, 4 komentar dan 2 share. Ini video dengan komentar terbanyak di kanal.",
-    "Retensi: 119% di detik 0,5, 111% di detik 5, 74% di detik 10, 61% di detik 20, 50% di detik 30, 43% di detik 45, dan 22% di 3 detik terakhir. Angka di atas 100% di awal berarti pembuka diputar ulang. Penurunan paling tajam terjadi di detik 6 sampai 9 (turun 30 poin). Rata-rata ditonton 32 detik dari 58 detik (56,2% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih kuat di detik 10 dan jauh lebih kuat di detik 30."
+    "Performa: 1.268 view (online 4 hari, peringkat 10 dari 24 video YouTube), watch time 316 menit, 2 subscriber baru, 9 like, 4 komentar dan 2 share.",
+    "Retensi penonton: 118,7% di 0,5 detik, 111,8% di 5 detik, 72% di 10 detik, 59,6% di 20 detik, 49,3% di 30 detik, 42,6% di 45 detik dan 21,2% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 40 poin).",
+    "Rata-rata ditonton 32 detik (55,3% dari durasi 58 detik). Retensi 10 detik (72%) di atas rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (49,3%) di atas rata-rata 42,4%."
    ],
    "saran": [
-    "Pertahankan pembuka bergaya video ini (pemandangan bawah laut plus klaim \"paling kaya di dunia\"), lalu isi detik 6 sampai 9 dengan angka kunci seperti jumlah jenis karang agar penonton tidak pergi di bagian itu.",
-    "Tambahkan ajakan subscribe di sekitar detik 30, saat setengah penonton masih menonton, dan sematkan komentar berisi pertanyaan lanjutan untuk menjaga diskusi."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Pertahankan alur cerita di bagian tengah dan tutup dengan pertanyaan \"Kamu sudah pernah ke Raja Ampat?\" agar penonton yang bertahan sampai akhir ikut berkomentar."
    ],
    "ide": [
-    "\"Raja Ampat Punya Ikan yang Bisa Berjalan?!\" untuk melanjutkan tema kekayaan laut Indonesia yang paling banyak dikomentari."
+    "\"Ikan yang Cuma Ada di Laut Indonesia?!\" untuk melanjutkan tema laut Indonesia yang kuat."
    ]
   },
   "youtube:ERYc_CVZfj8": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.283 view (3 hari tayang, peringkat 6 dari 21 video YouTube), watch time 336 menit, 0 subscriber baru, 13 like, 0 komentar dan 0 share.",
-    "Retensi: 105% di detik 0,5, 100% di detik 5, 60% di detik 10, 43% di detik 20, 39% di detik 30, 27% di detik 45, dan 8% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 6 sampai 9 (turun 29 poin). Rata-rata ditonton 24 detik dari 58 detik (41,9% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih lemah di detik 10 dan lebih lemah di detik 30."
+    "Performa: 1.290 view (online 5 hari, peringkat 8 dari 24 video YouTube), watch time 338 menit, 0 subscriber baru, 15 like, 0 komentar dan 0 share.",
+    "Retensi penonton: 104,6% di 0,5 detik, 99,7% di 5 detik, 59,9% di 10 detik, 42,6% di 20 detik, 38,6% di 30 detik, 26,7% di 45 detik dan 8,1% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 40 poin).",
+    "Rata-rata ditonton 24 detik (41,9% dari durasi 58 detik). Retensi 10 detik (59,9%) di bawah rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (38,6%) di bawah rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 6 sampai 9 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, tampilkan perubahan warna danau dalam satu potongan cepat.",
-    "Buat lanjutan video ini, karena di Facebook video inilah yang membawa sebagian besar view."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Warna danau Kelimutu favoritmu yang mana?\") ke tengah video, karena hanya 8,1% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Danau di Indonesia yang Airnya Asam Seperti Cuka?!\" untuk melanjutkan tema danau ajaib."
+    "\"Indonesia Punya Danau Terdalam di Asia Tenggara?!\" untuk melanjutkan tema alam yang paling banyak ditonton."
    ]
   },
   "youtube:tYTWFzjRGik": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.170 view (3 hari tayang, peringkat 11 dari 21 video YouTube), watch time 264 menit, 3 subscriber baru, 6 like, 0 komentar dan 0 share.",
-    "Retensi: 110% di detik 0,5, 106% di detik 5, 59% di detik 10, 37% di detik 20, 27% di detik 30, 22% di detik 45, dan 12% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 5 sampai 8 (turun 37 poin). Rata-rata ditonton 22 detik dari 59 detik (38,1% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih lemah di detik 10 dan lebih lemah di detik 30."
+    "Performa: 1.174 view (online 5 hari, peringkat 13 dari 24 video YouTube), watch time 263 menit, 3 subscriber baru, 8 like, 0 komentar dan 0 share.",
+    "Retensi penonton: 110,4% di 0,5 detik, 106,4% di 5 detik, 59,5% di 10 detik, 37,5% di 20 detik, 27,3% di 30 detik, 22,5% di 45 detik dan 11,6% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 47 poin).",
+    "Rata-rata ditonton 22 detik (38,2% dari durasi 59 detik). Retensi 10 detik (59,5%) di bawah rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (27,3%) di bawah rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 5 sampai 8 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, tampilkan gurita dan tulisan \"3 JANTUNG\" sejak detik pertama.",
-    "Sebut nama hewannya di 3 detik pertama, lalu simpan alasan darah biru untuk bagian tengah agar penonton bertahan."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Hewan aneh apa lagi yang ingin kamu bahas?\") ke tengah video, karena hanya 11,6% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Hewan Indonesia yang Bisa Hidup Tanpa Kepala?!\" untuk melanjutkan tema hewan aneh."
+    "\"Hewan Indonesia yang Bisa Hidup Tanpa Minum?!\" untuk melanjutkan fakta hewan yang mengejutkan."
    ]
   },
   "youtube:HC8OgVsxPJ0": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.273 view (4 hari tayang, peringkat 7 dari 21 video YouTube), watch time 360 menit, 1 subscriber baru, 7 like, 0 komentar dan 0 share.",
-    "Retensi: 116% di detik 0,5, 113% di detik 5, 66% di detik 10, 42% di detik 20, 31% di detik 30, 26% di detik 45, dan 17% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 6 sampai 9 (turun 36 poin). Rata-rata ditonton 25 detik dari 60 detik (43,2% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini setara di detik 10 dan lebih lemah di detik 30."
+    "Performa: 1.276 view (online 6 hari, peringkat 9 dari 24 video YouTube), watch time 360 menit, 1 subscriber baru, 8 like, 0 komentar dan 0 share.",
+    "Retensi penonton: 116,5% di 0,5 detik, 113,3% di 5 detik, 66,2% di 10 detik, 41,5% di 20 detik, 30,7% di 30 detik, 25,7% di 45 detik dan 17,4% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 47 poin).",
+    "Rata-rata ditonton 25 detik (43,1% dari durasi 60 detik). Retensi 10 detik (66,2%) di bawah rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (30,7%) di bawah rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 6 sampai 9 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, buka dengan situasi sehari-hari saat orang bilang \"nanti\".",
-    "Tutup video dengan pertanyaan \"Kata apa lagi yang artinya beda di Indonesia?\" agar penonton menulis contoh mereka di komentar."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Pertahankan alur cerita di bagian tengah dan tutup dengan pertanyaan \"Kata apa lagi yang artinya beda di Indonesia?\" agar penonton yang bertahan sampai akhir ikut berkomentar."
    ],
    "ide": [
-    "\"Hanya di Indonesia: \"Otw\" Artinya Baru Mandi?!\" untuk melanjutkan pola kebiasaan bahasa."
+    "\"Kata 'Besok' Orang Indonesia Artinya Kapan?!\" karena fakta bahasa sehari-hari mudah dibagikan."
    ]
   },
   "youtube:EFXoQLtVG0c": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 30 view (5 hari tayang, peringkat 21 dari 21 video YouTube), watch time 5 menit, 1 subscriber baru, 2 like, 0 komentar dan 0 share.",
-    "Retensi: 118% di detik 0,5, 91% di detik 5, 73% di detik 10, 55% di detik 20, 46% di detik 30, 27% di detik 45, dan 18% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka diputar ulang. Penurunan paling tajam terjadi di detik 1 sampai 4 (turun 24 poin). Rata-rata ditonton 25 detik dari 60 detik (43,3% durasi).",
-    "Dibanding rata-rata YouTube BaFak (68% di detik 10 dan 43% di detik 30, dari 16 video yang punya data retensi), video ini lebih kuat di detik 10 dan lebih kuat di detik 30."
+    "Performa: 35 view (online 7 hari, peringkat 24 dari 24 video YouTube), watch time 6 menit, 1 subscriber baru, 3 like, 0 komentar dan 0 share.",
+    "Retensi penonton: 116,7% di 0,5 detik, 91,7% di 5 detik, 75% di 10 detik, 58,3% di 20 detik, 41,7% di 30 detik, 25% di 45 detik dan 16,7% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 1–6 (turun 25 poin).",
+    "Rata-rata ditonton 26 detik (43,6% dari durasi 60 detik). Retensi 10 detik (75%) di atas rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (41,7%) di bawah rata-rata 42,4%."
    ],
    "saran": [
-    "Di video sejenis, isi detik 1 sampai 4 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, buka dengan klaim \"Cabai bukan asli Indonesia?!\".",
-    "Unggah ulang topik ini di YouTube dengan judul \"CABAI BUKAN ASLI INDONESIA?!\", karena judul itu bekerja jauh lebih baik di TikTok."
+    "Penonton paling banyak pergi di detik 1–6, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 1, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Pertahankan alur cerita di bagian tengah dan tutup dengan pertanyaan \"Level pedas favoritmu berapa?\" agar penonton yang bertahan sampai akhir ikut berkomentar."
    ],
    "ide": [
-    "\"Cabai Bukan Asli Indonesia?!\" sebagai unggahan ulang dengan judul yang terbukti di TikTok."
+    "\"Sambal Paling Pedas di Indonesia Ada di Mana?!\" untuk melanjutkan topik makanan pedas."
    ]
   },
   "tiktok:7713957086631038209": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 155 view (2 hari tayang, peringkat 9 dari 21 video TikTok), 7 like, 0 komentar dan 0 share.",
-    "Rasio like-nya 4,5% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.040 view di YouTube dan 1 view di Facebook."
+    "Performa: 158 view (online 4 hari, peringkat 7 dari 24 video TikTok), 7 like, 0 komentar dan 0 share.",
+    "Rasio like-nya 4,4% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.049 view di YouTube dan 1 view di Facebook."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, perdengarkan potongan lagu \"smong\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Tulis kata kunci \"smong\" dan \"Simeulue\" di judul atau caption, supaya penonton yang mencari kisah ini menemukannya."
+    "Di video berikutnya dengan tema serupa, tampilkan gambar ombak besar dengan tulisan \"satu lagu menyelamatkan satu pulau\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Kenapa Hewan Lari Duluan Sebelum Tsunami?!\" sebagai lanjutan tema bencana dan alam."
+    "\"Kearifan Lokal yang Ternyata Terbukti Secara Ilmiah?!\" karena kisah kearifan lokal mudah dikaitkan dengan sains."
    ]
   },
   "tiktok:7713955673104518420": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 283 view (2 hari tayang, peringkat 1 dari 21 video TikTok), 12 like, 0 komentar dan 0 share.",
-    "Rasio like-nya 4,2% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.243 view di YouTube dan 2 view di Facebook."
+    "Performa: 289 view (online 4 hari, peringkat 1 dari 24 video TikTok), 12 like, 0 komentar dan 0 share.",
+    "Rasio like-nya 4,2% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.268 view di YouTube dan 2 view di Facebook."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan pemandangan bawah laut dan angka jumlah jenis karang, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Di video berikutnya dengan tema serupa, tampilkan terumbu karang Raja Ampat yang penuh ikan berwarna di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
     "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Indonesia Punya Danau Terdalam di Asia Tenggara?!\" untuk melanjutkan tema alam yang paling kuat di TikTok."
+    "\"Ikan yang Cuma Ada di Laut Indonesia?!\" untuk melanjutkan tema laut Indonesia yang kuat."
    ]
   },
   "tiktok:7713954873049402676": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 228 view (3 hari tayang, peringkat 2 dari 21 video TikTok), 10 like, 0 komentar dan 1 share.",
-    "Rasio like-nya 4,4% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.283 view di YouTube dan 197 view di Facebook."
+    "Performa: 229 view (online 5 hari, peringkat 2 dari 24 video TikTok), 10 like, 0 komentar dan 1 share.",
+    "Rasio like-nya 4,4% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.290 view di YouTube dan 207 view di Facebook."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan perubahan warna danau dalam satu potongan cepat, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Buat lanjutan video ini, karena di Facebook video inilah yang membawa sebagian besar view."
+    "Di video berikutnya dengan tema serupa, tampilkan tiga danau Kelimutu dengan warna berbeda berdampingan di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Gunung di Indonesia yang Mengeluarkan Api Biru?!\" untuk melanjutkan tema keajaiban alam."
+    "\"Indonesia Punya Danau Terdalam di Asia Tenggara?!\" untuk melanjutkan tema alam yang paling banyak ditonton."
    ]
   },
   "tiktok:7713247652019752193": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 153 view (3 hari tayang, peringkat 10 dari 21 video TikTok), 8 like, 2 komentar dan 0 share.",
-    "Rasio like-nya 5,2% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.170 view di YouTube dan 1 view di Facebook."
+    "Performa: 153 view (online 5 hari, peringkat 14 dari 24 video TikTok), 8 like, 2 komentar dan 0 share.",
+    "Rasio like-nya 5,2% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.174 view di YouTube dan 1 view di Facebook."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan gurita dan tulisan \"3 JANTUNG\" sejak detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Di video berikutnya dengan tema serupa, tampilkan gurita yang berenang dengan tulisan \"3 jantung, darah biru\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
     "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Ikan Indonesia yang Bisa Berjalan di Darat?!\" untuk tema hewan unik dari Indonesia."
+    "\"Hewan Indonesia yang Bisa Hidup Tanpa Minum?!\" untuk melanjutkan fakta hewan yang mengejutkan."
    ]
   },
   "tiktok:7713246924924587285": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 183 view (4 hari tayang, peringkat 4 dari 21 video TikTok), 8 like, 0 komentar dan 0 share.",
-    "Rasio like-nya 4,4% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.273 view di YouTube dan 28 view di Facebook."
+    "Performa: 183 view (online 6 hari, peringkat 4 dari 24 video TikTok), 8 like, 0 komentar dan 0 share.",
+    "Rasio like-nya 4,4% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.276 view di YouTube dan 28 view di Facebook."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan situasi sehari-hari saat orang bilang \"nanti\", agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Tutup video dengan pertanyaan \"Kata apa lagi yang artinya beda di Indonesia?\" agar penonton menulis contoh mereka di komentar."
+    "Di video berikutnya dengan tema serupa, tampilkan percakapan singkat \"Nanti ya\" lalu tulisan \"artinya: tidak\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Kenapa Orang Indonesia Suka Bilang \"Gampang\"?!\" sebagai lanjutan tema bahasa sehari-hari."
+    "\"Kata 'Besok' Orang Indonesia Artinya Kapan?!\" karena fakta bahasa sehari-hari mudah dibagikan."
    ]
   },
   "tiktok:7713246191416331526": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 156 view (4 hari tayang, peringkat 8 dari 21 video TikTok), 5 like, 4 komentar dan 0 share.",
-    "Rasio like-nya 3,2% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.481 view di YouTube."
+    "Performa: 156 view (online 6 hari, peringkat 10 dari 24 video TikTok), 5 like, 4 komentar dan 0 share.",
+    "Rasio like-nya 3,2% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.484 view di YouTube."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan angka jumlah pemudik dan gambar kemacetan, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Di video berikutnya dengan tema serupa, tampilkan antrean kendaraan mudik dengan angka jumlah pemudik di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
     "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Tradisi Lebaran yang Cuma Ada di Indonesia?!\" untuk melanjutkan tema budaya."
+    "\"Kenapa Orang Indonesia Wajib Pulang Kampung?!\" untuk melanjutkan tema budaya yang ditonton paling lama."
    ]
   },
   "tiktok:7713245242459245845": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 147 view (5 hari tayang, peringkat 12 dari 21 video TikTok), 4 like, 1 komentar dan 0 share.",
-    "Rasio like-nya 2,7% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.300 view di YouTube dan 1 view di Facebook."
+    "Performa: 149 view (online 7 hari, peringkat 15 dari 24 video TikTok), 5 like, 1 komentar dan 0 share.",
+    "Rasio like-nya 3,4% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.306 view di YouTube dan 1 view di Facebook."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan gambar kerokan di punggung, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Tutup video dengan pertanyaan \"Kamu tim kerokan atau tim minyak angin?\" agar penonton berkomentar."
+    "Di video berikutnya dengan tema serupa, tampilkan punggung dengan bekas kerokan merah di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Istilah Kesehatan yang Cuma Ada di Indonesia?!\" untuk melanjutkan tema kebiasaan khas."
+    "\"Kerokan Itu Bahaya atau Bermanfaat?!\" sebagai lanjutan langsung dari mitos masuk angin."
    ]
   },
   "tiktok:7713243877494246676": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 165 view (5 hari tayang, peringkat 6 dari 21 video TikTok), 4 like, 1 komentar dan 0 share.",
-    "Rasio like-nya 2,4% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 30 view di YouTube."
+    "Performa: 165 view (online 7 hari, peringkat 6 dari 24 video TikTok), 4 like, 1 komentar dan 0 share.",
+    "Rasio like-nya 2,4% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 35 view di YouTube."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan klaim \"Cabai bukan asli Indonesia?!\", agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Di video berikutnya dengan tema serupa, tampilkan cabai merah dengan tulisan \"bukan asli Indonesia\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
     "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Makanan Indonesia yang Ternyata Bukan Asli Indonesia?!\" untuk melanjutkan tema asal-usul makanan."
+    "\"Sambal Paling Pedas di Indonesia Ada di Mana?!\" untuk melanjutkan topik makanan pedas."
    ]
   },
   "tiktok:7713234613149175061": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 114 view (6 hari tayang, peringkat 19 dari 21 video TikTok), 4 like, 1 komentar dan 1 share.",
-    "Rasio like-nya 3,5% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.602 view di YouTube dan 7 view di Facebook."
+    "Performa: 114 view (online 8 hari, peringkat 23 dari 24 video TikTok), 4 like, 1 komentar dan 1 share.",
+    "Rasio like-nya 3,5% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.606 view di YouTube dan 7 view di Facebook."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan angka 718 bahasa daerah di layar sejak awal, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Pakai pola \"Indonesia punya [angka] [hal]?!\" lagi, karena video ini memberi subscriber baru terbanyak di YouTube."
+    "Di video berikutnya dengan tema serupa, tampilkan peta Indonesia yang dipenuhi nama bahasa daerah di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Kata Bahasa Indonesia yang Ternyata dari Bahasa Asing?!\" untuk melanjutkan tema bahasa sehari-hari."
+    "\"Bahasa Daerah yang Hampir Punah di Indonesia?!\" karena topik bahasa paling banyak menambah subscriber."
    ]
   },
   "tiktok:7713233839874788629": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 142 view (6 hari tayang, peringkat 15 dari 21 video TikTok), 9 like, 2 komentar dan 0 share.",
-    "Rasio like-nya 6,3% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.208 view di YouTube."
+    "Performa: 142 view (online 8 hari, peringkat 17 dari 24 video TikTok), 9 like, 2 komentar dan 0 share.",
+    "Rasio like-nya 6,3% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.211 view di YouTube."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan angka peringkat dunia dan berapa tahun berturut-turut, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Di video berikutnya dengan tema serupa, tampilkan tulisan \"Negara paling dermawan: Indonesia\" dengan bendera di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
     "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Kenapa Orang Indonesia Suka Berbagi?\" sebagai lanjutan langsung."
+    "\"Kenapa Orang Indonesia Suka Gotong Royong?!\" untuk melanjutkan tema kebanggaan budaya."
    ]
   },
   "tiktok:7713231673852218630": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 106 view (7 hari tayang, peringkat 20 dari 21 video TikTok), 1 like, 0 komentar dan 0 share.",
-    "Rasio like-nya 0,9% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.373 view di YouTube."
+    "Performa: 106 view (online 9 hari, peringkat 24 dari 24 video TikTok), 1 like, 0 komentar dan 0 share.",
+    "Rasio like-nya 0,9% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.375 view di YouTube."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan adegan makan bakso lalu kalimat \"belum makan\", agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Tutup video dengan pertanyaan \"Kamu juga begitu?\", karena topik kebiasaan makan mudah memancing komentar."
+    "Di video berikutnya dengan tema serupa, tampilkan piring bakso dan roti dengan tulisan \"belum makan?\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Orang Indonesia Makan Nasi Berapa Kilo Setahun?!\" sebagai lanjutan dengan angka."
+    "\"Kenapa Orang Indonesia Makan Nasi Tiga Kali Sehari?!\" untuk melanjutkan topik kebiasaan makan."
    ]
   },
   "tiktok:7713229453891013909": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 144 view (7 hari tayang, peringkat 13 dari 21 video TikTok), 5 like, 3 komentar dan 6 share.",
-    "Rasio like-nya 3,5% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.351 view di YouTube dan 2 view di Facebook."
+    "Performa: 144 view (online 9 hari, peringkat 16 dari 24 video TikTok), 5 like, 3 komentar dan 6 share.",
+    "Rasio like-nya 3,5% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.352 view di YouTube dan 2 view di Facebook."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan pertanyaan \"Mi instan ada lilinnya?!\" dan close-up mi, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Di video berikutnya dengan tema serupa, tampilkan mi instan yang diangkat dari panci dengan tulisan \"ada lilinnya?\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
     "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Makan Mi Instan Tiap Hari, Apa yang Terjadi?!\" sebagai lanjutan langsung."
+    "\"Makan Mi Instan Mentah Bahaya Nggak Sih?!\" untuk melanjutkan seri mitos makanan yang ditonton paling lama."
    ]
   },
   "tiktok:7713221639973948693": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 129 view (8 hari tayang, peringkat 16 dari 21 video TikTok), 1 like, 0 komentar dan 3 share.",
-    "Rasio like-nya 0,8% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 574 view di YouTube."
+    "Performa: 129 view (online 10 hari, peringkat 20 dari 24 video TikTok), 1 like, 0 komentar dan 3 share.",
+    "Rasio like-nya 0,8% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 575 view di YouTube."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, ajak penonton langsung mencoba menahan menguap di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Pakai lagi ajakan interaktif \"coba tahan...\" di awal, karena format ini memancing share di TikTok."
+    "Di video berikutnya dengan tema serupa, tampilkan orang yang menguap lebar dengan tulisan \"coba tahan\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Coba Jangan Kedip Sampai Video Ini Selesai!\" sebagai format tantangan."
+    "\"Kenapa Kita Bersin Kalau Lihat Matahari?!\" untuk melanjutkan fakta tubuh yang bisa langsung dicoba."
    ]
   },
   "tiktok:7712786847688052020": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 122 view (9 hari tayang, peringkat 18 dari 21 video TikTok), 8 like, 0 komentar dan 1 share.",
-    "Rasio like-nya 6,6% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 818 view di YouTube."
+    "Performa: 122 view (online 11 hari, peringkat 22 dari 24 video TikTok), 8 like, 0 komentar dan 1 share.",
+    "Rasio like-nya 6,6% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 819 view di YouTube."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan pertanyaan langsung \"Habis makan langsung mandi, bahaya?\", agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Di video berikutnya dengan tema serupa, tampilkan orang yang baru selesai makan lalu menuju kamar mandi di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
     "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Minum Air Dingin Habis Makan, Bahaya?!\" sebagai lanjutan langsung."
+    "\"Berenang Habis Makan Bikin Kram, Fakta atau Mitos?!\" untuk melanjutkan mitos sehari-hari dengan retensi tinggi."
    ]
   },
   "tiktok:7712697616575778068": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 157 view (9 hari tayang, peringkat 7 dari 21 video TikTok), 6 like, 1 komentar dan 0 share.",
-    "Rasio like-nya 3,8% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 713 view di YouTube."
+    "Performa: 157 view (online 11 hari, peringkat 9 dari 24 video TikTok), 6 like, 1 komentar dan 0 share.",
+    "Rasio like-nya 3,8% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 714 view di YouTube."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan komodo dan tulisan \"TANPA JANTAN\" sejak awal, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Tambahkan kata \"Indonesia\" di judul, karena judul yang menyebut Indonesia mendominasi video teratas BaFak."
-   ],
-   "ide": [
-    "\"Hewan Purba yang Masih Hidup di Indonesia?!\" untuk melanjutkan tema hewan unik."
-   ]
-  },
-  "tiktok:7712431579741555988": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
-   "analisa": [
-    "Performa: 124 view (10 hari tayang, peringkat 17 dari 21 video TikTok), 3 like, 2 komentar dan 0 share.",
-    "Rasio like-nya 2,4% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 359 view di YouTube."
-   ],
-   "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan jam di layar HP yang menunjukkan jam 2 pagi, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Di video berikutnya dengan tema serupa, tampilkan komodo yang menjaga telurnya di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
     "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Kenapa Susah Berhenti Scroll Video Pendek?!\" sebagai lanjutan langsung."
+    "\"Komodo Bisa Berenang ke Pulau Lain?!\" untuk melanjutkan fakta hewan khas Indonesia."
+   ]
+  },
+  "tiktok:7712431579741555988": {
+   "generatedAt": "2026-12-08T18:03:00+07:00",
+   "analisa": [
+    "Performa: 124 view (online 12 hari, peringkat 21 dari 24 video TikTok), 3 like, 2 komentar dan 0 share.",
+    "Rasio like-nya 2,4% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 360 view di YouTube."
+   ],
+   "saran": [
+    "Di video berikutnya dengan tema serupa, tampilkan layar HP yang menyala di kamar gelap jam 2 pagi di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
+   ],
+   "ide": [
+    "\"Tidur Siang Bikin Pintar atau Malah Lemas?!\" untuk melanjutkan tema kebiasaan tidur."
    ]
   },
   "tiktok:7712066111113612596": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 167 view (11 hari tayang, peringkat 5 dari 21 video TikTok), 14 like, 2 komentar dan 0 share.",
-    "Rasio like-nya 8,4% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 979 view di YouTube."
+    "Performa: 168 view (online 13 hari, peringkat 5 dari 24 video TikTok), 14 like, 2 komentar dan 0 share.",
+    "Rasio like-nya 8,3% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 980 view di YouTube."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan angka 17.380 di layar sejak detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Pakai lagi pola angka besar di judul, karena video ini memberi subscriber baru terbanyak kedua di YouTube."
+    "Di video berikutnya dengan tema serupa, tampilkan peta Indonesia dengan angka 17.380 pulau di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Pulau Terkecil di Indonesia Seberapa Kecil?!\" untuk melanjutkan tema pulau."
+    "\"Pulau Terkecil di Indonesia yang Ada Penghuninya?!\" untuk melanjutkan tema geografi Indonesia."
    ]
   },
   "facebook:1639351941003039": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1 view (2 hari tayang, peringkat 7 dari 16 Reels Facebook), watch time 0 menit, 0 follow dan 0 like.",
-    "Rata-rata ditonton 0,2 detik dari 59 detik per tayangan. Topik yang sama meraih 1.040 view di YouTube dan 155 view di TikTok."
+    "Performa: 1 view (online 4 hari, peringkat 9 dari 19 video Facebook), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 1.049 view di YouTube dan 158 view di TikTok."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, perdengarkan potongan lagu \"smong\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Tulis kata kunci \"smong\" dan \"Simeulue\" di judul atau caption, supaya penonton yang mencari kisah ini menemukannya."
+    "Di video berikutnya dengan tema serupa, tampilkan gambar ombak besar dengan tulisan \"satu lagu menyelamatkan satu pulau\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Di daerahmu ada cerita leluhur seperti smong?\" di caption agar orang punya alasan berkomentar."
    ],
    "ide": [
-    "\"Lagu Pengantar Tidur yang Menyelamatkan Satu Pulau\" sebagai versi cerita untuk dibagikan."
+    "\"Kearifan Lokal yang Ternyata Terbukti Secara Ilmiah?!\" karena kisah kearifan lokal mudah dikaitkan dengan sains."
    ]
   },
   "facebook:1133922376097425": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 2 view (2 hari tayang, peringkat 4 dari 16 Reels Facebook), watch time 0 menit, 0 follow dan 0 like.",
-    "Rata-rata ditonton 1,8 detik dari 57 detik per tayangan. Topik yang sama meraih 1.243 view di YouTube dan 283 view di TikTok."
+    "Performa: 2 view (online 4 hari, peringkat 5 dari 19 video Facebook), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 1.268 view di YouTube dan 289 view di TikTok."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan pemandangan bawah laut dan angka jumlah jenis karang, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Bagikan Reels ini ke grup Facebook yang sesuai temanya dan ke Story Halaman, karena hampir semua view Facebook BaFak datang dari satu Reels."
+    "Di video berikutnya dengan tema serupa, tampilkan terumbu karang Raja Ampat yang penuh ikan berwarna di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Kamu sudah pernah ke Raja Ampat?\" di caption agar orang punya alasan berkomentar."
    ],
    "ide": [
-    "\"Kenapa Laut Raja Ampat Bisa Sebening Kaca?!\" sebagai video alam yang mudah dibagikan."
+    "\"Ikan yang Cuma Ada di Laut Indonesia?!\" untuk melanjutkan tema laut Indonesia yang kuat."
    ]
   },
   "facebook:1511486210877262": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 197 view (3 hari tayang, peringkat 1 dari 16 Reels Facebook), watch time 18 menit, 0 follow dan 0 like.",
-    "Retensi: 100% di detik 0,5, 68% di detik 5, 32% di detik 10, 26% di detik 20, 23% di detik 30, 13% di detik 45, dan 4% di 3 detik terakhir. Penurunan paling tajam terjadi di detik 3 sampai 6 (turun 47 poin). Rata-rata ditonton 5,4 detik dari 58 detik.",
-    "Dibanding rata-rata Facebook BaFak (54% di detik 10 dan 25% di detik 30, dari 5 video yang punya data retensi), video ini lebih lemah di detik 10 dan setara di detik 30."
+    "Performa: 207 view (online 5 hari, peringkat 1 dari 19 video Facebook), watch time 18 menit, 0 follow dan 0 like.",
+    "Retensi penonton: 100% di 0,5 detik, 66,5% di 5 detik, 29,8% di 10 detik, 25% di 20 detik, 21,8% di 30 detik, 12,7% di 45 detik dan 3,5% di 3 detik terakhir. Penurunan paling tajam terjadi di detik 3–8 (turun 67 poin).",
+    "Rata-rata ditonton 5,3 detik. Retensi 10 detik (29,8%) di bawah rata-rata Facebook BaFak 45%, dan retensi 30 detik (21,8%) di atas rata-rata 20,3%, dihitung dari 207 view."
    ],
    "saran": [
-    "Di video sejenis, isi detik 3 sampai 6 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, tampilkan perubahan warna danau dalam satu potongan cepat.",
-    "Buat lanjutan video ini, karena di Facebook video inilah yang membawa sebagian besar view."
+    "Penonton paling banyak pergi di detik 3–8, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 3, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Warna danau Kelimutu favoritmu yang mana?\") ke tengah video, karena hanya 3,5% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"3 Danau di Indonesia yang Warnanya Tidak Masuk Akal\" sebagai lanjutan video danau yang paling banyak ditonton di Facebook."
+    "\"Indonesia Punya Danau Terdalam di Asia Tenggara?!\" untuk melanjutkan tema alam yang paling banyak ditonton."
    ]
   },
   "facebook:4094398757530953": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1 view (3 hari tayang, peringkat 7 dari 16 Reels Facebook), watch time 0 menit, 0 follow dan 0 like.",
-    "Rata-rata ditonton 0,1 detik dari 58 detik per tayangan. Topik yang sama meraih 1.170 view di YouTube dan 153 view di TikTok."
+    "Performa: 1 view (online 5 hari, peringkat 10 dari 19 video Facebook), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 1.174 view di YouTube dan 153 view di TikTok."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan gurita dan tulisan \"3 JANTUNG\" sejak detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Bagikan Reels ini ke grup Facebook yang sesuai temanya dan ke Story Halaman, karena hampir semua view Facebook BaFak datang dari satu Reels."
+    "Di video berikutnya dengan tema serupa, tampilkan gurita yang berenang dengan tulisan \"3 jantung, darah biru\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Hewan aneh apa lagi yang ingin kamu bahas?\" di caption agar orang punya alasan berkomentar."
    ],
    "ide": [
-    "\"Kenapa Darah Gurita Berwarna Biru?\" sebagai versi penjelasan singkat."
+    "\"Hewan Indonesia yang Bisa Hidup Tanpa Minum?!\" untuk melanjutkan fakta hewan yang mengejutkan."
    ]
   },
   "facebook:1847383043255456": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 28 view (4 hari tayang, peringkat 2 dari 16 Reels Facebook), watch time 1 menit, 0 follow dan 0 like.",
-    "Retensi: 100% di detik 0,5, 93% di detik 5, 40% di detik 10, 16% di detik 20, 0% di detik 30, 0% di detik 45, dan 0% di 3 detik terakhir. Penurunan paling tajam terjadi di detik 5 sampai 8 (turun 53 poin). Rata-rata ditonton 2,9 detik dari 60 detik.",
-    "Dibanding rata-rata Facebook BaFak (54% di detik 10 dan 25% di detik 30, dari 5 video yang punya data retensi), video ini lebih lemah di detik 10 dan lebih lemah di detik 30."
+    "Performa: 28 view (online 6 hari, peringkat 2 dari 19 video Facebook), watch time 1 menit, 0 follow dan 0 like.",
+    "Retensi penonton: 100% di 0,5 detik, 93,1% di 5 detik, 40% di 10 detik, 16,1% di 20 detik, 0% di 30 detik, 0% di 45 detik dan 0% di 3 detik terakhir. Penurunan paling tajam terjadi di detik 3–8 (turun 60 poin).",
+    "Rata-rata ditonton 2,9 detik. Retensi 10 detik (40%) di bawah rata-rata Facebook BaFak 45%, dan retensi 30 detik (0%) di bawah rata-rata 20,3%, dihitung dari 28 view."
    ],
    "saran": [
-    "Di video sejenis, isi detik 5 sampai 8 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, buka dengan situasi sehari-hari saat orang bilang \"nanti\".",
-    "Tutup video dengan pertanyaan \"Kata apa lagi yang artinya beda di Indonesia?\" agar penonton menulis contoh mereka di komentar."
+    "Penonton paling banyak pergi di detik 3–8, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 3, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Kata apa lagi yang artinya beda di Indonesia?\") ke tengah video, karena hanya 0% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Kata Indonesia yang Artinya Kebalikan dari Kamus\" untuk memancing komentar."
+    "\"Kata 'Besok' Orang Indonesia Artinya Kapan?!\" karena fakta bahasa sehari-hari mudah dibagikan."
    ]
   },
   "facebook:1435454682002815": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 0 view (4 hari tayang), watch time 0 menit, 0 follow dan 0 like.",
-    "Topik yang sama meraih 1.481 view di YouTube dan 156 view di TikTok."
+    "Performa: 0 view (online 6 hari), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 1.484 view di YouTube dan 156 view di TikTok."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan angka jumlah pemudik dan gambar kemacetan, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Bagikan Reels ini ke grup Facebook yang sesuai temanya dan ke Story Halaman, karena hampir semua view Facebook BaFak datang dari satu Reels."
+    "Di video berikutnya dengan tema serupa, tampilkan antrean kendaraan mudik dengan angka jumlah pemudik di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Kamu mudik ke mana tahun ini?\" di caption agar orang punya alasan berkomentar."
    ],
    "ide": [
-    "\"Mudik Indonesia vs Imlek Tiongkok: Mana Lebih Besar?\" sebagai video perbandingan yang mudah dibagikan."
+    "\"Kenapa Orang Indonesia Wajib Pulang Kampung?!\" untuk melanjutkan tema budaya yang ditonton paling lama."
    ]
   },
   "facebook:1705230824450619": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1 view (5 hari tayang, peringkat 7 dari 16 Reels Facebook), watch time 0 menit, 0 follow dan 0 like.",
-    "Retensi: 100% di detik 0,5, 0% di detik 5, 0% di detik 10, 0% di detik 20, 0% di detik 30, 0% di detik 45, dan 0% di 3 detik terakhir. Penurunan paling tajam terjadi di detik 2 sampai 5 (turun 100 poin). Rata-rata ditonton 3,9 detik dari 60 detik. Angka retensi ini berasal dari 1 view, jadi belum mewakili banyak penonton.",
-    "Dibanding rata-rata Facebook BaFak (54% di detik 10 dan 25% di detik 30, dari 5 video yang punya data retensi), video ini lebih lemah di detik 10 dan lebih lemah di detik 30."
+    "Performa: 1 view (online 7 hari, peringkat 11 dari 19 video Facebook), watch time 0 menit, 0 follow dan 0 like.",
+    "Retensi penonton: 100% di 0,5 detik, 0% di 5 detik, 0% di 10 detik, 0% di 20 detik, 0% di 30 detik, 0% di 45 detik dan 0% di 3 detik terakhir. Penurunan paling tajam terjadi di detik 1–6 (turun 100 poin).",
+    "Rata-rata ditonton 3,9 detik. Retensi 10 detik (0%) di bawah rata-rata Facebook BaFak 45%, dan retensi 30 detik (0%) di bawah rata-rata 20,3%, dihitung dari 1 view."
    ],
    "saran": [
-    "Di video sejenis, isi detik 2 sampai 5 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, buka dengan gambar kerokan di punggung.",
-    "Tutup video dengan pertanyaan \"Kamu tim kerokan atau tim minyak angin?\" agar penonton berkomentar."
+    "Penonton paling banyak pergi di detik 1–6, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 1, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Kamu tim kerokan atau tim minyak angin?\") ke tengah video, karena hanya 0% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Kenapa Orang Indonesia Takut Kena Angin Malam?\" sebagai video kebiasaan yang mudah dibagikan."
+    "\"Kerokan Itu Bahaya atau Bermanfaat?!\" sebagai lanjutan langsung dari mitos masuk angin."
    ]
   },
   "facebook:1822118142400004": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 0 view (5 hari tayang), watch time 0 menit, 0 follow dan 0 like.",
-    "Topik yang sama meraih 30 view di YouTube dan 165 view di TikTok."
+    "Performa: 0 view (online 7 hari), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 35 view di YouTube dan 165 view di TikTok."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan klaim \"Cabai bukan asli Indonesia?!\", agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Bagikan Reels ini ke grup Facebook yang sesuai temanya dan ke Story Halaman, karena hampir semua view Facebook BaFak datang dari satu Reels."
+    "Di video berikutnya dengan tema serupa, tampilkan cabai merah dengan tulisan \"bukan asli Indonesia\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Level pedas favoritmu berapa?\" di caption agar orang punya alasan berkomentar."
    ],
    "ide": [
-    "\"Kenapa Orang Indonesia Ketagihan Pedas?\" sebagai versi penjelasan singkat."
+    "\"Sambal Paling Pedas di Indonesia Ada di Mana?!\" untuk melanjutkan topik makanan pedas."
    ]
   },
   "facebook:1186270480521812": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 7 view (6 hari tayang, peringkat 3 dari 16 Reels Facebook), watch time 0 menit, 0 follow dan 0 like.",
-    "Retensi: 100% di detik 0,5, 100% di detik 5, 100% di detik 10, 0% di detik 20, 0% di detik 30, 0% di detik 45, dan 0% di 3 detik terakhir. Penurunan paling tajam terjadi di detik 9 sampai 12 (turun 100 poin). Rata-rata ditonton 2,7 detik dari 60 detik. Angka retensi ini berasal dari 7 view, jadi belum mewakili banyak penonton.",
-    "Dibanding rata-rata Facebook BaFak (54% di detik 10 dan 25% di detik 30, dari 5 video yang punya data retensi), video ini lebih kuat di detik 10 dan lebih lemah di detik 30."
+    "Performa: 7 view (online 8 hari, peringkat 3 dari 19 video Facebook), watch time 0 menit, 0 follow dan 0 like.",
+    "Retensi penonton: 100% di 0,5 detik, 100% di 5 detik, 100% di 10 detik, 0% di 20 detik, 0% di 30 detik, 0% di 45 detik dan 0% di 3 detik terakhir. Penurunan paling tajam terjadi di detik 7–12 (turun 100 poin).",
+    "Rata-rata ditonton 2,7 detik. Retensi 10 detik (100%) di atas rata-rata Facebook BaFak 45%, dan retensi 30 detik (0%) di bawah rata-rata 20,3%, dihitung dari 7 view."
    ],
    "saran": [
-    "Di video sejenis, isi detik 9 sampai 12 dengan angka atau visual baru, karena di bagian itulah penonton paling banyak pergi; untuk topik ini, tampilkan angka 718 bahasa daerah di layar sejak awal.",
-    "Pakai pola \"Indonesia punya [angka] [hal]?!\" lagi, karena video ini memberi subscriber baru terbanyak di YouTube."
+    "Penonton paling banyak pergi di detik 7–12, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 7, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Bahasa daerahmu apa?\") ke tengah video, karena hanya 0% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Indonesia Punya 718 Bahasa, Kok Bukan Juara Dunia?\" sebagai video yang memancing diskusi."
+    "\"Bahasa Daerah yang Hampir Punah di Indonesia?!\" karena topik bahasa paling banyak menambah subscriber."
    ]
   },
   "facebook:1459008712426324": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 0 view (6 hari tayang), watch time 0 menit, 0 follow dan 0 like.",
-    "Topik yang sama meraih 1.208 view di YouTube dan 142 view di TikTok."
+    "Performa: 0 view (online 8 hari), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 1.211 view di YouTube dan 142 view di TikTok."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan angka peringkat dunia dan berapa tahun berturut-turut, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Bagikan Reels ini ke grup Facebook yang sesuai temanya dan ke Story Halaman, karena hampir semua view Facebook BaFak datang dari satu Reels."
+    "Di video berikutnya dengan tema serupa, tampilkan tulisan \"Negara paling dermawan: Indonesia\" dengan bendera di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Kapan terakhir kamu membantu orang asing?\" di caption agar orang punya alasan berkomentar."
    ],
    "ide": [
-    "\"Indonesia Negara Paling Dermawan, Ini Buktinya\" sebagai video yang mudah dibagikan."
+    "\"Kenapa Orang Indonesia Suka Gotong Royong?!\" untuk melanjutkan tema kebanggaan budaya."
    ]
   },
   "facebook:1954915185890494": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 0 view (7 hari tayang), watch time 0 menit, 0 follow dan 0 like.",
-    "Topik yang sama meraih 1.373 view di YouTube dan 106 view di TikTok."
+    "Performa: 0 view (online 9 hari), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 1.375 view di YouTube dan 106 view di TikTok."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan adegan makan bakso lalu kalimat \"belum makan\", agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Tutup video dengan pertanyaan \"Kamu juga begitu?\", karena topik kebiasaan makan mudah memancing komentar."
+    "Di video berikutnya dengan tema serupa, tampilkan piring bakso dan roti dengan tulisan \"belum makan?\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Kamu juga merasa belum makan kalau belum makan nasi?\" di caption agar orang punya alasan berkomentar."
    ],
    "ide": [
-    "\"Belum Makan Kalau Belum Nasi: Ini Alasannya\" sebagai versi penjelasan singkat."
+    "\"Kenapa Orang Indonesia Makan Nasi Tiga Kali Sehari?!\" untuk melanjutkan topik kebiasaan makan."
    ]
   },
   "facebook:1814016836487646": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 2 view (7 hari tayang, peringkat 4 dari 16 Reels Facebook), watch time 1 menit, 0 follow dan 0 like.",
-    "Retensi: 100% di detik 0,5, 100% di detik 5, 100% di detik 10, 100% di detik 20, 100% di detik 30, 100% di detik 45, dan 100% di 3 detik terakhir. Semua penonton menonton sampai akhir video. Rata-rata ditonton 32,8 detik dari 60 detik. Angka retensi ini berasal dari 2 view, jadi belum mewakili banyak penonton.",
-    "Dibanding rata-rata Facebook BaFak (54% di detik 10 dan 25% di detik 30, dari 5 video yang punya data retensi), video ini lebih kuat di detik 10 dan lebih kuat di detik 30."
+    "Performa: 2 view (online 9 hari, peringkat 6 dari 19 video Facebook), watch time 1 menit, 0 follow dan 0 like.",
+    "Retensi penonton: 100% di 0,5 detik, 100% di 5 detik, 100% di 10 detik, 100% di 20 detik, 100% di 30 detik, 100% di 45 detik dan 100% di 3 detik terakhir.",
+    "Rata-rata ditonton 32,8 detik. Retensi 10 detik (100%) di atas rata-rata Facebook BaFak 45%, dan retensi 30 detik (100%) di atas rata-rata 20,3%, dihitung dari 2 view."
    ],
    "saran": [
-    "Pertahankan alur video ini dan buka dengan pertanyaan \"Mi instan ada lilinnya?!\" dan close-up mi, supaya lebih banyak penonton baru ikut bertahan seperti penonton yang sudah ada.",
-    "Bagikan Reels ini ke grup Facebook yang sesuai temanya dan ke Story Halaman, karena hampir semua view Facebook BaFak datang dari satu Reels."
+    "Tampilkan mi instan yang diangkat dari panci dengan tulisan \"ada lilinnya?\" di detik pertama video serupa, agar penonton langsung tahu fakta apa yang dibahas.",
+    "Pertahankan alur cerita di bagian tengah dan tutup dengan pertanyaan \"Mitos makanan apa yang kamu percaya dulu?\" agar penonton yang bertahan sampai akhir ikut berkomentar."
    ],
    "ide": [
-    "\"5 Mitos Makanan yang Masih Dipercaya Orang Indonesia\" sebagai video yang mudah dibagikan."
+    "\"Makan Mi Instan Mentah Bahaya Nggak Sih?!\" untuk melanjutkan seri mitos makanan yang ditonton paling lama."
    ]
   },
   "youtube:ciHy5Y1yDeg": {
-   "generatedAt": "2026-12-06T08:46:44+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.083 view (1 hari tayang, peringkat 12 dari 19 video YouTube), 11 like dan 1 komentar. Dalam satu hari video ini sudah melewati tujuh video November, termasuk \"Indonesia Punya 17.380 Pulau?!\" (979 view).",
-    "Video ini tayang bersamaan dengan video Surabaya (1.118 view) dan keduanya sudah di atas 1.000 view, jadi topik sejarah operasi dan perjuangan Indonesia langsung diterima penonton Shorts."
+    "Performa: 1.108 view (online 3 hari, peringkat 15 dari 24 video YouTube), watch time 290 menit, 0 subscriber baru, 11 like, 1 komentar dan 0 share.",
+    "Retensi penonton: 105,6% di 0,5 detik, 101,4% di 5 detik, 60,2% di 10 detik, 37,5% di 20 detik, 34,4% di 30 detik, 29,7% di 45 detik dan 8,7% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 41 poin).",
+    "Rata-rata ditonton 24 detik (40,3% dari durasi 60 detik). Retensi 10 detik (60,2%) di bawah rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (34,4%) di bawah rata-rata 42,4%."
    ],
    "saran": [
-    "Pertahankan pola judul peristiwa nyata plus angka waktu (\"dalam 3 menit\"), dan tampilkan angka itu di layar pada detik pertama.",
-    "Sematkan komentar yang mengajak penonton menebak nama operasinya (Operasi Woyla) untuk menambah komentar di hari-hari awal."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Menurutmu, operasi pembebasan sandera ini bisa terjadi sekarang?\") ke tengah video, karena hanya 8,7% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Operasi Woyla: Detik demi Detik Penyelamatan Garuda\" sebagai lanjutan yang menceritakan jalannya penyelamatan."
+    "\"Pasukan Elite Indonesia yang Diakui Dunia?!\" untuk melanjutkan cerita operasi penyelamatan yang cepat."
    ]
   },
   "tiktok:7713958030085213446": {
-   "generatedAt": "2026-12-06T08:46:44+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 192 view (1 hari tayang, peringkat 3 dari 19 video TikTok) dan 3 like. Video ini hanya kalah dari video laut terumbu karang (280 view) dan danau berubah warna (228 view).",
-    "Like-nya (3) masih rendah dibanding view, lebih rendah dari video Desember lain seperti \"nanti = tidak\" yang mendapat 8 like dari 183 view."
+    "Performa: 199 view (online 3 hari, peringkat 3 dari 24 video TikTok), 3 like, 0 komentar dan 0 share.",
+    "Rasio like-nya 1,5% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.108 view di YouTube dan 2 view di Facebook."
    ],
    "saran": [
-    "Akhiri video sejarah dengan pertanyaan langsung ke penonton (misalnya \"Kamu baru tahu soal Operasi Woyla?\") agar penonton terdorong like dan komentar.",
-    "Pertahankan kalimat pembuka caption yang berisi kejadian plus angka waktu (\"dibebaskan cuma dalam 3 menit\"), karena caption ini membawa video ke tiga besar."
+    "Di video berikutnya dengan tema serupa, tampilkan pesawat di landasan Bangkok dengan hitungan mundur \"3 menit\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Kopassus Pernah Masuk Daftar Pasukan Khusus Terbaik Dunia?!\" untuk menyambung minat pada video Garuda."
+    "\"Pasukan Elite Indonesia yang Diakui Dunia?!\" untuk melanjutkan cerita operasi penyelamatan yang cepat."
    ]
   },
   "facebook:2136285777065109": {
-   "generatedAt": "2026-12-06T08:46:44+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 2 view (1 hari tayang) dengan rata-rata tonton 0,3 detik, 0 like dan 0 follow.",
-    "Topik yang sama meraih 1.083 view di YouTube dan 192 view di TikTok, jadi isi videonya sudah terbukti menarik di platform lain."
+    "Performa: 2 view (online 3 hari, peringkat 4 dari 19 video Facebook), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 1.108 view di YouTube dan 199 view di TikTok."
    ],
    "saran": [
-    "Bagikan Reels ini ke grup Facebook bertema sejarah dan penerbangan Indonesia agar mendapat penonton pertama.",
-    "Ganti cover Reels dengan teks besar \"Garuda dibajak, dibebaskan dalam 3 menit!\" supaya pesan utamanya terbaca sebelum video diputar."
+    "Di video berikutnya dengan tema serupa, tampilkan pesawat di landasan Bangkok dengan hitungan mundur \"3 menit\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Menurutmu, operasi pembebasan sandera ini bisa terjadi sekarang?\" di caption agar orang punya alasan berkomentar."
    ],
    "ide": [
-    "\"Pesawat Indonesia Pertama Dibeli dari Sumbangan Rakyat?!\" untuk menguji topik sejarah penerbangan di Facebook."
+    "\"Pasukan Elite Indonesia yang Diakui Dunia?!\" untuk melanjutkan cerita operasi penyelamatan yang cepat."
    ]
   },
   "youtube:O-cMXBspAss": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.134 view (1 hari tayang, peringkat 12 dari 21 video YouTube), 13 like dan 0 komentar.",
-    "Rasio like-nya 1,1% dari view. Topik yang sama meraih 148 view di TikTok."
+    "Performa: 1.227 view (online 3 hari, peringkat 11 dari 24 video YouTube), watch time 357 menit, 5 subscriber baru, 16 like, 0 komentar dan 0 share.",
+    "Retensi penonton: 117,4% di 0,5 detik, 111,5% di 5 detik, 68,5% di 10 detik, 52,4% di 20 detik, 48,1% di 30 detik, 43,9% di 45 detik dan 22,1% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 43 poin).",
+    "Rata-rata ditonton 32 detik (53,7% dari durasi 60 detik). Retensi 10 detik (68,5%) di atas rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (48,1%) di atas rata-rata 42,4%."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan kalimat ultimatum Inggris dan gambar Hotel Yamato, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Pakai lagi pola judul \"X VS Y! MENANG?!\" untuk cerita sejarah berikutnya, karena pola ini mengangkat video ini di atas 1.100 view di YouTube."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Pertahankan alur cerita di bagian tengah dan tutup dengan pertanyaan \"Pahlawan dari kotamu siapa?\" agar penonton yang bertahan sampai akhir ikut berkomentar."
    ],
    "ide": [
-    "\"Bung Tomo VS Mallaby: Siapa yang Menyulut Pertempuran Surabaya?!\" sebagai lanjutan langsung."
+    "\"Kenapa 10 November Jadi Hari Pahlawan?!\" sebagai lanjutan kisah pertempuran Surabaya."
    ]
   },
   "tiktok:7713959329476463878": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 148 view (1 hari tayang, peringkat 11 dari 21 video TikTok), 1 like, 0 komentar dan 0 share.",
-    "Rasio like-nya 0,7% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.134 view di YouTube."
+    "Performa: 155 view (online 3 hari, peringkat 11 dari 24 video TikTok), 2 like, 1 komentar dan 1 share.",
+    "Rasio like-nya 1,3% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.227 view di YouTube."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan kalimat ultimatum Inggris dan gambar Hotel Yamato, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Pakai lagi pola judul \"X VS Y! MENANG?!\" untuk cerita sejarah berikutnya, karena pola ini mengangkat video ini di atas 1.100 view di YouTube."
+    "Di video berikutnya dengan tema serupa, tampilkan cuplikan peta Surabaya 1945 dengan tulisan \"melawan pemenang Perang Dunia\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Kenapa 10 November Jadi Hari Pahlawan?!\" untuk menjelaskan latar belakang pertempuran."
+    "\"Kenapa 10 November Jadi Hari Pahlawan?!\" sebagai lanjutan kisah pertempuran Surabaya."
    ]
   },
   "facebook:1411871360798882": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 0 view (1 hari tayang), watch time 0 menit, 0 follow dan 0 like.",
-    "Topik yang sama meraih 1.134 view di YouTube dan 148 view di TikTok."
+    "Performa: 0 view (online 3 hari), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 1.227 view di YouTube dan 155 view di TikTok."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, buka dengan kalimat ultimatum Inggris dan gambar Hotel Yamato, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Pakai lagi pola judul \"X VS Y! MENANG?!\" untuk cerita sejarah berikutnya, karena pola ini mengangkat video ini di atas 1.100 view di YouTube."
+    "Di video berikutnya dengan tema serupa, tampilkan cuplikan peta Surabaya 1945 dengan tulisan \"melawan pemenang Perang Dunia\" di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Pahlawan dari kotamu siapa?\" di caption agar orang punya alasan berkomentar."
    ],
    "ide": [
-    "\"Arek Surabaya Lawan Tentara Pemenang Perang Dunia: Kisah Lengkapnya\" sebagai versi cerita yang mudah dibagikan."
+    "\"Kenapa 10 November Jadi Hari Pahlawan?!\" sebagai lanjutan kisah pertempuran Surabaya."
    ]
   },
   "youtube:1CtxMd0axZ0": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 1.208 view (diunggah hari ini, peringkat 9 dari 21 video YouTube), 17 like dan 0 komentar.",
-    "Rasio like-nya 1,4% dari view. Jumlah like ini yang terbanyak dari semua video YouTube BaFak. Topik yang sama meraih 143 view di TikTok."
+    "Performa: 1.640 view (online 2 hari, peringkat 1 dari 24 video YouTube), watch time 424 menit, 2 subscriber baru, 19 like, 0 komentar dan 0 share.",
+    "Retensi penonton: 107,3% di 0,5 detik, 104,8% di 5 detik, 73% di 10 detik, 53,8% di 20 detik, 52,3% di 30 detik, 48% di 45 detik dan 11,2% di 3 detik terakhir. Angka di atas 100% di awal berarti bagian pembuka ditonton ulang. Penurunan paling tajam terjadi di detik 5–10 (turun 32 poin).",
+    "Rata-rata ditonton 31 detik (53,5% dari durasi 59 detik). Retensi 10 detik (73%) di atas rata-rata YouTube BaFak 67,8%, dan retensi 30 detik (52,3%) di atas rata-rata 42,4%."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan foto Martunis bersama Ronaldo di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Ajak penonton berkomentar dengan pertanyaan seperti \"Kamu ingat kisah Martunis?\", karena video ini sudah mendapat like tetapi belum ada komentar."
+    "Penonton paling banyak pergi di detik 5–10, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 5, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Pemain bola dunia mana lagi yang punya kisah dengan Indonesia?\") ke tengah video, karena hanya 11,2% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
     "\"Pemain Bola Dunia yang Pernah Main di Liga Indonesia?!\" untuk melanjutkan minat sepak bola."
    ]
   },
   "tiktok:7713960295135497492": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 143 view (diunggah hari ini, peringkat 14 dari 21 video TikTok), 4 like, 0 komentar dan 0 share.",
-    "Rasio like-nya 2,8% dari view, dibanding rata-rata TikTok BaFak 3,7%. Topik yang sama meraih 1.208 view di YouTube."
+    "Performa: 153 view (online 2 hari, peringkat 13 dari 24 video TikTok), 4 like, 0 komentar dan 0 share.",
+    "Rasio like-nya 2,6% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.640 view di YouTube dan 1 view di Facebook."
    ],
    "saran": [
     "Di video berikutnya dengan tema serupa, tampilkan foto Martunis bersama Ronaldo di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
     "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Ronaldo Pernah Datang ke Aceh, Ini yang Dia Lakukan?!\" sebagai lanjutan langsung kisah Martunis."
+    "\"Pemain Bola Dunia yang Pernah Main di Liga Indonesia?!\" untuk melanjutkan minat sepak bola."
    ]
   },
   "facebook:1469555051405169": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 0 view (diunggah hari ini), watch time 0 menit, 0 follow dan 0 like.",
-    "Topik yang sama meraih 1.208 view di YouTube dan 143 view di TikTok."
+    "Performa: 1 view (online 2 hari, peringkat 8 dari 19 video Facebook), watch time 0 menit, 0 follow dan 0 like.",
+    "Retensi penonton: 100% di 0,5 detik, 100% di 5 detik, 0% di 10 detik, 0% di 20 detik, 0% di 30 detik, 0% di 45 detik dan 0% di 3 detik terakhir. Penurunan paling tajam terjadi di detik 4–9 (turun 100 poin).",
+    "Rata-rata ditonton 7,5 detik. Retensi 10 detik (0%) di bawah rata-rata Facebook BaFak 45%, dan retensi 30 detik (0%) di bawah rata-rata 20,3%, dihitung dari 1 view."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan foto Martunis bersama Ronaldo di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Bagikan Reels ini ke grup Facebook yang sesuai temanya dan ke Story Halaman, karena hampir semua view Facebook BaFak datang dari satu Reels."
+    "Penonton paling banyak pergi di detik 4–9, jadi di video berikutnya sampaikan jawaban atau angka paling mengejutkan sebelum detik 4, lalu tahan penjelasannya dengan kalimat seperti \"tapi ada yang lebih aneh\".",
+    "Persingkat penutup menjadi satu kalimat dan pindahkan ajakan berkomentar (\"Pemain bola dunia mana lagi yang punya kisah dengan Indonesia?\") ke tengah video, karena hanya 0% penonton yang bertahan sampai 3 detik terakhir."
    ],
    "ide": [
-    "\"Bocah Tsunami yang Dipeluk Ronaldo: Kisah Lengkapnya\" sebagai versi cerita untuk grup sepak bola."
+    "\"Pemain Bola Dunia yang Pernah Main di Liga Indonesia?!\" untuk melanjutkan minat sepak bola."
    ]
   },
   "youtube:ftlIghNSDAI": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 184 view (diunggah hari ini, peringkat 20 dari 21 video YouTube), 4 like dan 0 komentar.",
-    "Rasio like-nya 2,2% dari view. Topik yang sama meraih 9 view di TikTok."
+    "Performa: 1.059 view (online 2 hari, peringkat 16 dari 24 video YouTube), 7 like dan 0 komentar.",
+    "Rasio like-nya 0,7% dari view, dibanding rata-rata YouTube BaFak 0,9%. Topik yang sama meraih 136 view di TikTok."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan foto pesawat yang terapung di sungai sejak detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Jadikan video ini episode kedua seri Garuda dan sebut di judul atau caption, supaya penonton video Garuda dibajak ikut menontonnya."
+    "Di video berikutnya dengan tema serupa, tampilkan foto pesawat yang terapung di sungai di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Sematkan komentar \"Kamu pernah naik Garuda?\" di video ini, agar penonton yang sudah menyukai video ikut menulis komentar."
    ],
    "ide": [
-    "\"Kenapa Pesawat Bisa Mendarat di Air Tanpa Tenggelam?!\" untuk menjawab pertanyaan yang muncul dari video ini."
+    "\"Kenapa Pesawat Bisa Mendarat di Air Tanpa Tenggelam?!\" untuk menjawab rasa penasaran dari kisah pendaratan di sungai."
    ]
   },
   "tiktok:7713961597911207189": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 9 view (diunggah hari ini, peringkat 21 dari 21 video TikTok), 0 like, 0 komentar dan 0 share.",
-    "Topik yang sama meraih 184 view di YouTube."
+    "Performa: 136 view (online 2 hari, peringkat 18 dari 24 video TikTok), 7 like, 1 komentar dan 0 share.",
+    "Rasio like-nya 5,1% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.059 view di YouTube."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan foto pesawat yang terapung di sungai sejak detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Jadikan video ini episode kedua seri Garuda dan sebut di judul atau caption, supaya penonton video Garuda dibajak ikut menontonnya."
+    "Di video berikutnya dengan tema serupa, tampilkan foto pesawat yang terapung di sungai di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
    ],
    "ide": [
-    "\"Siapa Pilot yang Berhasil Mendaratkan Garuda di Sungai?!\" sebagai lanjutan cerita tokohnya."
+    "\"Kenapa Pesawat Bisa Mendarat di Air Tanpa Tenggelam?!\" untuk menjawab rasa penasaran dari kisah pendaratan di sungai."
    ]
   },
   "facebook:1565469752305862": {
-   "generatedAt": "2026-12-06T18:55:00+07:00",
+   "generatedAt": "2026-12-08T18:03:00+07:00",
    "analisa": [
-    "Performa: 0 view (diunggah hari ini), watch time 0 menit, 0 follow dan 0 like.",
-    "Topik yang sama meraih 184 view di YouTube dan 9 view di TikTok."
+    "Performa: 0 view (online 2 hari), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 1.059 view di YouTube dan 136 view di TikTok."
    ],
    "saran": [
-    "Di video berikutnya dengan tema serupa, tampilkan foto pesawat yang terapung di sungai sejak detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
-    "Jadikan video ini episode kedua seri Garuda dan sebut di judul atau caption, supaya penonton video Garuda dibajak ikut menontonnya."
+    "Di video berikutnya dengan tema serupa, tampilkan foto pesawat yang terapung di sungai di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Kamu pernah naik Garuda?\" di caption agar orang punya alasan berkomentar."
    ],
    "ide": [
-    "\"Pesawat Garuda Mendarat di Sungai: Detik demi Detik\" sebagai versi cerita kronologis yang mudah dibagikan."
+    "\"Kenapa Pesawat Bisa Mendarat di Air Tanpa Tenggelam?!\" untuk menjawab rasa penasaran dari kisah pendaratan di sungai."
+   ]
+  },
+  "youtube:J0crjQFdDRY": {
+   "generatedAt": "2026-12-08T18:03:00+07:00",
+   "analisa": [
+    "Performa: 972 view (diunggah hari ini, peringkat 19 dari 24 video YouTube), 7 like dan 0 komentar.",
+    "Rasio like-nya 0,7% dari view, dibanding rata-rata YouTube BaFak 0,9%. Topik yang sama meraih 157 view di TikTok."
+   ],
+   "saran": [
+    "Di video berikutnya dengan tema serupa, tampilkan jam dinding yang berputar di atas jalan Jakarta yang padat di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Sematkan komentar \"Berapa jam kamu terjebak macet minggu ini?\" di video ini, agar penonton yang sudah menyukai video ikut menulis komentar."
+   ],
+   "ide": [
+    "\"Kota Paling Macet di Dunia Ternyata Bukan Jakarta?!\" untuk membandingkan Jakarta dengan kota lain dari data yang sama."
+   ]
+  },
+  "youtube:FAfWJ67_qvE": {
+   "generatedAt": "2026-12-08T18:03:00+07:00",
+   "analisa": [
+    "Performa: 1.302 view (online 1 hari, peringkat 7 dari 24 video YouTube), 9 like dan 1 komentar.",
+    "Rasio like-nya 0,7% dari view, dibanding rata-rata YouTube BaFak 0,9%. Topik yang sama meraih 153 view di TikTok."
+   ],
+   "saran": [
+    "Di video berikutnya dengan tema serupa, tampilkan segelas teh manis yang disodorkan ke orang yang baru pingsan di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Sematkan komentar \"Kamu juga dikasih teh manis waktu sakit?\" di video ini, agar penonton yang sudah menyukai video ikut menulis komentar."
+   ],
+   "ide": [
+    "\"Kenapa Orang Indonesia Minum Teh Pakai Gula Banyak?!\" sebagai lanjutan kebiasaan minum teh yang paling dekat dengan penonton."
+   ]
+  },
+  "youtube:9Bl6AC7bgIg": {
+   "generatedAt": "2026-12-08T18:03:00+07:00",
+   "analisa": [
+    "Performa: 1.140 view (online 1 hari, peringkat 14 dari 24 video YouTube), 9 like dan 0 komentar.",
+    "Rasio like-nya 0,8% dari view, dibanding rata-rata YouTube BaFak 0,9%. Topik yang sama meraih 135 view di TikTok dan 1 view di Facebook."
+   ],
+   "saran": [
+    "Di video berikutnya dengan tema serupa, tampilkan tantangan \"coba lihat hidungmu sekarang\" dengan tulisan besar di layar di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Sematkan komentar \"Kamu baru sadar hidungmu kelihatan, kan?\" di video ini, agar penonton yang sudah menyukai video ikut menulis komentar."
+   ],
+   "ide": [
+    "\"Kenapa Kita Tidak Bisa Menggelitik Diri Sendiri?!\" karena fakta tubuh yang bisa langsung dicoba penonton memancing interaksi."
+   ]
+  },
+  "tiktok:7714349683899911445": {
+   "generatedAt": "2026-12-08T18:03:00+07:00",
+   "analisa": [
+    "Performa: 157 view (diunggah hari ini, peringkat 8 dari 24 video TikTok), 5 like, 0 komentar dan 0 share.",
+    "Rasio like-nya 3,2% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 972 view di YouTube."
+   ],
+   "saran": [
+    "Di video berikutnya dengan tema serupa, tampilkan jam dinding yang berputar di atas jalan Jakarta yang padat di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
+   ],
+   "ide": [
+    "\"Kota Paling Macet di Dunia Ternyata Bukan Jakarta?!\" untuk membandingkan Jakarta dengan kota lain dari data yang sama."
+   ]
+  },
+  "tiktok:7713964107426303252": {
+   "generatedAt": "2026-12-08T18:03:00+07:00",
+   "analisa": [
+    "Performa: 153 view (online 1 hari, peringkat 12 dari 24 video TikTok), 7 like, 0 komentar dan 0 share.",
+    "Rasio like-nya 4,6% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.302 view di YouTube."
+   ],
+   "saran": [
+    "Di video berikutnya dengan tema serupa, tampilkan segelas teh manis yang disodorkan ke orang yang baru pingsan di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
+   ],
+   "ide": [
+    "\"Kenapa Orang Indonesia Minum Teh Pakai Gula Banyak?!\" sebagai lanjutan kebiasaan minum teh yang paling dekat dengan penonton."
+   ]
+  },
+  "tiktok:7713963247094746389": {
+   "generatedAt": "2026-12-08T18:03:00+07:00",
+   "analisa": [
+    "Performa: 135 view (online 1 hari, peringkat 19 dari 24 video TikTok), 7 like, 1 komentar dan 0 share.",
+    "Rasio like-nya 5,2% dari view, dibanding rata-rata TikTok BaFak 3,8%. Topik yang sama meraih 1.140 view di YouTube dan 1 view di Facebook."
+   ],
+   "saran": [
+    "Di video berikutnya dengan tema serupa, tampilkan tantangan \"coba lihat hidungmu sekarang\" dengan tulisan besar di layar di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Jadikan kalimat pertama caption sebuah pertanyaan pendek (di bawah 8 kata), karena caption TikTok BaFak saat ini panjang dan pembukanya terpotong."
+   ],
+   "ide": [
+    "\"Kenapa Kita Tidak Bisa Menggelitik Diri Sendiri?!\" karena fakta tubuh yang bisa langsung dicoba penonton memancing interaksi."
+   ]
+  },
+  "facebook:1454580390175387": {
+   "generatedAt": "2026-12-08T18:03:00+07:00",
+   "analisa": [
+    "Performa: 0 view (diunggah hari ini), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 972 view di YouTube dan 157 view di TikTok."
+   ],
+   "saran": [
+    "Di video berikutnya dengan tema serupa, tampilkan jam dinding yang berputar di atas jalan Jakarta yang padat di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Berapa jam kamu terjebak macet minggu ini?\" di caption agar orang punya alasan berkomentar."
+   ],
+   "ide": [
+    "\"Kota Paling Macet di Dunia Ternyata Bukan Jakarta?!\" untuk membandingkan Jakarta dengan kota lain dari data yang sama."
+   ]
+  },
+  "facebook:2240457806681661": {
+   "generatedAt": "2026-12-08T18:03:00+07:00",
+   "analisa": [
+    "Performa: 0 view (online 1 hari), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 1.302 view di YouTube dan 153 view di TikTok."
+   ],
+   "saran": [
+    "Di video berikutnya dengan tema serupa, tampilkan segelas teh manis yang disodorkan ke orang yang baru pingsan di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Kamu juga dikasih teh manis waktu sakit?\" di caption agar orang punya alasan berkomentar."
+   ],
+   "ide": [
+    "\"Kenapa Orang Indonesia Minum Teh Pakai Gula Banyak?!\" sebagai lanjutan kebiasaan minum teh yang paling dekat dengan penonton."
+   ]
+  },
+  "facebook:2177337536205687": {
+   "generatedAt": "2026-12-08T18:03:00+07:00",
+   "analisa": [
+    "Performa: 1 view (online 1 hari, peringkat 7 dari 19 video Facebook), watch time 0 menit, 0 follow dan 0 like.",
+    "Topik yang sama meraih 1.140 view di YouTube dan 135 view di TikTok."
+   ],
+   "saran": [
+    "Di video berikutnya dengan tema serupa, tampilkan tantangan \"coba lihat hidungmu sekarang\" dengan tulisan besar di layar di detik pertama, agar penonton langsung tahu fakta apa yang akan dibahas.",
+    "Bagikan Reels ini ke Story Facebook dan grup yang membahas topik serupa pada jam ramai malam hari, lalu tulis pertanyaan \"Kamu baru sadar hidungmu kelihatan, kan?\" di caption agar orang punya alasan berkomentar."
+   ],
+   "ide": [
+    "\"Kenapa Kita Tidak Bisa Menggelitik Diri Sendiri?!\" karena fakta tubuh yang bisa langsung dicoba penonton memancing interaksi."
    ]
   }
  }
