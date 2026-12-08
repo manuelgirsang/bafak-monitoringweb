@@ -309,6 +309,68 @@
   function videosIn(d, w) {
     return (d.videos || []).filter(function (v) { return !w.start || (v.published >= w.start && v.published <= w.end); });
   }
+  /* Fair comparison with the previous period: day i of the period is compared with day i of the period before,
+     and only when BOTH days have data. Days that are missing on one side (YouTube data that has not arrived yet,
+     Facebook/TikTok days before daily tracking began) are left out on both sides, and listed so a note can say why. */
+  function matched(d, period) {
+    var r = periodRange(period), out = { cur: [], prev: [], missCur: [], missPrev: [] };
+    if (isAll(period) || !r.pstart) return out;
+    var has = {};
+    (d.daily || []).forEach(function (x) { if (isNum(x.views)) has[x.date] = x; });
+    var n = Math.max(daysBetween(r.start, r.end), daysBetween(r.pstart, r.pend)) + 1;
+    for (var i = 0; i < n; i++) {
+      var cd = addDays(r.start, i), pd = addDays(r.pstart, i);
+      var inC = cd <= r.end, inP = pd <= r.pend;
+      if (inC && inP) {
+        if (has[cd] && has[pd]) { out.cur.push(has[cd]); out.prev.push(has[pd]); }
+        else { if (!has[cd]) out.missCur.push(cd); if (!has[pd]) out.missPrev.push(pd); }
+      } else if (inC && has[cd]) out.cur.push(has[cd]);
+      else if (inP && has[pd]) out.prev.push(has[pd]);
+    }
+    return out;
+  }
+  function netOf(rows) { return rows.length ? rows.reduce(function (a, r) { return a + (r.newFollowers || 0) - (r.lostFollowers || 0); }, 0) : null; }
+  function shortRange(dates) {
+    if (!dates.length) return '';
+    var a = dates[0], b = dates[dates.length - 1];
+    if (a === b) return fmtDate(a);
+    if (a.slice(0, 7) === b.slice(0, 7)) return +a.slice(8, 10) + '–' + fmtDate(b);
+    return fmtDate(a, a.slice(0, 4) !== b.slice(0, 4)) + ' – ' + fmtDate(b);
+  }
+  /* Why some days were left out of the comparison for one platform, in one sentence (empty when nothing was left out). */
+  function cmpReason(d, m) {
+    if (!m.missCur.length && !m.missPrev.length) return '';
+    var name = PLAT[d.platform] ? PLAT[d.platform].name : d.platform, parts = [];
+    var firstDay = ((d.daily || []).filter(function (x) { return isNum(x.views); })[0] || {}).date;
+    if (m.missCur.length) {
+      parts.push(d.platform === 'youtube' ? 'data ' + name + ' ' + shortRange(m.missCur) + ' belum masuk (kebijakan YouTube: data baru bisa diambil 1–2 hari setelahnya)' :
+        firstDay && m.missCur[0] < firstDay ? 'data harian ' + name + ' baru tercatat sejak ' + fmtDate(firstDay) + ' (' + (d.platform === 'tiktok' ? 'TikTok tidak menyediakan riwayat harian' : d.platform === 'facebook' ? 'aturan Facebook: tidak ada riwayat harian' : 'tidak ada riwayat harian') + ')' :
+        'data ' + name + ' ' + shortRange(m.missCur) + ' belum ada');
+    }
+    if (m.missPrev.length) {
+      var before = firstDay && m.missPrev[0] < firstDay;
+      var txt = before ? 'data harian ' + name + ' baru tercatat sejak ' + fmtDate(firstDay) + ' (' + (d.platform === 'tiktok' ? 'TikTok tidak menyediakan riwayat harian' : d.platform === 'facebook' ? 'aturan Facebook: tidak ada riwayat harian' : 'data sebelum tanggal itu tidak ada') + '), jadi ' + shortRange(m.missPrev) + ' kosong' :
+        'data ' + name + ' ' + shortRange(m.missPrev) + ' tidak ada';
+      if (parts.indexOf(txt) < 0 && !(before && parts.length && parts[0].indexOf('baru tercatat') >= 0)) parts.push(txt);
+    }
+    return parts.join('; ');
+  }
+  /* Note for a comparison: which platforms/days were left out and why. rows: [{d, m}] */
+  function cmpNoteText(items, noneLeft) {
+    var rs = items.map(function (x) { return cmpReason(x.d, x.m); }).filter(Boolean);
+    if (!rs.length) return '';
+    return (noneLeft ? 'Belum bisa dibandingkan: ' : 'Dibandingkan hanya pada hari yang datanya ada di kedua periode. Tidak ikut dibandingkan: ') + rs.join('; ') + '.';
+  }
+  var cmpHintN = 0;
+  /* Small chip "Pembanding disesuaikan" (or "Belum bisa dibandingkan") whose (i) explains the reason. */
+  function cmpChip(items, noneLeft) {
+    var t = cmpNoteText(items, noneLeft);
+    if (!t) return '';
+    var key = 'cmp_' + (++cmpHintN);
+    DEF[key] = [noneLeft ? 'Belum bisa dibandingkan' : 'Pembanding disesuaikan', t];
+    return '<span class="kpi-pending">' + (noneLeft ? 'Belum bisa dibandingkan' : 'Pembanding disesuaikan') + hint(key) + '</span>';
+  }
+
   function stats(d, period) {
     var w = windowOf(d, period);
     // Snapshot platforms (TikTok, Facebook) only know lifetime totals before tracking started; for "Semua waktu"
@@ -339,10 +401,16 @@
       videos: vids,
       newFollowers: sum(w.cur, 'newFollowers'), lostFollowers: sum(w.cur, 'lostFollowers')
     };
-    if (w.prev.length) {
-      var pf = w.prev[0], pl = w.prev[w.prev.length - 1];
-      s.netPrev = pl.followers - (pf.followers - (pf.newFollowers || 0) + (pf.lostFollowers || 0));
-    }
+    // Comparison with the previous period uses only days that have data on both sides (see matched()).
+    // xxxCmp = this period's figure over those days, xxxPrev = the previous period's figure over the same days.
+    var m = matched(d, period);
+    s.m = m;
+    var both = m.cur.length && m.prev.length;
+    s.viewsCmp = both ? sum(m.cur, 'views') : null; s.viewsPrev = both ? sum(m.prev, 'views') : null;
+    s.whCmp = both ? sum(m.cur, 'watchMin') : null; s.whPrev = both ? sum(m.prev, 'watchMin') : null;
+    s.erCmp = both ? erOf(m.cur) : null; s.erPrev = both ? erOf(m.prev) : null;
+    s.netCmp = both ? netOf(m.cur) : null; s.netPrev = both ? netOf(m.prev) : null;
+    s.cmpTrimmed = !!(m.missCur.length || m.missPrev.length);
     return s;
   }
   function change(cur, prev) { return isNum(cur) && isNum(prev) && prev !== 0 ? (cur - prev) / prev * 100 : null; }
@@ -352,31 +420,24 @@
      engagement rate 20%. 100 = same as the previous period. Returns {reason} when it cannot be computed. */
   function progress(d, period) {
     if (isAll(period)) return { reason: 'Skor kemajuan butuh periode pembanding. Rentang ini sudah mencakup semua data sejak unggahan pertama.' };
-    var w = windowOf(d, period);
-    var vCur = sum(w.cur, 'views'), vPrev = sum(w.prev, 'views');
-    if (!isNum(vCur) || !isNum(vPrev)) {
-      var first = d.daily.length ? d.daily[0].date : null;
-      var ytPend = !isNum(vCur) && d.platform === 'youtube';
-      if (ytPend) return { reason: 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah diunggah.', pendPid: 'youtube' };
-      // Facebook and TikTok only give running totals, so daily numbers exist from the day after tracking began.
-      // When the comparison period lies (partly) before that day, keep the row and say why there is no score.
-      var firstDay = (d.daily.filter(function (r) { return isNum(r.views); })[0] || {}).date;
-      var pr = periodRange(period);
-      if (isNum(vCur) && firstDay && pr.pstart && pr.pstart < firstDay) {
-        var src = d.platform === 'tiktok' ? 'TikTok tidak menyediakan riwayat harian' : d.platform === 'facebook' ? 'aturan Facebook: tidak ada riwayat harian' : 'tidak ada riwayat harian';
-        return { reason: 'Belum bisa dibandingkan: data harian ' + PLAT[d.platform].name + ' baru tercatat sejak ' + fmtDate(firstDay) + ' (' + src + '), sedangkan pembandingnya ' + rangeText(pr.pstart, pr.pend) + '.' };
-      }
+    var w = windowOf(d, period), m = matched(d, period);
+    var vCur = sum(m.cur, 'views'), vPrev = sum(m.prev, 'views');
+    if (!m.cur.length || !m.prev.length || !isNum(vCur) || !isNum(vPrev)) {
+      var curAny = isNum(sum(w.cur, 'views'));
+      if (!curAny && d.platform === 'youtube') return { reason: 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah diunggah.', pendPid: 'youtube' };
+      // Keep the row and say why there is no score (e.g. Facebook/TikTok before daily tracking began).
+      if (curAny) { var why = cmpNoteText([{ d: d, m: m }], true); if (why) return { reason: why }; }
       return { reason: 'Belum ada data pembanding.', gone: !isToday(period) };
     }
     function ratio(cur, ref) { if (!isNum(cur) || !isNum(ref)) return 1; if (ref <= 0) return cur > 0 ? 1.5 : 1; return Math.min(cur / ref, 3); }
-    var nf = function (rows) { return rows.reduce(function (a, r) { return a + (r.newFollowers || 0) - (r.lostFollowers || 0); }, 0); };
-    var rv = ratio(vCur, vPrev), rf = ratio(nf(w.cur), nf(w.prev));
-    var erC = erOf(w.cur), erP = erOf(w.prev);
+    var rv = ratio(vCur, vPrev), rf = ratio(netOf(m.cur), netOf(m.prev));
+    var erC = erOf(m.cur), erP = erOf(m.prev);
     return {
       score: Math.round(100 * (0.4 * rv + 0.4 * rf + 0.2 * ratio(erC, erP))),
       viewsChange: vPrev ? (vCur - vPrev) / vPrev * 100 : null,
-      newFollowers: nf(w.cur),
-      erPoints: isNum(erC) && isNum(erP) ? erC - erP : null
+      newFollowers: netOf(m.cur),
+      erPoints: isNum(erC) && isNum(erP) ? erC - erP : null,
+      note: cmpNoteText([{ d: d, m: m }], false)
     };
   }
 
@@ -911,7 +972,7 @@
     fmtDate: fmtDate, fmtDay: fmtDay, rangeText: rangeText, fmtUpdated: fmtUpdated, daysBetween: daysBetween, deltaClass: deltaClass,
     load: load, getPeriod: getPeriod, periodRange: periodRange, prevWord: prevWord, datesBetween: datesBetween, periodSelect: periodSelect, mins: mins, socialLinks: socialLinks, bindPeriod: bindPeriod,
     isAll: isAll, isDay: isDay, isToday: isToday, chartPeriod: chartPeriod, periodName: periodName, prevName: prevName, periodLabel: periodLabel, CAL: CAL, addDays: addDays,
-    windowOf: windowOf, stats: stats, sum: sum, erOf: erOf, median: median, change: change, progress: progress,
+    windowOf: windowOf, matched: matched, cmpNoteText: cmpNoteText, cmpChip: cmpChip, stats: stats, sum: sum, erOf: erOf, median: median, change: change, progress: progress,
     hint: hint, pendingDays: pendingDays, pendingChip: pendingChip, pendingNote: pendingNote, naChip: naChip, videoPending: videoPending, setupHints: setupHints, aiSection: aiSection, aiGet: aiGet, aiList: aiList, fillAi: fillAi, aiKind: aiKind, aiPart: aiPart, aiNote: aiNote, fmtAiTime: fmtAiTime, header: header, footer: footer, sampleBanner: sampleBanner, analysisBox: analysisBox,
     hbarChart: hbarChart, lineChart: lineChart, retentionChart: retentionChart, topNote: topNote, provided: provided, fmtDur: fmtDur, dailyBars: dailyBars, columnChart: columnChart, niceMax: niceMax,
     table: table, shortTitle: shortTitle, videoLink: videoLink, thumbBox: thumbBox, spark: spark, sparkDates: sparkDates, sparkLabel: sparkLabel, countUp: countUp, platIcon: platIcon, liveChip: liveChip, healthChips: healthChips, statChips: statChips, heroVideo: heroVideo

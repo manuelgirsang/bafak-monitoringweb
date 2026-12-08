@@ -44,7 +44,7 @@
       var detail = 'View ' + B.signed(pr.viewsChange, function (n) { return B.dec(n, 0) + '%'; }) + ' · ' + P[r.id].followerWord.toLowerCase() + ' baru ' + B.signed(pr.newFollowers, B.int) +
         (B.isNum(pr.erPoints) ? ' · engagement ' + B.signed(pr.erPoints, function (n) { return B.dec(n, 1) + ' poin'; }) : '');
       return '<div class="hbar"><span class="name" style="font-weight:' + (i === 0 ? 700 : 500) + '"><span class="dot lg" style="background:' + r.color + '"></span>' + esc(r.name) + '</span>' +
-        '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div class="track tall"><div class="fill" style="width:' + Math.min(100, pr.score / scoreMax * 100).toFixed(1) + '%;background:' + r.color + '"></div><div class="base" style="left:' + (100 / scoreMax * 100).toFixed(1) + '%"></div></div><span class="detail">' + esc(detail) + '</span></div>' +
+        '<div style="display:flex;flex-direction:column;gap:4px;min-width:0"><div class="track tall"><div class="fill" style="width:' + Math.min(100, pr.score / scoreMax * 100).toFixed(1) + '%;background:' + r.color + '"></div><div class="base" style="left:' + (100 / scoreMax * 100).toFixed(1) + '%"></div></div><span class="detail">' + esc(detail) + '</span>' + B.cmpChip([{ d: r.d, m: r.s.m }]) + '</div>' +
         '<span class="num big">' + pr.score + '</span></div>';
     }).join('');
     // Connected platforms without a score for this period get a placeholder row with the reason.
@@ -64,12 +64,15 @@
       if (!B.isNum(c)) return '<span class="delta flat">tanpa pembanding</span>';
       return '<span class="delta ' + B.deltaClass(c) + '">' + B.signed(c, function (n) { return B.dec(n, 1) + '%'; }) + ' vs ' + esc(B.prevWord(period)) + '</span>';
     }
-    var allCur = [], allPrev = [];
-    rows.forEach(function (r) { allCur = allCur.concat(r.s.w.cur); allPrev = allPrev.concat(r.s.w.prev); });
+    var allCur = [], allCurM = [], allPrevM = [];
+    rows.forEach(function (r) { allCur = allCur.concat(r.s.w.cur); if (r.s.m.cur.length && r.s.m.prev.length) { allCurM = allCurM.concat(r.s.m.cur); allPrevM = allPrevM.concat(r.s.m.prev); } });
+    // Comparisons only use platforms and days that have data in both periods; the chip says what was left out and why.
+    var cmpItems = rows.filter(function (r) { return B.isNum(r.s.views) || r.id === 'youtube'; }).map(function (r) { return { d: r.d, m: r.s.m }; });
+    var cmpNote = B.isAll(period) ? '' : B.cmpChip(cmpItems, !allCurM.length);
     // Followers: newest known count per platform (YouTube data lags 1-2 days, so the period may not contain it yet).
     var fT = rows.map(function (r) { var d = r.d.daily.filter(function (x) { return x.date <= pt.end && B.isNum(x.followers); }); return d.length ? d[d.length - 1].followers : null; }).filter(B.isNum).reduce(function (a, b) { return a + b; }, null);
-    var vT = tot('views'), vP = tot('viewsPrev'), nT = tot('net'), pT = tot('posts'), ppT = tot('postsPrev');
-    var erT = B.erOf(allCur), erP = allPrev.length ? B.erOf(allPrev) : null;
+    var vT = tot('views'), vC = tot('viewsCmp'), vP = tot('viewsPrev'), nT = tot('net'), pT = tot('posts'), ppT = tot('postsPrev');
+    var erT = B.erOf(allCur), erC = allCurM.length ? B.erOf(allCurM) : null, erP = allPrevM.length ? B.erOf(allPrevM) : null;
     // Sparklines: the 7 days up to the period end, all platforms together.
     var sd = B.sparkDates(period);
     function daySum(key) { return sd.map(function (dt) { var t = 0, any = false; rows.forEach(function (r) { r.d.daily.forEach(function (x) { if (x.date === dt && B.isNum(x[key])) { t += x[key]; any = true; } }); }); return any ? t : null; }); }
@@ -83,9 +86,9 @@
     var pending = rows.filter(function (r) { return !B.isNum(r.s.views) && (r.id === 'youtube' || B.isToday(period)); });
     var pendNote = pending.map(function (r) { return B.pendingChip(r.id, 'Belum termasuk ' + r.name); }).join('');
     var kpiTiles = [
-      { label: 'Total view', hint: 'view', value: B.isNum(vT) ? B.compact(vT) : '—', delta: delta(vT, vP) + pendNote, spark: sparkV },
+      { label: 'Total view', hint: 'view', value: B.isNum(vT) ? B.compact(vT) : '—', delta: delta(vC, vP) + pendNote + cmpNote, spark: sparkV },
       { label: 'Total follower', hint: 'follower', value: B.isNum(fT) ? B.compact(fT) : '—', spark: sparkF, delta: '<span class="delta ' + B.deltaClass(nT) + '">' + (B.isNum(nT) ? B.signed(nT, B.int) + ' bersih ' + esc(periodName(period)) : 'belum ada data') + '</span>' },
-      { label: 'Engagement rate', hint: 'er', value: B.isNum(erT) ? B.pct(erT) : '—', delta: B.isNum(erT) && B.isNum(erP) ? '<span class="delta ' + B.deltaClass(erT - erP) + '">' + B.signed(erT - erP, function (n) { return B.dec(n, 1) + ' poin'; }) + ' vs ' + esc(B.prevWord(period)) + '</span>' + pendNote : '<span class="delta flat">tanpa pembanding</span>' + pendNote },
+      { label: 'Engagement rate', hint: 'er', value: B.isNum(erT) ? B.pct(erT) : '—', delta: B.isNum(erC) && B.isNum(erP) ? '<span class="delta ' + B.deltaClass(erC - erP) + '">' + B.signed(erC - erP, function (n) { return B.dec(n, 1) + ' poin'; }) + ' vs ' + esc(B.prevWord(period)) + '</span>' + pendNote + cmpNote : '<span class="delta flat">tanpa pembanding</span>' + pendNote + cmpNote },
       { label: 'Video diunggah', hint: 'posts', value: B.isNum(pT) ? B.int(pT) : '—', delta: delta(pT, ppT) }
     ];
     var kpiStrip = '<div class="kpis kpis-home">' + kpiTiles.map(function (k) {
@@ -173,13 +176,14 @@
     // 1. Total view across platforms
     if (withViews.length) {
       var tot = withViews.reduce(function (a, r) { return a + r.s.views; }, 0);
-      var comparable = withViews.filter(function (r) { return B.isNum(r.s.viewsPrev); });
+      var comparable = withViews.filter(function (r) { return B.isNum(r.s.viewsPrev) && B.isNum(r.s.viewsCmp); });
       var line = '<strong>Total view ' + pn + ': ' + B.compact(tot) + '</strong> dari ' + joinNames(withViews) + '.';
       if (!isAll && comparable.length) {
-        var c = comparable.reduce(function (a, r) { return a + r.s.views; }, 0), cp = comparable.reduce(function (a, r) { return a + r.s.viewsPrev; }, 0);
+        var c = comparable.reduce(function (a, r) { return a + r.s.viewsCmp; }, 0), cp = comparable.reduce(function (a, r) { return a + r.s.viewsPrev; }, 0);
         var ch = B.change(c, cp);
         if (B.isNum(ch)) line += ' Dibanding ' + cmp + ', view ' + (comparable.length < withViews.length ? joinNames(comparable) + ' ' : '') + (Math.abs(ch) < 0.05 ? 'tetap' : (ch > 0 ? 'naik ' : 'turun ') + pctTxt(ch)) + ' (' + B.compact(cp) + ' → ' + B.compact(c) + ').';
       }
+      if (!isAll) line += ' ' + esc(B.cmpNoteText(withViews.map(function (r) { return { d: r.d, m: r.s.m }; }), !comparable.length));
       out.push(line);
     }
     // Only mention platforms whose view data will still arrive (YouTube delay; TikTok/Facebook today). Periods before recording started are left out silently.
@@ -192,14 +196,14 @@
 
     // 2. Biggest riser and biggest drop in views vs the previous period
     if (!isAll) {
-      var moves = rows.map(function (r) { return { r: r, ch: B.change(r.s.views, r.s.viewsPrev) }; }).filter(function (m) { return B.isNum(m.ch); }).sort(function (a, b) { return b.ch - a.ch; });
+      var moves = rows.map(function (r) { return { r: r, ch: B.change(r.s.viewsCmp, r.s.viewsPrev) }; }).filter(function (m) { return B.isNum(m.ch); }).sort(function (a, b) { return b.ch - a.ch; });
       var up = moves[0];
       // With a single comparable platform the total line already says this.
-      if (up && up.ch > 0 && moves.length > 1) out.push('<strong>' + esc(up.r.name) + ' tumbuh paling cepat:</strong> view naik ' + pctTxt(up.ch) + ' dibanding ' + cmp + ' (' + B.compact(up.r.s.viewsPrev) + ' → ' + B.compact(up.r.s.views) + ').');
+      if (up && up.ch > 0 && moves.length > 1) out.push('<strong>' + esc(up.r.name) + ' tumbuh paling cepat:</strong> view naik ' + pctTxt(up.ch) + ' dibanding ' + cmp + ' (' + B.compact(up.r.s.viewsPrev) + ' → ' + B.compact(up.r.s.viewsCmp) + ').');
       var down = moves.filter(function (m) { return m.ch <= -10; }).pop();
       if (down) {
         var why = down.r.s.posts === 0 ? ' Tidak ada unggahan baru ' + pn + ', jadi rekomendasinya menjaga ritme minimal satu unggahan setiap dua hari.' : ' Perlu dipantau apakah penurunan ini berlanjut.';
-        out.push('<strong>Perlu perhatian: view ' + esc(down.r.name) + ' turun ' + pctTxt(down.ch) + ' dibanding ' + cmp + '</strong> (' + B.compact(down.r.s.viewsPrev) + ' → ' + B.compact(down.r.s.views) + ').' + why);
+        out.push('<strong>Perlu perhatian: view ' + esc(down.r.name) + ' turun ' + pctTxt(down.ch) + ' dibanding ' + cmp + '</strong> (' + B.compact(down.r.s.viewsPrev) + ' → ' + B.compact(down.r.s.viewsCmp) + ').' + why);
       } else if (moves.length) {
         out.push('<strong>Tidak ada platform yang view-nya turun tajam dibanding ' + cmp + '.</strong> Pertahankan ritme unggahan saat ini.');
       }
@@ -212,7 +216,7 @@
     } else if (byNet.length) {
       var g = byNet[0], fw = P[g.id].followerWord.toLowerCase();
       var gl = '<strong>' + esc(g.name) + ' mencatat pertambahan ' + fw + ' terbanyak ' + pn + '</strong>: ' + B.signed(g.s.net, B.int) + ' bersih' + (B.isNum(g.s.growth) ? ' (' + B.signed(g.s.growth, function (n) { return B.dec(n, 1) + '%'; }) + ')' : '');
-      if (!isAll && B.isNum(g.s.netPrev)) gl += ', dibanding ' + B.signed(g.s.netPrev, B.int) + ' pada ' + cmp;
+      if (!isAll && B.isNum(g.s.netPrev)) gl += ', dibanding ' + B.signed(g.s.netPrev, B.int) + ' pada ' + cmp + (g.s.cmpTrimmed && g.s.netCmp !== g.s.net ? ' (pada hari yang sama-sama ada datanya, periode ini ' + B.signed(g.s.netCmp, B.int) + ')' : '');
       out.push(gl + '.');
     }
 

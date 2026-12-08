@@ -94,10 +94,12 @@
     var first = f.d.daily.length ? f.d.daily[0].date : null;
     var sum = B.isNum(s.views) ? 'Pada periode ini ' + f.name + ' mencatat <strong>' + B.compact(s.views) + ' view</strong>' :
       (f.id === 'youtube' ? 'View harian ' + f.name + ' untuk periode ini belum masuk (kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah diunggah)' : '');
-    if (!isAll && B.isNum(s.viewsPrev)) sum += ', ' + chgTxt(s.views, s.viewsPrev) + ' dibanding ' + cmp + ' (' + B.compact(s.viewsPrev) + ')';
+    if (!isAll && B.isNum(s.viewsPrev)) sum += ', ' + chgTxt(s.viewsCmp, s.viewsPrev) + ' dibanding ' + cmp + ' (' + B.compact(s.viewsPrev) + ' → ' + B.compact(s.viewsCmp) + (s.cmpTrimmed ? ', hanya hari yang datanya ada di kedua periode' : '') + ')';
     if (B.isNum(s.wh)) sum += ', dengan ' + B.int(s.wh) + ' menit tonton';
-    sum += (sum ? '. ' : '') + 'Jumlah ' + f.fw + ' saat ini ' + B.int(s.followers) + (B.isNum(s.net) ? ' (' + B.signed(s.net, B.int) + ' bersih pada periode ini' + (!isAll && B.isNum(s.netPrev) ? ', ' + cmp + ' ' + B.signed(s.netPrev, B.int) : '') + ')' : '') + '.';
-    if (B.isNum(s.er)) sum += ' Engagement rate ' + B.pct(s.er) + (!isAll && B.isNum(s.erPrev) ? ' (' + cmp + ' ' + B.pct(s.erPrev) + ')' : '') + '.';
+    sum += (sum ? '. ' : '') + 'Jumlah ' + f.fw + ' saat ini ' + B.int(s.followers) + (B.isNum(s.net) ? ' (' + B.signed(s.net, B.int) + ' bersih pada periode ini' + (!isAll && B.isNum(s.netPrev) ? ', ' + cmp + ' ' + B.signed(s.netPrev, B.int) + (s.cmpTrimmed && s.netCmp !== s.net ? ' vs ' + B.signed(s.netCmp, B.int) + ' pada hari yang sama-sama ada datanya' : '') : '') + ')' : '') + '.';
+    if (B.isNum(s.er)) sum += ' Engagement rate ' + B.pct(s.er) + (!isAll && B.isNum(s.erPrev) ? ' (' + cmp + ' ' + B.pct(s.erPrev) + (s.cmpTrimmed && Math.abs(s.erCmp - s.er) >= 0.05 ? '; pada hari yang sama-sama ada datanya, periode ini ' + B.pct(s.erCmp) : '') + ')' : '') + '.';
+    var why = isAll || (!B.isNum(s.views) && f.id !== 'youtube') ? '' : B.cmpNoteText([{ d: f.d, m: s.m }], !B.isNum(s.viewsPrev));
+    if (why) sum += ' ' + esc(why);
     out.push(['Kinerja umum', sum]);
 
     if (f.bestDay) {

@@ -173,11 +173,12 @@
   function ind(d, period, key) {
     var sp = SPEC[key];
     if (!sp) return {};
-    var w = B.windowOf(d, period);
-    return { value: calc(w.cur, sp), prev: w.prev.length ? calc(w.prev, sp) : null };
+    var w = B.windowOf(d, period), m = B.matched(d, period), both = m.cur.length && m.prev.length;
+    // cmp/prev: this period and the previous one over the days that have data in both (fair comparison).
+    return { value: calc(w.cur, sp), cmp: both ? calc(m.cur, sp) : null, prev: both ? calc(m.prev, sp) : null };
   }
   function deltaSpan(cur, prev, fmt, lowerBetter, suffix) {
-    if (!B.isNum(cur) || !B.isNum(prev)) return '<span class="delta flat">' + (suffix || '') + '</span>';
+    if (!B.isNum(cur) || !B.isNum(prev)) return '';
     var diff = cur - prev;
     var cls = B.deltaClass(lowerBetter ? -diff : diff);
     return '<span class="delta ' + cls + '">' + fmt(cur, prev) + (suffix ? ' ' + suffix : '') + '</span>';
@@ -196,12 +197,15 @@
     var fl = d.daily.filter(function (x) { return x.date <= pr.end && B.isNum(x.followers); });
     if (!B.isNum(s.followers) && fl.length) s.followers = fl[fl.length - 1].followers; // newest known count (YouTube lags 1-2 days)
     var kx = ind(d, period, C.kpiExtra.key);
+    // Days missing on one side are left out of every "vs" figure; this chip (with its (i)) says which and why.
+    var cmpChip = isAll || (!B.isNum(s.views) && id !== 'youtube') ? '' : B.cmpChip([{ d: d, m: s.m }], !(s.m.cur.length && s.m.prev.length));
+    var cmpNoteTxt = isAll || (!B.isNum(s.views) && id !== 'youtube') ? '' : B.cmpNoteText([{ d: d, m: s.m }], !(s.m.cur.length && s.m.prev.length));
     var kpis0 = [
-      { label: 'Total view', hint: C.viewHint || 'ytView', value: B.compact(s.views), delta: deltaSpan(s.views, s.viewsPrev, chg, false, vsTxt) },
-      { label: 'Watch time (menit)', hint: id === 'tiktok' ? 'tt_wh' : 'wh', value: B.int(s.wh), delta: deltaSpan(s.wh, s.whPrev, chg) },
+      { label: 'Total view', hint: C.viewHint || 'ytView', value: B.compact(s.views), delta: deltaSpan(s.viewsCmp, s.viewsPrev, chg, false, vsTxt) + cmpChip },
+      { label: 'Watch time (menit)', hint: id === 'tiktok' ? 'tt_wh' : 'wh', value: B.int(s.wh), delta: deltaSpan(s.whCmp, s.whPrev, chg) + cmpChip },
       { label: fw, hint: C.followerHint || 'follower', value: B.compact(s.followers), delta: B.isNum(s.net) || !pend ? '<span class="delta ' + B.deltaClass(s.net) + '">' + B.signed(s.net, B.int) + ' bersih</span>' : B.pendingChip(id, 'Pertumbuhan belum masuk') },
-      { label: C.kpiExtra.label, hint: C.kpiExtra.hint, value: FMT[C.kpiExtra.fmt].v(kx.value), delta: deltaSpan(kx.value, kx.prev, FMT[C.kpiExtra.fmt].d, C.kpiExtra.lowerBetter) },
-      { label: 'Engagement rate', hint: 'er', value: B.pct(s.er), delta: deltaSpan(s.er, s.erPrev, FMT.pct.d) },
+      { label: C.kpiExtra.label, hint: C.kpiExtra.hint, value: FMT[C.kpiExtra.fmt].v(kx.value), delta: deltaSpan(kx.cmp, kx.prev, FMT[C.kpiExtra.fmt].d, C.kpiExtra.lowerBetter) + cmpChip },
+      { label: 'Engagement rate', hint: 'er', value: B.pct(s.er), delta: deltaSpan(s.erCmp, s.erPrev, FMT.pct.d) + cmpChip },
       { label: 'Median view/video', hint: 'median', value: B.compact(s.median), delta: deltaSpan(s.median, s.medianPrev, chg) }
     ];
     var sd = B.sparkDates(period);
@@ -221,13 +225,13 @@
     var indRows = C.section.rows.filter(function (r) { return !r.na && indHas(d, r.key); }).map(function (r) {
       var x = ind(d, period, r.key);
       var val = r.na ? '<span class="mute" style="font-size:14px;font-weight:400">Tidak tersedia</span>' : !B.isNum(x.value) && pend ? B.pendingChip(id) : FMT[r.fmt].v(x.value);
-      var dl = r.na ? '—' : deltaSpan(x.value, x.prev, FMT[r.fmt].d, r.lowerBetter);
+      var dl = r.na ? '—' : deltaSpan(x.cmp, x.prev, FMT[r.fmt].d, r.lowerBetter) || '—';
       return '<tr><td class="strong"><div class="th" style="display:flex;align-items:center;gap:6px"><span>' + esc(r.label) + '</span>' + hint(r.hint, r.label) + '</div></td><td class="big">' + val + '</td><td class="num">' + dl + '</td><td class="small">' + esc(r.note) + '</td></tr>';
     }).join('');
     var heads = [['Indikator', 'indikator', false], ['Nilai', 'nilai', true], ['vs ' + B.prevWord(period), 'vs', true], ['Catatan', 'catatan', false]].map(function (h) {
       return '<th class="' + (h[2] ? 'num' : '') + '"><div class="th"><span class="plain">' + h[0] + '</span>' + hint(h[1], h[0]) + '</div></th>';
     }).join('');
-    var section = '<section class="card"><div class="card-title"><h2>' + esc(C.section.title) + '</h2>' + hint(C.section.hint) + '</div><div class="table-scroll"><table class="data" style="min-width:760px"><thead><tr>' + heads + '</tr></thead><tbody>' + indRows + '</tbody></table></div></section>';
+    var section = '<section class="card"><div class="card-title"><h2>' + esc(C.section.title) + '</h2>' + hint(C.section.hint) + '</div>' + (cmpNoteTxt ? '<div class="pending-note"><span class="kpi-pending">' + esc(cmpNoteTxt) + '</span></div>' : '') + '<div class="table-scroll"><table class="data" style="min-width:760px"><thead><tr>' + heads + '</tr></thead><tbody>' + indRows + '</tbody></table></div></section>';
 
     // Per Video + Audience Retention: one card, one video picker (all videos, newest first; default = newest upload).
     var vids = d.videos.slice().sort(function (a, b) { return a.published < b.published ? 1 : a.published > b.published ? -1 : b.views - a.views; });
@@ -304,13 +308,14 @@
 
   function analysis(d, s, period) {
     var out = [];
-    var ch = B.change(s.views, s.viewsPrev);
+    var ch = B.change(s.viewsCmp, s.viewsPrev);
+    var why = B.isAll(period) ? '' : B.cmpNoteText([{ d: d, m: s.m }], !B.isNum(ch));
     if (B.isNum(ch)) {
-      out.push('<strong>View ' + (ch >= 0 ? 'naik ' : 'turun ') + B.dec(Math.abs(ch), 1) + '% dibanding ' + B.prevWord(period) + '</strong>, menjadi ' + B.compact(s.views) + ' view' + (B.isNum(s.wh) ? ' dengan ' + B.int(s.wh) + ' menit tonton.' : '.'));
+      out.push('<strong>View ' + (ch >= 0 ? 'naik ' : 'turun ') + B.dec(Math.abs(ch), 1) + '% dibanding ' + B.prevWord(period) + '</strong> (' + B.compact(s.viewsPrev) + ' → ' + B.compact(s.viewsCmp) + '). Total periode ini ' + B.compact(s.views) + ' view' + (B.isNum(s.wh) ? ' dengan ' + B.int(s.wh) + ' menit tonton.' : '.') + (why ? ' ' + esc(why) : ''));
     } else {
       var prA = B.periodRange(period);
       if (!B.isNum(s.views) && B.pendingDays(d, prA.start, prA.end).length) out.push('<strong>View ' + esc(P.name) + ' untuk periode ini belum masuk.</strong> ' + (id === 'youtube' ? 'Kebijakan YouTube: data analytics hanya bisa diambil 1–2 hari setelah diunggah.' : ''));
-      else if (B.isNum(s.views)) out.push('<strong>Total ' + B.compact(s.views) + ' view</strong> pada periode ini' + (B.isNum(s.wh) ? ', dengan ' + B.int(s.wh) + ' menit tonton.' : '.'));
+      else if (B.isNum(s.views)) out.push('<strong>Total ' + B.compact(s.views) + ' view</strong> pada periode ini' + (B.isNum(s.wh) ? ', dengan ' + B.int(s.wh) + ' menit tonton.' : '.') + (why ? ' ' + esc(why) : ''));
     }
     var best = s.videos.slice().sort(function (a, b) { return b.views - a.views; })[0];
     if (best) {
@@ -320,7 +325,7 @@
     var i = function (k) { return ind(d, period, k); };
     if (id === 'youtube') {
       var f = i('shortsFeed'), sp = i('subsPerK');
-      if (B.isNum(f.value)) out.push('<strong>' + (f.value >= 50 ? 'Shorts menjadi mesin pertumbuhan channel.' : 'Sebagian besar view datang dari luar feed Shorts.') + '</strong> ' + B.pct(f.value, 0) + ' view berasal dari feed Shorts' + (B.isNum(sp.value) ? ', dengan ' + B.dec(sp.value, 1) + ' subscriber per 1.000 view' + (B.isNum(sp.prev) ? (sp.value >= sp.prev ? ' (lebih baik dari periode lalu).' : ' (lebih rendah dari periode lalu).') : '.') : '.'));
+      if (B.isNum(f.value)) out.push('<strong>' + (f.value >= 50 ? 'Shorts menjadi mesin pertumbuhan channel.' : 'Sebagian besar view datang dari luar feed Shorts.') + '</strong> ' + B.pct(f.value, 0) + ' view berasal dari feed Shorts' + (B.isNum(sp.value) ? ', dengan ' + B.dec(sp.value, 1) + ' subscriber per 1.000 view' + (B.isNum(sp.prev) ? (sp.cmp >= sp.prev ? ' (lebih baik dari periode lalu).' : ' (lebih rendah dari periode lalu).') : '.') : '.'));
     } else if (id === 'tiktok') {
       var y = i('fyp'), fwt = i('fullWatch');
       if (B.isNum(y.value)) out.push('<strong>' + B.pct(y.value, 0) + ' view berasal dari halaman For You</strong>, artinya konten banyak direkomendasikan ke penonton baru' + (B.isNum(fwt.value) ? '; ' + B.pct(fwt.value, 0) + ' penonton menonton sampai habis.' : '.'));
