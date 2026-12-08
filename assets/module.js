@@ -127,7 +127,7 @@
       var pdf = document.getElementById('pdf');
       if (pdf) pdf.addEventListener('click', function () { window.BAFAK_REPORT.download(data, [id], period, 'platform'); });
       allTable(d, period);
-      window.BAFAK_TODAY.render(document.getElementById('today-sum'), data, [id]);
+      window.BAFAK_TODAY.render(document.getElementById('today-sum'), data, [id], period);
       var rs = document.getElementById('ret-video');
       if (rs) rs.addEventListener('change', function () { var v = d.videos.filter(function (x) { return x.id === rs.value; })[0]; if (v) { document.getElementById('ret-body').innerHTML = retBody(v); fillRetAi(); } });
       fillRetAi();

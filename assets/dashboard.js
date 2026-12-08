@@ -12,7 +12,7 @@
       B.bindPeriod(render);
       document.getElementById('pdf').addEventListener('click', function () { window.BAFAK_REPORT.download(data, data.shown, period, 'home'); });
       tables(data, period);
-      window.BAFAK_TODAY.render(document.getElementById('today-sum'), data, data.shown);
+      window.BAFAK_TODAY.render(document.getElementById('today-sum'), data, data.shown, period);
       B.fillAi(data, 'home', period);
       B.countUp(root);
     }
