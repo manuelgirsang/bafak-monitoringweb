@@ -12,6 +12,7 @@
       B.bindPeriod(render);
       document.getElementById('pdf').addEventListener('click', function () { window.BAFAK_REPORT.download(data, data.shown, period, 'home'); });
       tables(data, period);
+      window.BAFAK_TODAY.render(document.getElementById('today-sum'), data, data.shown);
       B.fillAi(data, 'home', period);
       B.countUp(root);
     }
@@ -95,7 +96,7 @@
       return '<div class="kpi"><div class="lbl">' + esc(k.label) + hint(k.hint, k.label) + '</div><span class="val">' + k.value + '</span>' + k.delta + (k.spark || '') + '</div>';
     }).join('') + '</div>';
 
-    var summary = '<section class="card gap-lg"><div class="card-title"><h2>Summary</h2>' + hint('summary') + '</div>' + kpiStrip +
+    var summary = '<section class="card gap-lg"><div class="card-title"><h2>Period Performance</h2>' + hint('periodPerf') + '</div>' + kpiStrip +
       '<div class="stack" style="gap:4px"><div class="card-title"><h3>Peringkat kemajuan platform · ' + esc(B.rangeText(pt.start, pt.end)) + '</h3>' + hint('progress') + '</div><span class="lead">' + (B.isAll(period) ? 'Rentang ini mencakup semua data sejak unggahan pertama, jadi tidak ada periode pembanding. Pilih rentang yang lebih pendek untuk melihat skor kemajuan.' : 'Performa ' + periodName(period) + ' dibandingkan ' + prevName(period) + '.') + '</span></div>' +
       '<div class="chart-row" style="gap:12px"><div class="axis-y"><span>Platform</span></div><div class="chart-body" style="gap:14px">' + progressRows +
       '<div class="hbar"><span></span><div class="ticks top-rule">' + ticks + '</div><span></span></div>' +
@@ -156,7 +157,7 @@
 
     var heroList = [];
     data.shown.forEach(function (id) { B.stats(data.platforms[id], period).videos.forEach(function (v) { heroList.push(v); }); });
-    return B.header('dashboard', data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + '<div class="duo duo-top">' + summary + B.heroVideo(heroList, period) + '</div>' + B.aiSection() + comparison + charts + growth + top + '</main>' + B.footer(data);
+    return B.header('dashboard', data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + '<div class="duo duo-top"><section class="card gap-lg" id="today-sum"></section>' + B.heroVideo(heroList, period) + '</div>' + summary + B.aiSection() + comparison + charts + growth + top + '</main>' + B.footer(data);
   }
 
   /* Short Analysis follows the selected period: each figure is compared with the period just before it

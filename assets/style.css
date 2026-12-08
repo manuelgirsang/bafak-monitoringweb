@@ -612,3 +612,38 @@ a.hero-media:hover .play { transform: scale(1.08); background: rgba(0,0,0,.7); }
 .hbar .track.track-note{display:flex;align-items:center;padding:0 4px;background:transparent;border:1px dashed var(--line,#D1D5DB);overflow:visible;height:auto;min-height:22px}
 .hbar .track.track-note .kpi-pending{margin:0;font-size:11px;white-space:nowrap}
 .hbar .track.track-note{grid-column:2 / span 2}
+
+/* Summary "hari ini" */
+.today-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.today-when { font-size: 15px; color: var(--muted); }
+.today-when strong { color: var(--ink); }
+.today-cmp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.today-cmp label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.today-cmp input[type=date] { min-height: 44px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--axis); background: var(--card); color: var(--ink); font-size: 14px; font-family: inherit; color-scheme: light dark; }
+.btn-cmp { min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--accent-dark); background: var(--accent-dark); color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer; }
+.btn-cmp:hover { background: var(--accent); }
+.btn-reset { min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+#today-sum .sub-date { font-size: 12px; color: var(--muted); margin-top: 2px; }
+#today-sum .kpis-home { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 641px) { #today-sum .kpis-home .kpi:nth-child(4) { padding-left: 20px; border-left: 1px solid var(--line); } }
+@media (max-width: 640px) {
+  #today-sum .kpis-home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #today-sum .kpis-home .kpi:nth-child(3) { padding-left: 0; border-left: 0; }
+  .today-cmp { width: 100%; }
+  .today-cmp label { flex-basis: 100%; }
+  .today-cmp input[type=date] { flex: 1; min-width: 0; }
+}
+/* Phone: each video becomes a small card (filters stay above; sorting by the default "+View hari ini") */
+@media (max-width: 640px) {
+  #today-videos .table-scroll { overflow: visible; }
+  #today-videos table.data { min-width: 0 !important; }
+  #today-videos thead { display: none; }
+  #today-videos table.data, #today-videos tbody { display: block; }
+  #today-videos tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  #today-videos td { display: block; border: 0; padding: 0; text-align: left !important; }
+  #today-videos td:first-child { flex-basis: 100%; }
+  #today-videos td.hide-m { display: none; }
+  #today-videos td:empty { display: none; }
+  #today-videos td.big { font-size: 20px; }
+  #today-videos td[data-l]::after { content: ' ' attr(data-l); font-size: 13px; font-weight: 400; color: var(--muted); }
+}

@@ -127,6 +127,7 @@
       var pdf = document.getElementById('pdf');
       if (pdf) pdf.addEventListener('click', function () { window.BAFAK_REPORT.download(data, [id], period, 'platform'); });
       allTable(d, period);
+      window.BAFAK_TODAY.render(document.getElementById('today-sum'), data, [id]);
       var rs = document.getElementById('ret-video');
       if (rs) rs.addEventListener('change', function () { var v = d.videos.filter(function (x) { return x.id === rs.value; })[0]; if (v) { document.getElementById('ret-body').innerHTML = retBody(v); fillRetAi(); } });
       fillRetAi();
@@ -219,7 +220,7 @@
       return '<div class="kpi"><div class="lbl">' + esc(k.label) + hint(k.hint, k.label) + '</div><span class="val">' + k.value + '</span>' + k.delta + (miss ? B.pendingChip(id) : '') + (k.spark || '') + '</div>';
     }).join('') + '</div>';
 
-    var summary = '<section class="card gap-lg"><div class="card-title"><h2>Summary</h2>' + hint(C.summaryHint || 'modSummary') + '</div>' + kpiHtml + B.analysisBox(analysis(d, s, period)) + '</section>';
+    var summary = '<section class="card gap-lg"><div class="card-title"><h2>Period Performance</h2>' + hint('periodPerf') + '</div>' + kpiHtml + B.analysisBox(analysis(d, s, period)) + '</section>';
 
     // Indicator table
     var indRows = C.section.rows.filter(function (r) { return !r.na && indHas(d, r.key); }).map(function (r) {
@@ -255,7 +256,7 @@
       
       '<div class="head-row"><div class="head-actions">' + B.periodSelect(period) + window.BAFAK_REPORT.button() + '</div>' + B.socialLinks([id]) + '</div></div>';
 
-    return B.header(id, data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + '<div class="duo duo-top">' + summary + B.heroVideo(s.videos, period) + '</div>' + B.aiSection() + '<div class="duo duo-even">' + section + growth + '</div>' + perVideo + retention + all + '</main>' + B.footer(data);
+    return B.header(id, data.shown) + '<main class="wrap">' + head + B.sampleBanner(data) + '<div class="duo duo-top"><section class="card gap-lg" id="today-sum"></section>' + B.heroVideo(s.videos, period) + '</div>' + summary + B.aiSection() + '<div class="duo duo-even">' + section + growth + '</div>' + perVideo + retention + all + '</main>' + B.footer(data);
   }
 
   var curD = null;

@@ -811,7 +811,7 @@
         return '<tr>' + o.cols.map(function (c) {
           var cls = c.cls || (c.num ? 'num' : '');
           var v = c.render ? c.render(r, i) : esc(r[c.key]);
-          return '<td class="' + cls + '">' + v + '</td>';
+          return '<td class="' + cls + '"' + (c.ml ? ' data-l="' + esc(c.ml) + '"' : '') + '>' + v + '</td>';
         }).join('') + '</tr>';
       }).join('');
       var focus = document.activeElement && document.activeElement.getAttribute('data-f');

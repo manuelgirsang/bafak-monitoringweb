@@ -115,5 +115,5 @@ export async function fetchYouTube(env, prev) {
   // Skip the empty days before the channel's first view so 'Semua waktu' starts at the real beginning.
   while (daily.length > 1 && !daily[0].views && !daily[0].newFollowers) daily.shift();
 
-  return { platform: 'youtube', handle: ch.snippet.customUrl || ch.snippet.title, daily, videos };
+  return { platform: 'youtube', handle: ch.snippet.customUrl || ch.snippet.title, daily, videos, liveFollowers: subscribers };
 }

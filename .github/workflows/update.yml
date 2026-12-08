@@ -76,6 +76,7 @@ jobs:
           mkdir -p _site/data
           cp -r data/sample _site/data/
           cp store/*.json _site/data/
+          if [ -d store/snap ]; then cp -r store/snap _site/data/; fi
           # AI Insight: written 4 times a day by a scheduled Claude run to the "ai-report" branch
           # (latest.json, days/YYYY-MM-DD.json, months/YYYY-MM.json, index.json), published under data/ai/.
           if git ls-remote --exit-code --heads origin ai-report >/dev/null; then
