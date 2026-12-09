@@ -1,66 +1,67 @@
 {
- "generatedAt": "2026-12-08T23:50:00+07:00",
+ "generatedAt": "2026-12-09T08:46:43+07:00",
  "window": {
   "label": "Desember 2026",
   "start": "2026-12-01",
-  "end": "2026-12-08"
+  "end": "2026-12-09"
  },
  "home": {
   "analisa": [
-   "Dari 1 sampai 8 Desember BaFak mengunggah 16 video di setiap platform, dua video per hari. Video Desember sudah meraih 18.161 view di YouTube, 2.696 view di TikTok dan 246 view di Facebook.",
-   "Subscriber YouTube naik dari 21 di akhir November menjadi 42 pada 5 Desember, dan follower TikTok naik dari 20 (4 Desember) menjadi 27 (8 Desember).",
-   "Topik terkuat berbeda per platform: tokoh, budaya dan kebiasaan sehari-hari di YouTube (Ronaldo 1.653 view, mudik 1.484 view, teh manis 1.314 view), alam dan sejarah di TikTok (laut terumbu karang 289 view, danau 229 view, Garuda dibajak 199 view)."
+   "Sejak 1 Desember BaFak mengunggah 16 video di tiap platform (dua per hari). Video Desember mengumpulkan 18.196 view di YouTube, 2.704 di TikTok dan 246 di Facebook.",
+   "YouTube menjadi mesin utama: 1–6 Desember mencatat 15.382 view dan 4.888 menit watch time, rata-rata 2.564 view per hari, hampir dua kali rata-rata 25–30 November (1.433 view per hari).",
+   "Subscriber YouTube naik dari 20 (30 November) menjadi 42, dan follower TikTok naik dari 20 (4 Desember) menjadi 27.",
+   "Tema \"Indonesia ternyata…\" dan tokoh terkenal mendominasi: video Ronaldo (1.651 view) dan mudik (1.484) memimpin YouTube, sedangkan tema alam (terumbu karang 289 view, danau 229) memimpin TikTok dan Facebook."
   ],
   "saran": [
-   "Pertahankan dua video per hari dan beri label seri di judul (misalnya \"Seri Garuda\" atau \"Seri Kebiasaan Indonesia\"), supaya penonton mencari episode berikutnya.",
-   "Perbanyak ajakan berkomentar: 16 video Desember di YouTube baru mendapat 9 komentar dari 18.161 view, sementara like mencapai 156.",
-   "Atur urutan unggah per platform: video alam lebih dulu di TikTok, video tokoh atau kebiasaan sehari-hari lebih dulu di YouTube."
+   "Pertahankan ritme dua video per hari sampai akhir bulan, karena sejak ritme ini dimulai view harian YouTube tidak pernah di bawah 2.100.",
+   "Bedakan judul per platform: pola tokoh/klaim mengejutkan untuk YouTube, pola alam dan tempat untuk TikTok dan Facebook.",
+   "Tambahkan ajakan follow/subscribe yang menyebut topik besok di setiap akhir video untuk mengubah watch time yang tinggi menjadi pengikut."
   ],
   "ide": [
-   "\"Pemain Bola Dunia yang Pernah Main di Liga Indonesia?!\" untuk melanjutkan video Ronaldo yang menjadi nomor 1 di YouTube.",
-   "\"Arti Asli 'Terserah' Versi Cewek?!\" untuk menguji lagi tema hubungan yang dibuka video Gapapa."
+   "Seri mingguan \"Ternyata Orang Indonesia\" berisi tokoh dunia yang punya kaitan dengan Indonesia, berangkat dari video Ronaldo.",
+   "Seri \"Keajaiban Alam Indonesia\" (danau, karang, gunung) untuk TikTok dan Facebook."
   ]
  },
  "youtube": {
   "analisa": [
-   "Dari 1 sampai 5 Desember (hari terbaru dengan data) YouTube meraih 12.578 view, 3.598 menit watch time, 23 subscriber baru, 111 like, 5 komentar dan 3 share, rata-rata 2.516 view per hari, naik dari 1.433 view per hari pada 25–30 November.",
-   "Video Desember terbaik: Ronaldo (1.653 view), mudik (1.484 view dan 506 menit watch time) dan teh manis (1.314 view). Yang paling lemah: \"Kenapa Orang Indonesia Suka Pedas?!\" (35 view), video \"Gapapa\" yang baru tayang hari ini (662 view) dan lagu tsunami Aceh (1.050 view).",
-   "Retensi terbaik bulan ini dimiliki video Ronaldo (73% di detik 10) dan laut terumbu karang (72% di detik 10), di atas rata-rata kanal 67,8%. Lagu tsunami (58,9%) dan hewan 3 jantung (59,5%) kehilangan penonton paling cepat."
+   "1–6 Desember: 15.382 view, 4.888 menit watch time, 131 like, 5 komentar dan 22 tambahan subscriber bersih. Rata-rata view harian 2.564, dibanding 1.433 pada 25–30 November.",
+   "Hari terbaik bulan ini 6 Desember dengan 2.811 view dan 1.292 menit watch time. Rata-rata durasi ditonton per hari bergerak antara 39,9% (4 Desember) dan 72,7% (6 Desember).",
+   "Video Desember terbaik: Ronaldo (1.651 view), mudik (1.484), teh manis (1.309) dan masuk angin (1.306). Yang paling lemah \"KENAPA ORANG INDONESIA SUKA PEDAS?!\" dengan 35 view, jauh di bawah video lain yang semuanya di atas 700 view."
   ],
   "saran": [
-   "Untuk video sejarah dan bencana, sebutkan hasil akhirnya lebih dulu (misalnya \"hampir semua warga selamat\") sebelum detik 5, karena video lagu tsunami kehilangan penonton paling cepat di detik 5–10.",
-   "Unggah ulang topik pedas dengan judul dan sampul baru, karena video ini hanya 35 view sementara versi TikTok-nya meraih 165 view."
+   "Hindari mengunggah dua video dengan topik mirip di hari yang sama; video pedas tayang bersamaan dengan masuk angin pada 1 Desember dan hanya meraih 35 view.",
+   "Jadikan video dengan durasi tonton tinggi (hidung 93,2%, Ronaldo 59,8%) sebagai acuan struktur: satu klaim, satu penjelasan, satu twist di akhir."
   ],
   "ide": [
-   "\"Sambal Paling Pedas di Indonesia Ada di Mana?!\" untuk memberi topik pedas kesempatan kedua.",
-   "\"Kenapa Orang Indonesia Wajib Pulang Kampung?!\" sebagai lanjutan video mudik yang ditonton paling lama."
+   "\"Kenapa Orang Indonesia Suka Pedas? Jawabannya dari Amerika!\" sebagai unggah ulang yang lebih kuat untuk video pedas yang tenggelam.",
+   "\"Klub Sepak Bola Eropa yang Punya Pemain Keturunan Indonesia?!\""
   ]
  },
  "tiktok": {
   "analisa": [
-   "16 video TikTok Desember meraih 2.696 view dan 102 like. Follower naik dari 20 pada 4 Desember menjadi 27 pada 8 Desember.",
-   "Video terbaik bulan ini: laut terumbu karang (289 view, 12 like), danau berubah warna (229 view, 10 like) dan Garuda dibajak (199 view). Yang paling lemah di antara video yang sudah lebih dari sehari: hidung (136 view), Garuda mendarat di sungai (137 view) dan masuk angin (149 view).",
-   "Video macet Jakarta meraih 158 view di hari pertamanya, mendekati rata-rata 169 view per video Desember."
+   "Sejak 4 Desember total view TikTok naik dari 2.571 menjadi 3.911 dan follower dari 20 menjadi 27. Hari penuh 5–8 Desember rata-rata 333 view per hari.",
+   "Video Desember terbaik di TikTok adalah laut terumbu karang (289 view), danau berubah warna (229) dan Garuda dibajak (199). Video \"gapapa\" (120 view) menjadi yang terendah di Desember.",
+   "Interaksi bulan ini lebih banyak berupa like; video mudik mengumpulkan komentar terbanyak di Desember, yaitu 4."
   ],
   "saran": [
-   "Buat satu video alam Indonesia setiap hari di TikTok, karena dua video teratas bulan ini sama-sama bertema alam.",
-   "Pendekkan kalimat pertama caption menjadi pertanyaan di bawah 8 kata, lalu sematkan komentar pertanyaan agar komentar bertambah."
+   "Akhiri video dengan pertanyaan yang mudah dijawab, seperti pada video mudik yang memancing 4 komentar.",
+   "Utamakan tema alam dan tempat di Indonesia di TikTok, karena dua video teratas bulan ini bertema alam."
   ],
   "ide": [
-   "\"Pantai dengan Pasir Merah Muda Ada di Indonesia?!\" untuk melanjutkan tema alam yang paling ditonton di TikTok."
+   "\"Gua di Indonesia yang Isinya Danau Bawah Tanah?!\""
   ]
  },
  "facebook": {
   "analisa": [
-   "16 Reels Facebook Desember meraih 246 view. Reels danau berubah warna membawa 207 view, disusul \"Nanti = Tidak\" dengan 28 view.",
-   "Rata-rata penonton Facebook menonton sekitar 5 detik per tayangan (5 detik pada 8 Desember), dan Reels Desember belum mendapat like atau follow."
+   "Reels Desember mengumpulkan 246 view, dengan Reels danau berubah warna menyumbang 207 view dan 18 menit watch time.",
+   "Sejak 5 Desember view harian Facebook menurun dari 24 menjadi 6, dan rata-rata waktu tonton bertahan sekitar 5 detik."
   ],
   "saran": [
-   "Bagikan setiap Reels baru ke Story Facebook dan ke satu grup yang sesuai topiknya, karena view Facebook bergantung pada satu Reels yang menyebar.",
-   "Tulis teks besar berisi fakta utama di detik pertama Reels, karena penonton Facebook rata-rata hanya menonton sekitar 5 detik."
+   "Bagikan setiap Reels baru ke Story dan grup komunitas yang relevan, karena lonjakan view Facebook bulan ini hanya terjadi pada satu Reels.",
+   "Uji Reels yang lebih pendek dengan fakta utama di detik pertama, sesuai rata-rata waktu tonton sekitar 5 detik."
   ],
   "ide": [
-   "\"Indonesia Punya Danau Terdalam di Asia Tenggara?!\" untuk mengulang tema alam yang paling ditonton di Facebook."
+   "\"3 Danau Ajaib di Indonesia dalam 30 Detik\" sebagai versi singkat dari tema danau yang berhasil."
   ]
  }
 }
