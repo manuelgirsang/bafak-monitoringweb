@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T18:55:00+07:00",
+ "generatedAt": "2026-12-10T23:50:00+07:00",
  "videos": {
   "youtube:IzNbYacKMYs": {
    "generatedAt": "2026-12-10T18:55:00+07:00",
@@ -841,17 +841,18 @@
    ]
   },
   "youtube:J0crjQFdDRY": {
-   "generatedAt": "2026-12-09T23:47:11+07:00",
+   "generatedAt": "2026-12-10T23:50:00+07:00",
    "analisa": [
-    "Performa: 1.228 view, 6 like dan 0 komentar setelah satu hari online (tayang 8 Desember), peringkat 13 dari 27 video YouTube. View naik dari 1.098 kemarin malam.",
-    "Rasio like-nya 0,5% dari view, di bawah rata-rata YouTube BaFak 0,9%. Topik yang sama meraih 160 view di TikTok."
+    "Performa: 1.229 view, 6 like, 0 komentar dan 167 menit watch time setelah dua hari online (tayang 8 Desember), peringkat 13 dari 29 video YouTube. Video ini belum menghasilkan subscriber baru.",
+    "Retensi: 111,5% di detik 0,5 dan 105,1% di detik 5 (sebagian penonton mengulang pembukaan), lalu turun tajam ke 56,8% di detik 10, 37,0% di detik 20, 30,5% di detik 30, 27,9% di detik 45 dan sekitar 12,5% di 3 detik terakhir. Penurunan paling curam terjadi antara detik 5 dan 10 (turun 48,3 poin).",
+    "Rata-rata penonton menonton 23 detik atau 39,9% durasi. Retensi di detik 10 (56,8%) dan detik 30 (30,5%) berada di bawah rata-rata YouTube BaFak, yaitu 70,0% di detik 10 dan 44,2% di detik 30."
    ],
    "saran": [
-    "Tutup video dengan pertanyaan yang mudah dijawab, misalnya \"Berapa jam kamu di jalan hari ini?\", agar penonton berkomentar.",
-    "Sebutkan angka \"125 jam setahun\" di judul atau teks pembuka video fakta kota berikutnya."
+    "Sampaikan angka \"5 hari setahun hilang di jalan\" sebelum detik 5, karena penonton pergi tepat setelah pembukaan selesai.",
+    "Tutup video dengan pertanyaan \"Berapa jam kamu di jalan hari ini?\" sebelum detik 50, karena retensi turun lagi pada 10 detik terakhir."
    ],
    "ide": [
-    "\"Kota di Indonesia yang Paling Tidak Macet?!\" untuk melanjutkan topik ini."
+    "\"Kota di Indonesia yang Paling Tidak Macet?!\" dengan angka mengejutkan di kalimat pertama."
    ]
   },
   "youtube:FAfWJ67_qvE": {
@@ -885,13 +886,13 @@
    ]
   },
   "tiktok:7714349683899911445": {
-   "generatedAt": "2026-12-09T23:47:11+07:00",
+   "generatedAt": "2026-12-10T23:50:00+07:00",
    "analisa": [
-    "Performa: 160 view, 6 like, 0 komentar dan 0 share setelah satu hari online (tayang 8 Desember), peringkat 7 dari 27 video TikTok.",
-    "Rasio like-nya 3,8% dari view, mendekati rata-rata TikTok BaFak 4,0%. Caption dibuka dengan angka \"5 hari setahun hilang\", dan topik yang sama meraih 1.228 view di YouTube."
+    "Performa: 161 view, 6 like, 0 komentar dan 0 share setelah dua hari online (tayang 8 Desember), peringkat 8 dari 29 video TikTok. Pada 10 Desember video ini hanya bertambah 1 view.",
+    "Rasio like-nya 3,7% dari view, mendekati rata-rata TikTok BaFak 4,0%. Topik yang sama meraih 1.229 view di YouTube."
    ],
    "saran": [
-    "Ajak penonton menulis rute macet mereka di komentar, lalu jawab dengan video balasan.",
+    "Ajak penonton menulis rute macet mereka di komentar, lalu jawab dengan video balasan agar video ini kembali terdorong.",
     "Pertahankan pola angka mengejutkan di kalimat pertama caption untuk video fakta kota berikutnya."
    ],
    "ide": [
@@ -927,17 +928,17 @@
    ]
   },
   "facebook:1454580390175387": {
-   "generatedAt": "2026-12-09T23:47:11+07:00",
+   "generatedAt": "2026-12-10T23:50:00+07:00",
    "analisa": [
-    "Performa: 1 view, 0 like dan 0 follow setelah satu hari online (tayang 8 Desember); penonton itu menonton 0,5 detik.",
-    "Topik yang sama meraih 1.228 view di YouTube dan 160 view di TikTok, jadi topik macet Jakarta sudah terbukti diminati."
+    "Performa: 1 view, 0 like dan 0 follow setelah dua hari online (tayang 8 Desember), sama dengan lima Reels Facebook lain yang juga baru 1 view. Rata-rata waktu tonton 0,5 detik dari durasi 58 detik.",
+    "Topik yang sama meraih 1.229 view di YouTube dan 161 view di TikTok, sehingga topiknya menarik tetapi Reels ini belum menjangkau penonton di Facebook."
    ],
    "saran": [
-    "Bagikan Reels ini ke grup komunitas warga Jakarta dan komuter dengan pertanyaan \"Berapa jam kamu di jalan hari ini?\".",
-    "Tulis \"125 jam setahun di jalan\" dalam teks besar di detik pertama Reels."
+    "Tampilkan angka \"5 hari setahun hilang di jalan\" sebagai teks besar di frame pertama, karena penonton pergi dalam setengah detik.",
+    "Bagikan Reels ini ke grup Facebook warga Jakarta atau komunitas komuter dengan pertanyaan \"Berapa jam kamu macet hari ini?\"."
    ],
    "ide": [
-    "\"Kota di Indonesia yang Paling Tidak Macet?!\" sebagai Reels lanjutan."
+    "\"Kota di Indonesia yang Paling Tidak Macet?!\" dengan angka mengejutkan di frame pertama."
    ]
   },
   "facebook:2240457806681661": {
@@ -969,42 +970,42 @@
    ]
   },
   "youtube:EjPi8rNDf7U": {
-   "generatedAt": "2026-12-09T23:47:11+07:00",
+   "generatedAt": "2026-12-10T23:50:00+07:00",
    "analisa": [
-    "Performa: 932 view, 12 like dan 1 komentar setelah satu hari online (tayang 8 Desember), peringkat 22 dari 27 video YouTube. View naik dari 662 kemarin malam.",
-    "Rasio like-nya 1,3% dari view, di atas rata-rata YouTube BaFak 0,9%, dan video ini masih satu-satunya unggahan 8–9 Desember yang mendapat komentar di YouTube."
+    "Performa: 1.196 view, 13 like dan 1 komentar setelah dua hari online (tayang 8 Desember), peringkat 15 dari 29 video YouTube. Pada 10 Desember video ini bertambah 264 view, terbanyak ketiga di YouTube hari itu.",
+    "Rasio like-nya 1,1% dari view, di atas rata-rata YouTube BaFak 0,9%. Video ini terus bertambah view setiap hari, sehingga tema hubungan cowok–cewek terbukti bertahan lebih lama daripada video lain yang tayang pada tanggal yang sama."
    ],
    "saran": [
     "Sematkan komentar \"Cewek, bener nggak?\" dan balas setiap komentar baru supaya diskusi terus muncul.",
-    "Untuk video tema hubungan berikutnya, gunakan judul pertanyaan yang langsung menyebut situasinya, seperti judul cowok makan yang mencapai 1.272 view di hari pertama."
+    "Gunakan judul pertanyaan yang langsung menyebut situasi sehari-hari untuk video tema hubungan berikutnya, seperti judul video ini."
    ],
    "ide": [
     "\"Arti Asli 'Terserah' Versi Cewek?!\" sebagai lanjutan langsung video ini."
    ]
   },
   "tiktok:7714350226538007809": {
-   "generatedAt": "2026-12-09T23:47:11+07:00",
+   "generatedAt": "2026-12-10T23:50:00+07:00",
    "analisa": [
-    "Performa: 122 view, 6 like, 0 komentar dan 0 share setelah satu hari online (tayang 8 Desember), peringkat 23 dari 27 video TikTok.",
-    "Rasio like-nya 4,9% dari view, di atas rata-rata TikTok BaFak 4,0%. Versi YouTube-nya meraih 932 view."
+    "Performa: 122 view, 6 like, 0 komentar dan 0 share setelah dua hari online (tayang 8 Desember), peringkat 25 dari 29 video TikTok. Sepanjang 10 Desember view-nya tidak bertambah.",
+    "Rasio like-nya 4,9% dari view, di atas rata-rata TikTok BaFak 4,0%. Penonton yang melihat menyukainya, tetapi video ini kalah jangkauan dibanding versi YouTube-nya yang mencapai 1.196 view."
    ],
    "saran": [
-    "Tambahkan stiker polling \"Pernah bilang gapapa padahal kenapa-napa?\" agar penonton ikut berinteraksi.",
-    "Buka video tema hubungan berikutnya dengan pertanyaan langsung ke penonton di detik pertama, misalnya \"Cowok, pernah salah paham kayak gini?\""
+    "Tulis \"Cewek bilang gapapa = ?\" sebagai teks besar sejak detik pertama dan munculkan jawabannya sebelum detik 3.",
+    "Unggah ulang topik ini sebagai format duet atau stitch dengan pertanyaan ke penonton, karena tema hubungan jalan baik di YouTube."
    ],
    "ide": [
-    "\"Arti Asli 'Terserah' Versi Cewek?!\" untuk menguji tema hubungan sekali lagi."
+    "\"Arti Asli 'Terserah' Versi Cewek?!\" dengan pembuka pertanyaan langsung ke penonton."
    ]
   },
   "facebook:1478235827242333": {
-   "generatedAt": "2026-12-09T23:47:11+07:00",
+   "generatedAt": "2026-12-10T23:50:00+07:00",
    "analisa": [
-    "Performa: 3 view, 0 like dan 0 follow setelah satu hari online (tayang 8 Desember), peringkat 5 dari 22 Reels Facebook. Rata-rata waktu tonton 2,3 detik dari durasi 60 detik.",
-    "Retensi: 100% penonton masih menonton di detik 0,5, lalu turun ke 0% pada sekitar detik 5, sehingga di detik 10, 20, 30, 45 dan 3 detik terakhir tidak ada penonton tersisa. Penurunan paling tajam terjadi antara detik 3 dan 5. Rata-rata Reels BaFak di Facebook adalah 38,7% di detik 10 dan 18,9% di detik 30."
+    "Performa: 4 view, 0 like dan 0 follow setelah dua hari online (tayang 8 Desember), peringkat 5 dari 24 Reels Facebook. Rata-rata waktu tonton 3,0 detik dari durasi 60 detik.",
+    "Retensi: 100% di detik 0,5 dan masih 100% hingga sekitar detik 3, lalu turun ke 40,8% di detik 5 dan 0% sejak sekitar detik 6, sehingga di detik 10, 20, 30, 45 dan 3 detik terakhir tidak ada penonton tersisa. Penurunan paling curam terjadi antara detik 3 dan 6. Rata-rata Reels BaFak di Facebook adalah 39,1% di detik 10 dan 18,6% di detik 30."
    ],
    "saran": [
     "Tulis \"Cewek bilang gapapa = ?\" dalam teks besar sejak detik pertama dan munculkan jawabannya sebelum detik 3, karena penonton pergi tepat setelah itu.",
-    "Bagikan Reels ini ke grup Facebook bertema humor atau hubungan, karena versi YouTube-nya sudah 932 view."
+    "Bagikan Reels ini ke grup Facebook bertema humor atau hubungan, karena versi YouTube-nya sudah 1.196 view."
    ],
    "ide": [
     "\"Arti Asli 'Terserah' Versi Cewek?!\" sebagai Reels lanjutan dengan jawaban di 3 detik pertama."
