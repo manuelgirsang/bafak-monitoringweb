@@ -1,72 +1,73 @@
 {
- "generatedAt": "2026-12-14T08:48:00+07:00",
- "window": {
-  "label": "Desember 2026",
-  "start": "2026-12-01",
-  "end": "2026-12-14"
- },
- "home": {
-  "analisa": [
-   "Sejak 1 Desember BaFak mengunggah 25 video di tiap platform. Video Desember sejauh ini mengumpulkan 29.287 view di YouTube, 3.986 view di TikTok dan 762 view di Facebook.",
-   "Di YouTube, data 1–11 Desember mencatat 27.426 view, 8.687 menit watch time dan 47 subscriber baru, sehingga subscriber naik dari 20 menjadi 63. View harian stabil di kisaran 2.173–2.803.",
-   "TikTok mendapat 2.629 view dan 12 follower baru sejak 5 Desember (follower 20 menjadi 32), sedangkan Facebook mendapat 563 view, sebagian besar pada 11–12 Desember berkat Reels pesawat dan kapal.",
-   "Topik terkuat bulan ini berbeda per platform: kebanggaan Indonesia di YouTube (Ronaldo 1.653 view, mudik 1.489), alam Indonesia di TikTok (laut karang 296, danau 233), dan sains benda besar di Facebook (pesawat 242, kapal 192)."
-  ],
-  "saran": [
-   "Untuk paruh kedua Desember, gunakan tiga seri bergiliran: kebanggaan Indonesia, alam Indonesia, dan sains sehari-hari. Ketiganya sudah terbukti di platform masing-masing.",
-   "Jaga ritme dua unggahan per hari sampai akhir bulan. Dari 1 sampai 13 Desember hanya 12 Desember yang berisi satu video.",
-   "Siapkan video bertema akhir tahun dan libur Natal–Tahun Baru mulai minggu ketiga, karena video mudik termasuk yang paling banyak ditonton bulan ini."
-  ],
-  "ide": [
-   "\"Tahun Baru di Indonesia Dirayakan 3 Kali?!\"",
-   "\"Kenapa Kembang Api Bisa Warna-warni? Ini Rahasianya\"",
-   "\"Pulau di Indonesia yang Pertama Kali Melihat Matahari Tahun Baru?!\""
-  ]
- },
- "youtube": {
-  "analisa": [
-   "Pada 1–11 Desember YouTube mencatat 27.426 view, 8.687 menit watch time, 248 like dan 47 subscriber baru dengan 4 yang berhenti berlangganan. Subscriber naik dari 20 pada akhir November menjadi 63.",
-   "View harian bergerak di 2.173–2.803 tanpa penurunan besar. Watch time tertinggi terjadi pada 6 Desember (1.292 menit) dengan rata-rata durasi tonton 72,8%.",
-   "Video Desember terbaik adalah \"ANAK CRISTIANO RONALDO ORANG INDONESIA?!\" (1.653 view), \"MUDIK TERBESAR ADA DI INDONESIA\" (1.489 view) dan \"KENAPA TEH MANIS AJAIB DI INDONESIA?!\" (1.363 view). Video terlemah adalah \"KENAPA ORANG INDONESIA SUKA PEDAS?!\" dengan 36 view, jauh di bawah video lain yang hampir semuanya di atas 1.000 view.",
-   "Sejak 8 Desember judul bergeser dari huruf kapital semua ke gaya pertanyaan dengan emoji, dan semua video dengan gaya baru ini sudah melewati 1.000 view."
-  ],
-  "saran": [
-   "Unggah ulang topik pedas dengan judul dan pembuka baru, karena topik makanan Indonesia lain (nasi, mi instan, teh manis) termasuk yang terkuat.",
-   "Pertahankan tema kebanggaan Indonesia minimal sekali sehari, karena dua video terbaik bulan ini berasal dari tema itu."
-  ],
-  "ide": [
-   "\"Kenapa Orang Indonesia Tahan Pedas? Ternyata Ini Rahasianya 🌶️\"",
-   "\"Atlet Dunia Ini Ternyata Punya Darah Indonesia?!\""
-  ]
- },
- "tiktok": {
-  "analisa": [
-   "Sejak 5 Desember TikTok mendapat 2.629 view, 99 like, 6 komentar, 7 share dan 12 follower baru. Follower naik dari 20 menjadi 32 tanpa ada yang berhenti mengikuti.",
-   "View harian tertinggi bulan ini terjadi pada 5 Desember (417), lalu bergerak di 264–324 pada hari kerja dan turun ke sekitar 210 pada 12–13 Desember.",
-   "Video Desember terbaik adalah \"Laut paling kaya karang di dunia\" (296 view), \"Ada danau di Indonesia yang bisa ganti warna\" (233 view) dan \"Pesawat Garuda dibajak sampai Bangkok\" (199 view). Video terlemah adalah \"Nonton dekat TV bikin mata rusak?!\" (72 view) dan \"Pesawat 575 ton... ditahan UDARA?!\" (114 view)."
-  ],
-  "saran": [
-   "Kembalikan tema alam Indonesia ke TikTok minimal tiga kali seminggu, karena dua video terbaik bulan ini berasal dari tema itu dan pada 7–13 Desember belum ada video bertema alam.",
-   "Gunakan tiga kata pertama caption untuk angka atau tempat yang spesifik, seperti \"Laut paling kaya karang\", agar penonton langsung tahu isinya."
-  ],
-  "ide": [
-   "\"Ada gunung di Indonesia yang puncaknya bersalju?! ❄️\"",
-   "\"Pantai di Indonesia yang pasirnya bisa berbunyi?! 🏝️\""
-  ]
- },
- "facebook": {
-  "analisa": [
-   "Sejak 5 Desember Facebook mendapat 563 view, 70 menit watch time dan 2 like. Hampir semuanya terjadi pada 11–12 Desember (425 view).",
-   "Reels Desember terbaik adalah \"Kok pesawat 575 ton bisa terbang?\" (242 view), \"Ada danau di Indonesia yang bisa ganti warna\" (209 view) dan \"Kok kapal baja ribuan ton nggak tenggelam\" (192 view). Banyak Reels lain masih di bawah 5 view, termasuk mudik dan Garuda.",
-   "Rata-rata waktu tonton per view naik dari 5,3 detik pada 5 Desember menjadi 7 detik pada 13 Desember."
-  ],
-  "saran": [
-   "Fokuskan Facebook pada dua tema yang terbukti: sains benda besar dan keajaiban alam Indonesia.",
-   "Gunakan judul pertanyaan pendek \"Kok ... bisa ...?\" dan teks besar di layar sejak detik pertama."
-  ],
-  "ide": [
-   "\"Kok gunung bisa meletus? Ini yang terjadi di dalam perut bumi 🌋\"",
-   "\"Ada danau di Indonesia yang airnya asin seperti laut?! 🌊\""
-  ]
- }
+  "generatedAt": "2026-12-14T15:20:00+07:00",
+  "window": {
+    "label": "Desember 2026",
+    "start": "2026-12-01",
+    "end": "2026-12-14"
+  },
+  "home": {
+    "analisa": [
+      "Sejak 1 Desember BaFak mengunggah 25 video di YouTube, 26 di TikTok dan 25 di Facebook. Video Desember sejauh ini mengumpulkan 29.292 view di YouTube, 4.081 view di TikTok dan 762 view di Facebook.",
+      "Di YouTube, data 1–11 Desember mencatat 27.426 view, 8.687 menit watch time dan 47 subscriber baru, sehingga subscriber naik dari 20 menjadi 63. View harian stabil di kisaran 2.173–2.803.",
+      "TikTok mendapat 2.724 view dan 12 follower baru sejak 5 Desember (follower 20 menjadi 32), sedangkan Facebook mendapat 563 view, sebagian besar pada 11–12 Desember berkat Reels pesawat dan kapal.",
+      "Topik terkuat bulan ini berbeda per platform: kebanggaan Indonesia di YouTube (Ronaldo 1.653 view, mudik 1.489), alam Indonesia di TikTok (laut karang 296, danau 233), dan sains benda besar di Facebook (pesawat 242, kapal 192)."
+    ],
+    "saran": [
+      "Untuk paruh kedua Desember, gilir tiga seri yang sudah terbukti: kebanggaan Indonesia, alam Indonesia, dan sains sehari-hari.",
+      "Jaga ritme dua unggahan per hari di semua platform sampai akhir bulan. Dari 1 sampai 13 Desember hanya 12 Desember yang berisi satu video.",
+      "Siapkan video bertema libur Natal dan Tahun Baru mulai minggu ini, karena video mudik termasuk yang paling banyak ditonton bulan ini."
+    ],
+    "ide": [
+      "\"Tahun Baru di Indonesia Dirayakan 3 Kali?!\"",
+      "\"Kenapa Kembang Api Bisa Warna-warni? Ini Rahasianya\"",
+      "\"Pulau di Indonesia yang Pertama Kali Melihat Matahari Tahun Baru?!\""
+    ]
+  },
+  "youtube": {
+    "analisa": [
+      "Pada 1–11 Desember YouTube mencatat 27.426 view, 8.687 menit watch time, 248 like dan 47 subscriber baru dengan 4 yang berhenti berlangganan. Subscriber naik dari 20 pada akhir November menjadi 63.",
+      "View harian bergerak di 2.173–2.803 tanpa penurunan besar. Watch time tertinggi terjadi pada 6 Desember (1.292 menit) dengan rata-rata durasi tonton 72,8%.",
+      "Video Desember terbaik adalah \"ANAK CRISTIANO RONALDO ORANG INDONESIA?!\" (1.653 view), \"MUDIK TERBESAR ADA DI INDONESIA\" (1.489 view) dan \"KENAPA TEH MANIS AJAIB DI INDONESIA?!\" (1.363 view). Video terlemah adalah \"KENAPA ORANG INDONESIA SUKA PEDAS?!\" dengan 36 view, sementara hampir semua video lain di atas 1.000 view.",
+      "Sejak 8 Desember judul bergeser dari huruf kapital semua ke gaya pertanyaan dengan emoji, dan semua video bergaya baru yang diunggah 8–13 Desember sudah melewati 1.000 view."
+    ],
+    "saran": [
+      "Unggah ulang topik pedas dengan judul dan pembuka baru, karena topik makanan Indonesia lain (nasi, mi instan, teh manis) termasuk yang terkuat.",
+      "Pertahankan tema kebanggaan Indonesia minimal sekali sehari, karena dua video terbaik bulan ini berasal dari tema itu."
+    ],
+    "ide": [
+      "\"Kenapa Orang Indonesia Tahan Pedas? Ternyata Ini Rahasianya 🌶️\"",
+      "\"Atlet Dunia Ini Ternyata Punya Darah Indonesia?!\""
+    ]
+  },
+  "tiktok": {
+    "analisa": [
+      "Sejak 5 Desember TikTok mendapat 2.724 view, 105 like, 6 komentar, 7 share dan 12 follower baru. Follower naik dari 20 menjadi 32 tanpa ada yang berhenti mengikuti.",
+      "View harian tertinggi bulan ini terjadi pada 5 Desember (417), lalu bergerak di 264–324 pada 6–11 Desember dan turun ke sekitar 210 pada 12–13 Desember.",
+      "Video Desember terbaik adalah \"Laut paling kaya karang di dunia\" (296 view), \"Ada danau di Indonesia yang bisa ganti warna\" (233 view) dan \"Pesawat Garuda dibajak sampai Bangkok\" (199 view). Yang paling rendah di antara video yang sudah tayang lebih dari sehari adalah \"Pesawat 575 ton... ditahan UDARA?!\" (114 view).",
+      "BaFak mengunggah 26 video TikTok sejak 1 Desember, termasuk \"Lapar = jadi emosian?!\" hari ini yang sudah mendapat 4 like dari 44 view."
+    ],
+    "saran": [
+      "Utamakan topik alam dan keajaiban Indonesia di TikTok, karena dua video terbaik bulan ini berasal dari tema itu.",
+      "Tutup setiap video dengan pertanyaan untuk penonton. Dengan hanya 6 komentar sejak 5 Desember, komentar adalah sisi yang paling perlu didorong."
+    ],
+    "ide": [
+      "\"Ada pantai di Indonesia yang pasirnya warna pink! 🏝️\"",
+      "\"Gunung di Indonesia yang apinya biru menyala di malam hari 🔥\""
+    ]
+  },
+  "facebook": {
+    "analisa": [
+      "Sejak 5 Desember Facebook mendapat 563 view, 70 menit watch time dan 2 like. View melonjak pada 11 Desember (115) dan 12 Desember (310), lalu kembali ke 41 view pada 13 Desember.",
+      "Reels Desember terbaik adalah \"Kok pesawat 575 ton bisa terbang?\" (242 view), \"Ada danau di Indonesia yang bisa ganti warna\" (209 view) dan \"Kok kapal baja ribuan ton nggak tenggelam\" (192 view). Ketiganya memakai judul bertanya dengan topik yang mudah dibayangkan.",
+      "Sebagian besar dari 25 Reels Desember berada di bawah 10 view, jadi view Facebook sangat bergantung pada beberapa Reels yang naik."
+    ],
+    "saran": [
+      "Gunakan judul bertanya \"Kok ...?\" dan topik sains atau alam yang visual untuk setiap Reels, mengikuti tiga Reels terbaik bulan ini.",
+      "Bagikan Reels baru ke grup Facebook bertema sains, pengetahuan umum atau wisata Indonesia pada hari unggah."
+    ],
+    "ide": [
+      "\"Kok kapal selam bisa naik turun sendiri? 🌊\"",
+      "\"Kenapa langit sore bisa merah jingga? 🌅\""
+    ]
+  }
 }
