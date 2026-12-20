@@ -1,63 +1,67 @@
 {
-  "generatedAt": "2026-12-20T13:55:00+07:00",
-  "window": {"label": "Desember 2026", "start": "2026-12-01", "end": "2026-12-20"},
-  "home": {
-    "analisa": [
-      "Sepanjang Desember YouTube mencatat 39.490 view dan 12.945 menit watch time (data 1–17 Desember), TikTok 4.834 view dan Facebook 3.866 view dengan 812 menit watch time (data 5–20 Desember, hingga siang ini). YouTube tetap menjadi sumber penonton terbesar BaFak.",
-      "Subscriber YouTube naik dari 20 pada 30 November menjadi 78. Follower TikTok naik dari 20 menjadi 33, dan Halaman Facebook dari 0 menjadi 8, seluruhnya sejak 17 Desember.",
-      "Facebook tumbuh paling tajam: 41 view pada 5–7 Desember, 722 view pada 8–14 Desember, lalu 3.103 view pada 15–20 Desember. Reels gunung yang tayang 19 Desember kini menjadi video Facebook paling banyak ditonton dengan 1.034 view.",
-      "Bulan ini BaFak mengunggah 38 video di YouTube, 38 di TikTok dan 37 di Facebook, rata-rata hampir dua video per hari. Pada 14 dan 20 Desember YouTube hanya mendapat satu unggahan."
-    ],
-    "saran": [
-      "Pertahankan ritme dua video per hari selama sisa Desember dan siapkan cadangan video agar hari dengan satu unggahan tidak terulang.",
-      "Topik sejarah yang meluruskan anggapan umum, seperti video 350 tahun, cepat mendapat like di ketiga platform. Jadwalkan satu video seri sejarah setiap dua atau tiga hari.",
-      "Siapkan video rangkuman akhir tahun berisi lima fakta paling banyak ditonton bulan ini untuk mengarahkan penonton baru ke video lama."
-    ],
-    "ide": [
-      "\"5 Fakta Indonesia Paling Bikin Kaget Tahun 2026\"",
-      "\"Kenapa Kembang Api Tahun Baru Bisa Berwarna-warni?\""
-    ]
-  },
-  "youtube": {
-    "analisa": [
-      "Pada 1–17 Desember YouTube mencatat 39.490 view, 12.945 menit watch time, 383 like, 64 subscriber baru dan 6 subscriber berhenti. Rata-rata 2.323 view per hari, jauh di atas rata-rata 25–30 November sebesar 1.433 view per hari.",
-      "Rata-rata view harian 2.528 pada 1–7 Desember, 2.190 pada 8–14 Desember dan 2.155 pada 15–17 Desember. View sedikit menurun, tetapi persentase tonton naik dari 46,8% pada 1 Desember menjadi 69,7% pada 17 Desember.",
-      "Video terbaik bulan ini adalah \"ANAK CRISTIANO RONALDO ORANG INDONESIA?!\" (1.654 view, peringkat 1 dari 47), disusul \"MUDIK TERBESAR ADA DI INDONESIA\" (1.490 view). Video terlemah adalah \"KENAPA ORANG INDONESIA SUKA PEDAS?!\" dengan 37 view."
-    ],
-    "saran": [
-      "Topik kebanggaan Indonesia yang dikaitkan dengan tokoh atau peristiwa besar menghasilkan view tertinggi. Jadwalkan satu topik seperti ini setiap dua hari, bergantian dengan seri mitos sejarah.",
-      "Persentase tonton yang terus naik menunjukkan isi video makin kuat. Manfaatkan dengan ajakan subscribe di pertengahan video, saat retensi masih di atas 50%."
-    ],
-    "ide": [
-      "\"Pemain Bola Dunia yang Ternyata Punya Darah Indonesia\""
-    ]
-  },
-  "tiktok": {
-    "analisa": [
-      "Pada 5–20 Desember TikTok mencatat 4.834 view, 228 like, 10 komentar dan 8 share. Follower naik dari 20 menjadi 33.",
-      "Rata-rata view harian 336 pada 5–7 Desember, turun menjadi 270 pada 8–14 Desember, lalu naik lagi menjadi 323 pada 15–20 Desember. Like ikut naik: 114 like pada 15–20 Desember, lebih banyak daripada 85 like sepanjang 8–14 Desember.",
-      "Video terbaik bulan ini adalah video laut paling kaya karang (296 view) dan danau yang berganti warna (234 view). Video terlemah adalah \"Udah makan bakso sama roti, tapi masih bilang belum makan?\" dengan 106 view."
-    ],
-    "saran": [
-      "Topik alam Indonesia yang menakjubkan memimpin di TikTok, sedangkan topik sejarah paling cepat mendapat like. Selingi keduanya setidaknya tiga kali seminggu.",
-      "Follower baru hanya 1 sepanjang 15–20 Desember. Gunakan seri bernomor dan janji bagian berikutnya di akhir video agar penonton punya alasan untuk follow."
-    ],
-    "ide": [
-      "\"Ada pantai di Indonesia yang pasirnya berwarna pink! 😱\""
-    ]
-  },
-  "facebook": {
-    "analisa": [
-      "Pada 5–20 Desember Facebook mencatat 3.866 view dan 812 menit watch time. Follower naik dari 0 menjadi 8, seluruhnya sejak 17 Desember.",
-      "Pertumbuhan terjadi di paruh kedua bulan: 722 view pada 8–14 Desember menjadi 3.103 view pada 15–20 Desember. Reels gunung (1.034 view), lagu merinding (581 view) dan mitos 10% otak (333 view) menjadi tiga teratas.",
-      "Sepuluh dari 41 Reels belum mendapat view, sebagian besar unggahan awal Desember seperti video minum es dan batuk pilek."
-    ],
-    "saran": [
-      "Unggah ulang Reels awal Desember yang belum mendapat view dengan caption baru berbentuk pertanyaan tebakan, pola yang mendorong Reels gunung.",
-      "Tambahkan ajakan follow di detik 15–20 setiap Reels, karena follower Halaman mulai tumbuh seiring naiknya jangkauan."
-    ],
-    "ide": [
-      "\"Benarkah Minum Es Bikin Pilek? Dokter Jawab!\""
-    ]
-  }
+ "generatedAt": "2026-12-20T18:55:00+07:00",
+ "window": {
+  "label": "Desember 2026",
+  "start": "2026-12-01",
+  "end": "2026-12-20"
+ },
+ "home": {
+  "analisa": [
+   "Sepanjang Desember YouTube mencatat 39.490 view dan 12.945 menit watch time (data 1–17 Desember), TikTok 4.846 view dan Facebook 4.000 view dengan 832 menit watch time (data 5–20 Desember, hingga sore ini). YouTube tetap menjadi sumber penonton terbesar BaFak.",
+   "Subscriber YouTube naik dari 20 pada 30 November menjadi 78. Follower TikTok naik dari 20 menjadi 33, dan Halaman Facebook dari 0 menjadi 8, seluruhnya sejak 17 Desember.",
+   "Facebook tumbuh paling tajam: 722 view pada 8–14 Desember, lalu 3.237 view pada 15–20 Desember. Reels gunung yang tayang 19 Desember menjadi video Facebook paling banyak ditonton dengan 1.038 view.",
+   "Bulan ini BaFak mengunggah 39 video di YouTube, 39 di TikTok dan 38 di Facebook, dengan unggahan setiap hari sejak 1 Desember. Sebagian besar hari mendapat dua video."
+  ],
+  "saran": [
+   "Pertahankan ritme dua video per hari selama sisa Desember dan siapkan cadangan video agar tidak ada hari dengan satu unggahan.",
+   "Topik yang meluruskan anggapan umum, seperti video 350 tahun dan 10% otak, cepat mendapat like di ketiga platform. Jadwalkan satu video mitos setiap dua hari, bergantian antara sejarah dan kesehatan.",
+   "Siapkan video rangkuman akhir tahun berisi lima fakta paling banyak ditonton bulan ini untuk mengarahkan penonton baru ke video lama."
+  ],
+  "ide": [
+   "\"5 Fakta Indonesia Paling Bikin Kaget Tahun 2026\"",
+   "\"Kenapa Kembang Api Tahun Baru Bisa Berwarna-warni?\""
+  ]
+ },
+ "youtube": {
+  "analisa": [
+   "Pada 1–17 Desember YouTube mencatat 39.490 view, 12.945 menit watch time, 383 like, 64 subscriber baru dan 14 share. Rata-rata 2.323 view per hari.",
+   "Rata-rata view harian 2.528 pada 1–7 Desember, 2.190 pada 8–14 Desember dan 2.155 pada 15–17 Desember. View sedikit menurun, tetapi persentase tonton naik dari 46,8% pada 1 Desember menjadi 69,7% pada 17 Desember.",
+   "Video terbaik bulan ini adalah \"ANAK CRISTIANO RONALDO ORANG INDONESIA?!\" (1.654 view), disusul \"MUDIK TERBESAR ADA DI INDONESIA\" (1.490 view) dan \"KENAPA TEH MANIS AJAIB DI INDONESIA?!\" (1.363 view). Video terlemah adalah \"KENAPA ORANG INDONESIA SUKA PEDAS?!\" dengan 37 view."
+  ],
+  "saran": [
+   "Topik kebanggaan Indonesia yang dikaitkan dengan tokoh atau peristiwa besar menghasilkan view tertinggi. Jadwalkan satu topik seperti ini setiap dua hari, bergantian dengan seri mitos.",
+   "Persentase tonton yang terus naik menunjukkan isi video makin kuat. Manfaatkan dengan ajakan subscribe di pertengahan video, saat retensi masih di atas 50%."
+  ],
+  "ide": [
+   "\"Pemain Bola Dunia yang Ternyata Punya Darah Indonesia\""
+  ]
+ },
+ "tiktok": {
+  "analisa": [
+   "Pada 5–20 Desember TikTok mencatat 4.846 view, 228 like, 10 komentar dan 8 share. Follower naik dari 20 menjadi 33.",
+   "Rata-rata view harian 270 pada 8–14 Desember, lalu naik menjadi 325 pada 15–20 Desember. Like ikut naik: 114 like pada 15–20 Desember, lebih banyak daripada 85 like sepanjang 8–14 Desember.",
+   "Video terbaik bulan ini adalah video laut paling kaya karang (296 view) dan danau yang berganti warna (234 view). Video terlemah adalah video pesawat 575 ton yang ditahan udara dengan 114 view."
+  ],
+  "saran": [
+   "Topik alam Indonesia yang menakjubkan memimpin view di TikTok, sedangkan topik mitos sejarah paling cepat mendapat like. Selingi keduanya setidaknya tiga kali seminggu.",
+   "Follower baru hanya 1 sepanjang 15–20 Desember. Gunakan seri bernomor dan janji bagian berikutnya di akhir video agar penonton punya alasan untuk follow."
+  ],
+  "ide": [
+   "\"Ada pantai di Indonesia yang pasirnya berwarna pink! 😱\""
+  ]
+ },
+ "facebook": {
+  "analisa": [
+   "Pada 5–20 Desember Facebook mencatat 4.000 view dan 832 menit watch time. Follower naik dari 0 menjadi 8, seluruhnya sejak 17 Desember.",
+   "Pertumbuhan terjadi di paruh kedua bulan: 722 view pada 8–14 Desember menjadi 3.237 view pada 15–20 Desember. Reels gunung (1.038 view), lagu merinding (581 view) dan 350 tahun (363 view) menjadi tiga teratas.",
+   "Delapan dari 36 Reels yang tayang 1–19 Desember belum mendapat view, sebagian besar unggahan awal Desember seperti video mudik dan cabai."
+  ],
+  "saran": [
+   "Unggah ulang Reels awal Desember yang belum mendapat view dengan caption baru berbentuk pertanyaan tebakan, pola yang mendorong Reels gunung.",
+   "Tambahkan ajakan follow di detik 15–20 setiap Reels, karena follower Halaman mulai tumbuh seiring naiknya jangkauan."
+  ],
+  "ide": [
+   "\"Benarkah Minum Es Bikin Pilek? Dokter Jawab!\""
+  ]
+ }
 }
